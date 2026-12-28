@@ -67,10 +67,11 @@ body {
   background: radial-gradient(120% 80% at 50% 55%, #d8e3ff 0%, #7f96c9 70%);
 }
 
+/* Loading overlay and WebGL2 fallback sit above #hud-root (z-index 20) so they are never covered. */
 .stage-layer {
   position: absolute;
   inset: 0;
-  z-index: 10;
+  z-index: 30;
   pointer-events: none;
 }
 

@@ -55,6 +55,16 @@ export function parseFixtureQuery(search: string): FixtureQuery {
   };
 }
 
+export interface FixtureMode {
+  readonly plate: FixtureQuery["plate"];
+  readonly fixtureId: HudFixtureId | null;
+}
+
+/** Dev/test builds only: ?fixture and ?plate are inert in production builds (D6). */
+export function resolveFixtureMode(query: FixtureQuery, dev: boolean): FixtureMode {
+  return dev ? { plate: query.plate, fixtureId: query.fixture } : { plate: null, fixtureId: null };
+}
+
 export function isValidHudFixture(value: unknown): value is HudFixture {
   if (!value || typeof value !== "object") return false;
   const fixture = value as Partial<HudFixture>;

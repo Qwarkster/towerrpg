@@ -12,6 +12,8 @@ export interface DocumentStateTarget {
   readonly setSceneAttributes: (attrs: Readonly<Record<string, string>>) => void;
 }
 
+export const DOCUMENT_DESCRIPTION = "TowerRPG — a mobile-first 3D tower idle RPG.";
+
 const THEME_COLORS: Readonly<Record<HudSnapshot["scene"]["quality"], string>> = {
   high: "#0d1018",
   mid: "#0d1018",
@@ -45,6 +47,7 @@ export function sceneAttributesFor(snapshot: HudSnapshot): Record<string, string
 
 export function applyDocumentState(snapshot: HudSnapshot, target: DocumentStateTarget): void {
   target.title(documentTitleFor(snapshot));
+  target.setMetaDescription(DOCUMENT_DESCRIPTION);
   target.setThemeColor(themeColorFor(snapshot));
   target.setSceneAttributes(sceneAttributesFor(snapshot));
 }

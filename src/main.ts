@@ -2,8 +2,10 @@ import "./styles/app.css";
 import { bootApp, startRenderLoop } from "./app/boot";
 import { createFrameCoalescer, createShellBridge, createShellClock, mountHudIfPresent } from "./app/hud-bridge";
 import { applyDocumentState } from "./app/dom-document";
+import { loadHudFixture, parseFixtureQuery, resolveFixtureMode } from "./app/hud-fixtures";
+import type { HudFixture } from "./app/hud-fixtures";
 import { createSettingsStore, createShellController, loadSettings, osDefaultSettings } from "./app/settings-store";
-import type { HudSettings } from "./contracts/hud-bridge";
+import type { HudSettings, HudSnapshot } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
 import { readQualityFlags } from "./game/render/quality";
 
@@ -33,13 +35,24 @@ const dataKeyFor = (attr: string) => attr.replace(/^data-/, "").replace(/-([a-z]
 async function main(): Promise<void> {
   if (!canvas || !app || !hudRoot) return;
   const search = window.location.search;
+  // D6 visual harness on the real app entry; ?fixture/?plate are inert outside dev/test builds.
+  const fixtureMode = resolveFixtureMode(parseFixtureQuery(search), import.meta.env.DEV);
+  if (fixtureMode.plate) app.dataset.plate = fixtureMode.plate;
+  let fixture: HudFixture | null = null;
+  if (fixtureMode.fixtureId) fixture = await loadHudFixture(fixtureMode.fixtureId);
   const quality = readQualityFlags(search, window.devicePixelRatio || 1);
   const osReducedMotion = reducedMotionQuery?.matches ?? false;
   const storage = safeStorage();
   // OS defaults + persisted override; the single settings source for scene and HUD (obligation 5).
   const baseSettings = osDefaultSettings(osReducedMotion, hasVibration);
-  const clock = createShellClock(Math.round(performance.now()));
-  const settings = createSettingsStore({ initial: loadSettings(baseSettings, storage), storage, now: clock.now });
+  const clock = createShellClock(fixture ? fixture.clock.nowMs : Math.round(performance.now()));
+  // reset() restores the OS defaults, not the persisted initial settings (D-11/B1); undo expiry
+  // uses the store's wall clock so a paused scene clock cannot hold the 5 s window open (B5).
+  const settings = createSettingsStore({
+    defaults: baseSettings,
+    initial: fixture ? fixture.snapshot.settings : loadSettings(baseSettings, storage),
+    storage: fixture ? null : storage,
+  });
   let sceneMotion = osReducedMotion ? 0 : 1;
   const applyProjection = (next: HudSettings) => {
     sceneMotion = osReducedMotion || next.reduceMotion ? 0 : 1;
@@ -49,6 +62,7 @@ async function main(): Promise<void> {
     initialScene: { context: "ok", paused: false, quality: quality.tierId === "high" || quality.tierId === "low" ? quality.tierId : "mid" },
     vibration: hasVibration,
     now: clock.now,
+    initialSnapshot: fixture?.snapshot,
     schedule: (flush) => {
       const id = requestAnimationFrame(flush);
       return () => cancelAnimationFrame(id);
@@ -62,20 +76,22 @@ async function main(): Promise<void> {
     const id = requestAnimationFrame(flush);
     return () => cancelAnimationFrame(id);
   });
+  const applyDocumentSnapshot = (snapshot: HudSnapshot) => applyDocumentState(snapshot, {
+    title: (value) => { if (document.title !== value) document.title = value; },
+    setMetaDescription: (value) => { if (descriptionMeta && descriptionMeta.getAttribute("content") !== value) descriptionMeta.setAttribute("content", value); },
+    setThemeColor: (value) => { if (themeMeta && themeMeta.getAttribute("content") !== value) themeMeta.setAttribute("content", value); },
+    setSceneAttributes: (attrs) => {
+      for (const [key, value] of Object.entries(attrs)) {
+        if (app.dataset[dataKeyFor(key)] !== value) app.setAttribute(key, value);
+      }
+    },
+  });
   controller.subscribe((snapshot) => {
     coalescer.request(snapshot);
     clock.setPaused(snapshot.scene.paused || snapshot.scene.context === "lost");
-    applyDocumentState(snapshot, {
-      title: (value) => { if (document.title !== value) document.title = value; },
-      setMetaDescription: (value) => { if (descriptionMeta && descriptionMeta.getAttribute("content") !== value) descriptionMeta.setAttribute("content", value); },
-      setThemeColor: (value) => { if (themeMeta && themeMeta.getAttribute("content") !== value) themeMeta.setAttribute("content", value); },
-      setSceneAttributes: (attrs) => {
-        for (const [key, value] of Object.entries(attrs)) {
-          if (app.dataset[dataKeyFor(key)] !== value) app.setAttribute(key, value);
-        }
-      },
-    });
+    applyDocumentSnapshot(snapshot);
   });
+  applyDocumentSnapshot(controller.snapshot());
 
   // The HUD owns all in-HUD DOM; the shell only creates the room and mounts it once.
   const bridge = createShellBridge({
@@ -88,11 +104,37 @@ async function main(): Promise<void> {
   const hudHandle = await mountHudIfPresent(hudRoot, bridge);
   if (hudHandle) {
     (window as unknown as { __towerrpgHud?: unknown }).__towerrpgHud = {
-      loadFixture: hudHandle.loadFixture,
-      advanceClock: hudHandle.advanceClock,
+      // Closures keep the handle receiver and advance the shell's fake clock in fixture mode.
+      loadFixture: (fixtureId: string) => hudHandle.loadFixture?.(fixtureId),
+      advanceClock: (ms: number) => {
+        clock.advance(ms);
+        hudHandle.advanceClock?.(ms);
+      },
       getSnapshot: bridge.getSnapshot,
       commands: bridge.commands,
     };
+  }
+
+  let stopLoop: (() => void) | null = null;
+  window.addEventListener("pagehide", () => {
+    stopLoop?.();
+    hudHandle?.destroy();
+    controller.dispose();
+    coalescer.dispose();
+  }, { once: true });
+
+  if (fixture) {
+    // D6 fixture mode: the stub plate replaces WebGL (no bootApp, no fallback panel) and the
+    // fake clock stays frozen at fixture.clock.nowMs until advanceClock() is called.
+    overlay?.setAttribute("hidden", "");
+    document.documentElement.dataset.fixture = fixture.id;
+    document.documentElement.dataset.ready = "true";
+    (window as unknown as { __towerrpgBoot?: unknown }).__towerrpgBoot = {
+      renderer: "fixture",
+      fixture: fixture.id,
+      hudMounted: hudHandle !== null,
+    };
+    return;
   }
 
   const result = await bootApp({
@@ -122,7 +164,7 @@ async function main(): Promise<void> {
   };
   let previous = performance.now();
   let frames = 0;
-  const stopLoop = startRenderLoop(
+  stopLoop = startRenderLoop(
     result,
     () => {
       frames += 1;
@@ -142,12 +184,6 @@ async function main(): Promise<void> {
   );
   const summary = `first-playable ${Math.round(result.firstPlayableMs)} ms, assets ${formatBytes(result.assetBytes)}`;
   document.documentElement.dataset.bootSummary = summary;
-  window.addEventListener("pagehide", () => {
-    stopLoop();
-    hudHandle?.destroy();
-    controller.dispose();
-    coalescer.dispose();
-  }, { once: true });
 }
 
 void main();
