@@ -12,10 +12,30 @@ Read this before changing anything in this repository.
 ## Build and test
 
 ```bash
+npm install
 npm test
+npm run build
 ```
 
-CI runs exactly that command. A pull request is not ready while it fails.
+- `npm test` runs `node:test` over `test/*.test.mjs` with `tsx` loading TypeScript
+  sources (`node --import tsx --test test/*.test.mjs`). It is the PR gate.
+- `npm run build` runs `tsc --noEmit && vite build` and must produce `dist/`.
+- `npm run typecheck` runs `tsc --noEmit` alone.
+- Node 20+ is required by `engines`; `tsx`/`vite` are devDependencies.
+
+## Layout conventions
+
+- Game/client code lives under `src/` (`src/app/` shell, `src/game/budget/`,
+  `src/game/render/`, `src/game/gltf/`, `src/game/spike/`).
+- Pure logic (budgets, quality flags, metrics) must stay importable without a DOM so
+  `node:test` can unit-test it; do not add runtime dependencies without need.
+- `three` stays pinned to `0.188.0`; WebGL2 is the default renderer and WebGPURenderer
+  stays behind the `webgpu`/`quality=high` flag with `forceWebGL` for QA.
+- Performance constants come from A3–A5 in the proposal; update the tests when budgets
+  change.
+- Spike harness lives in `spike/three-test/` with reproducible commands in
+  `notes/SPIKE-ENGINE.md`; keep other agents' notes (`OVERVIEW.md`,
+  `PHASE1-DEVICE-MATRIX.md`, `SPIKE-ENGINE-PLAYCANVAS.md`) untouched unless assigned.
 
 ## Secrets
 
@@ -27,3 +47,4 @@ CI runs exactly that command. A pull request is not ready while it fails.
 
 - `notes/INTAKE.md` — what/why/policy (written at intake).
 - `notes/OVERVIEW.md` — stack, build/test, CI and secrets (written by the first survey).
+- `notes/SPIKE-ENGINE.md` — Three.js r188/WebGL2 baseline and hero-asset spike.
