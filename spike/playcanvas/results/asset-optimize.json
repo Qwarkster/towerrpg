@@ -1,0 +1,32 @@
+{
+  "source": {
+    "file": "hero_fighter_textured.glb",
+    "bytes": 33981712,
+    "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3"
+  },
+  "output": {
+    "file": "assets/hero_fighter_textured.meshopt.glb",
+    "bytes": 9094236,
+    "sha256": "73aa3511b642710fdbf841063249f9238235ad345634936ff2e8a47108e75bf7"
+  },
+  "options": {
+    "weld": true,
+    "meshopt": {
+      "level": "medium",
+      "method": "QUANTIZE",
+      "encoder": "meshoptimizer MeshoptEncoder"
+    }
+  },
+  "before": {
+    "bytes": 33981712,
+    "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+    "meshes": 1,
+    "primitives": 1,
+    "accessors": 4
+  },
+  "after": {
+    "bytes": 9094236,
+    "reductionRatio": 0.2676
+  },
+  "optimizeMs": 2463
+}
