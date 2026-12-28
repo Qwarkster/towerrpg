@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TowerRPG Three.js spike</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0e15; color: #eef2ff; font-family: system-ui, sans-serif; }
+      #spike-canvas { display: block; width: 100vw; height: 100vh; }
+      #spike-panel { position: fixed; left: 12px; top: 12px; padding: 10px 12px; border-radius: 10px; background: rgb(13 16 24 / 0.8); font: 12px/1.4 ui-monospace, monospace; white-space: pre; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="spike-canvas"></canvas>
+    <pre id="spike-panel">loading spike...</pre>
+    <script type="module" src="/src/app/spike.ts"></script>
+  </body>
+</html>
