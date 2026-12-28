@@ -1,0 +1,144 @@
+/* TowerRPG PWA shell seam (banners + install/update affordances).
+   Scoped to #pwa-root, outside #hud-root, so HUD fixtures and the HUD bridge
+   contract are untouched. DOM text only, safe-area aware, WCAG 2.2 AA targets
+   (44 px controls, high-contrast text and focus ring, no motion required). */
+
+#pwa-root {
+  --pwa-panel: rgb(17 22 52 / 0.97);
+  --pwa-border: rgb(245 208 97 / 0.78);
+  --pwa-text: #eef2ff;
+  --pwa-amber: #ffd27a;
+  --pwa-teal: #5eead4;
+  --pwa-on-amber: #241403;
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  color: var(--pwa-text);
+  font-family: Inter, Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#pwa-root [hidden] {
+  display: none !important;
+}
+
+#pwa-root *,
+#pwa-root *::before,
+#pwa-root *::after {
+  box-sizing: border-box;
+}
+
+#pwa-root .pwa-rail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px), 12px) 0;
+  pointer-events: none;
+}
+
+#pwa-root .pwa-banner {
+  pointer-events: auto;
+  width: min(100%, 540px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 8px 10px 8px 12px;
+  background: var(--pwa-panel);
+  border: 1.5px solid var(--pwa-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.6);
+  color: var(--pwa-text);
+}
+
+#pwa-root .pwa-banner-http {
+  border-color: rgb(255 179 71 / 0.9);
+  background: rgb(26 20 8 / 0.97);
+}
+
+#pwa-root .pwa-banner-text {
+  flex: 1 1 12rem;
+  margin: 0;
+  min-width: 0;
+  color: var(--pwa-text);
+  overflow-wrap: anywhere;
+}
+
+#pwa-root .pwa-banner-http .pwa-banner-text {
+  color: var(--pwa-amber);
+}
+
+#pwa-root .pwa-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+#pwa-root .pwa-btn,
+#pwa-root .pwa-icon-btn {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: manipulation;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+#pwa-root .pwa-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  border: 1.5px solid rgb(184 194 228 / 0.7);
+  background: rgb(11 14 34 / 0.9);
+  color: var(--pwa-text);
+}
+
+#pwa-root .pwa-btn-primary {
+  border-color: var(--pwa-amber);
+  background: #f5d061;
+  color: var(--pwa-on-amber);
+}
+
+#pwa-root .pwa-icon-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  border: 1.5px solid rgb(184 194 228 / 0.6);
+  background: rgb(11 34 34 / 0.64);
+  color: var(--pwa-text);
+}
+
+#pwa-root .pwa-btn:focus-visible,
+#pwa-root .pwa-icon-btn:focus-visible {
+  outline: 3px solid var(--pwa-teal);
+  outline-offset: 2px;
+}
+
+#pwa-root .pwa-btn:active,
+#pwa-root .pwa-icon-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pwa-root .pwa-btn:active,
+  #pwa-root .pwa-icon-btn:active {
+    transform: none;
+  }
+}
