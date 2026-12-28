@@ -1,0 +1,206 @@
+{
+  "schema": "towerrpg.hud-fixture/v0.1",
+  "id": "variant-large-text",
+  "title": "Accessibility variant — large text (145%)",
+  "sourceComp": "accessibility/variant-large-text-hud.png",
+  "viewport": {
+    "width": 1080,
+    "height": 1920,
+    "referenceCss": {
+      "width": 390,
+      "height": 844
+    },
+    "dprCap": 2
+  },
+  "seed": 101,
+  "clock": {
+    "nowMs": 0,
+    "fixture": true
+  },
+  "snapshot": {
+    "revision": 1,
+    "mode": "combat",
+    "combat": {
+      "intensity": "idle",
+      "floor": {
+        "current": 12,
+        "total": 30,
+        "tier": "Ember Vault",
+        "direction": "ascent",
+        "wave": 3,
+        "wavesTotal": 5,
+        "progress": 0.68,
+        "nextFloor": 13
+      },
+      "resources": {
+        "gold": 12480,
+        "goldPerMin": 412,
+        "emberShards": 36,
+        "gems": 85
+      },
+      "player": {
+        "name": "Kael",
+        "archetype": "Ember Warden",
+        "level": 14,
+        "hp": 1840,
+        "hpMax": 2400,
+        "shield": 144
+      },
+      "enemy": {
+        "id": "cinder-wraith",
+        "name": "Cinder Wraith",
+        "levelLabel": "Lv 12",
+        "hp": 420,
+        "hpMax": 1000,
+        "trailingHp": 500,
+        "statusTags": [
+          {
+            "kind": "weak",
+            "label": "Weak: Frost"
+          },
+          {
+            "kind": "resist",
+            "label": "Resists Ember"
+          }
+        ],
+        "alert": false
+      },
+      "autoBattle": true,
+      "skills": [
+        {
+          "id": "cleave",
+          "key": "1",
+          "name": "CLEAVE",
+          "icon": "sword",
+          "state": "ready"
+        },
+        {
+          "id": "ward",
+          "key": "2",
+          "name": "WARD",
+          "icon": "shield",
+          "state": "ready"
+        },
+        {
+          "id": "lance",
+          "key": "3",
+          "name": "LANCE",
+          "icon": "bolt",
+          "state": "ready"
+        },
+        {
+          "id": "inferno",
+          "key": "ULT",
+          "name": "INFERNO",
+          "icon": "flame",
+          "state": "charging",
+          "charge": 0.8
+        }
+      ],
+      "strike": {
+        "state": "ready",
+        "timing": null
+      },
+      "telegraph": null,
+      "prompt": null,
+      "combo": null,
+      "floaters": [
+        {
+          "id": "f-1",
+          "kind": "damage",
+          "text": "412",
+          "x": 560,
+          "y": 676
+        },
+        {
+          "id": "f-2",
+          "kind": "damage",
+          "text": "128",
+          "x": 780,
+          "y": 730
+        }
+      ]
+    },
+    "sessionReturn": null,
+    "onboarding": null,
+    "settings": {
+      "textScale": 145,
+      "highContrast": false,
+      "reduceMotion": false,
+      "haptics": true,
+      "colorblind": "off",
+      "enemyHpPatterns": false,
+      "flashIntensity": "low",
+      "oneThumb": true,
+      "autoBattleDefault": true,
+      "audio": {
+        "master": 0.7,
+        "music": 0.7,
+        "sfx": 0.7
+      }
+    },
+    "capabilities": {
+      "vibration": true
+    },
+    "scene": {
+      "context": "ok",
+      "paused": false,
+      "quality": "high"
+    }
+  },
+  "expected": {
+    "screen": "01",
+    "mode": "combat",
+    "variant": "large-text",
+    "visualBaseline": "visual/variant-large-text-390x844.png",
+    "requiredTestIds": [
+      "hud-floor",
+      "hud-floor-title",
+      "hud-floor-sub",
+      "hud-floor-direction",
+      "hud-floor-progress",
+      "hud-resource-gold",
+      "hud-resource-embers",
+      "hud-resource-gems",
+      "hud-gear",
+      "hud-enemy",
+      "hud-enemy-name",
+      "hud-enemy-level",
+      "hud-enemy-pct",
+      "hud-enemy-hp",
+      "hud-enemy-tag",
+      "hud-auto-battle",
+      "hud-auto-yield",
+      "hud-float-layer",
+      "hud-player",
+      "hud-player-name",
+      "hud-player-hp-text",
+      "hud-player-hp",
+      "hud-skill-dock",
+      "hud-skill-cleave",
+      "hud-skill-ward",
+      "hud-skill-lance",
+      "hud-skill-inferno",
+      "hud-strike",
+      "hud-live-polite"
+    ],
+    "formatted": {
+      "settings": {
+        "textScale": 145,
+        "highContrast": false,
+        "reduceMotion": false,
+        "haptics": true,
+        "colorblind": "off",
+        "enemyHpPatterns": false,
+        "flashIntensity": "low",
+        "oneThumb": true,
+        "autoBattleDefault": true,
+        "audio": {
+          "master": 0.7,
+          "music": 0.7,
+          "sfx": 0.7
+        }
+      }
+    }
+  }
+}

@@ -26,7 +26,14 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 
 ## Layout
 
-- `index.html`, `src/main.ts`, `src/app/boot.ts` — portrait-first app shell entry and boot.
+- `index.html`, `src/main.ts`, `src/app/boot.ts` — portrait-first app shell entry and boot
+  (`#app > canvas#scene + #hud-root`).
+- `src/contracts/hud-bridge.ts` — HUD ↔ app-shell bridge contract v0.1 (adopted; see
+  `docs/HUD-BRIDGE-SIGNOFF.md`).
+- `src/app/hud-bridge.ts`, `src/app/settings-store.ts`, `src/app/save-api.ts` — shell bridge
+  adapter, pausable clock, shared settings store and idle-claim idempotency client.
+- `src/app/hud-fixtures.ts`, `src/app/stage-pose.ts` — HUD fixture query/loader and the fixed
+  portrait camera pose (top 25% / bottom 40% HUD bands).
 - `src/styles/app.css` — mobile HUD/app-shell styles (48 px touch targets, safe-area insets, reduced motion).
 - `src/game/budget/budgets.ts` — A3–A5 performance budgets and validators.
 - `src/game/render/` — quality flags (`quality.ts`), renderer creation (`renderer.ts`), scene stage.
@@ -35,7 +42,7 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `spike/three-test/` — standalone Three.js spike harness page (`spike` entry in `vite.config.ts`).
 - `scripts/spike-*.mjs` — reproducible spike measurement scripts.
 - `public/assets/` — vendored stage assets (`hero_fighter_textured.glb`).
-- `test/` — `node:test` suite.
+- `test/` — `node:test` suite; `test/fixtures/hud/` — vendored HUD fixtures (dev/test only).
 - `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).
 - No GitHub Actions workflow yet: the towerrpg Actions policy exception is being
   landed separately; local `npm test` / `npm run build` evidence is the gate.

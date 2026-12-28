@@ -1,0 +1,188 @@
+{
+  "schema": "towerrpg.hud-fixture/v0.1",
+  "id": "onboarding-step2",
+  "title": "Screen 10 — First-run onboarding, step 2 of 3",
+  "sourceComp": "screens/10-first-run-onboarding.png",
+  "viewport": {
+    "width": 1080,
+    "height": 1920,
+    "referenceCss": {
+      "width": 390,
+      "height": 844
+    },
+    "dprCap": 2
+  },
+  "seed": 1010,
+  "clock": {
+    "nowMs": 0,
+    "fixture": true
+  },
+  "snapshot": {
+    "revision": 1,
+    "mode": "onboarding",
+    "combat": {
+      "intensity": "idle",
+      "floor": {
+        "current": 12,
+        "total": 30,
+        "tier": "Ember Vault",
+        "direction": "ascent",
+        "wave": 3,
+        "wavesTotal": 5,
+        "progress": 0.68,
+        "nextFloor": 13
+      },
+      "resources": {
+        "gold": 12480,
+        "goldPerMin": 412,
+        "emberShards": 36,
+        "gems": 85
+      },
+      "player": {
+        "name": "Kael",
+        "archetype": "Ember Warden",
+        "level": 14,
+        "hp": 1840,
+        "hpMax": 2400,
+        "shield": 144
+      },
+      "enemy": {
+        "id": "cinder-wraith",
+        "name": "Cinder Wraith",
+        "levelLabel": "Lv 12",
+        "hp": 420,
+        "hpMax": 1000,
+        "trailingHp": 500,
+        "statusTags": [
+          {
+            "kind": "weak",
+            "label": "Weak: Frost"
+          },
+          {
+            "kind": "resist",
+            "label": "Resists Ember"
+          }
+        ],
+        "alert": false
+      },
+      "autoBattle": false,
+      "skills": [
+        {
+          "id": "cleave",
+          "key": "1",
+          "name": "CLEAVE",
+          "icon": "sword",
+          "state": "ready"
+        },
+        {
+          "id": "ward",
+          "key": "2",
+          "name": "WARD",
+          "icon": "shield",
+          "state": "ready"
+        },
+        {
+          "id": "lance",
+          "key": "3",
+          "name": "LANCE",
+          "icon": "bolt",
+          "state": "active"
+        },
+        {
+          "id": "inferno",
+          "key": "ULT",
+          "name": "INFERNO",
+          "icon": "flame",
+          "state": "charging",
+          "charge": 0.8
+        }
+      ],
+      "strike": {
+        "state": "ready",
+        "timing": null
+      },
+      "telegraph": null,
+      "prompt": null,
+      "combo": null,
+      "floaters": []
+    },
+    "sessionReturn": null,
+    "onboarding": {
+      "active": true,
+      "step": {
+        "step": 2,
+        "totalSteps": 3,
+        "title": "Hold to aim, release to cast",
+        "body": "Press and hold EMBER LANCE to preview its arc. Release inside the gold ring for a Perfect Cast: +35% damage and a short slow-motion beat.",
+        "note": "One-thumb reach: all skills sit in the lower 40% of the screen",
+        "targetTestId": "hud-skill-lance",
+        "skippable": true
+      },
+      "paused": true
+    },
+    "settings": {
+      "textScale": 100,
+      "highContrast": false,
+      "reduceMotion": false,
+      "haptics": true,
+      "colorblind": "off",
+      "enemyHpPatterns": false,
+      "flashIntensity": "low",
+      "oneThumb": true,
+      "autoBattleDefault": true,
+      "audio": {
+        "master": 0.7,
+        "music": 0.7,
+        "sfx": 0.7
+      }
+    },
+    "capabilities": {
+      "vibration": true
+    },
+    "scene": {
+      "context": "ok",
+      "paused": true,
+      "quality": "high"
+    }
+  },
+  "expected": {
+    "screen": "10",
+    "mode": "onboarding",
+    "visualBaseline": "visual/onboarding-step2-390x844.png",
+    "requiredTestIds": [
+      "coach-card",
+      "coach-step",
+      "coach-skip",
+      "coach-title",
+      "coach-body",
+      "coach-dots",
+      "coach-back",
+      "coach-next",
+      "coach-note",
+      "coach-highlight",
+      "hud-skill-lance",
+      "hud-strike",
+      "hud-floor",
+      "hud-enemy",
+      "hud-player"
+    ],
+    "formatted": {
+      "stepLabel": "STEP 2 OF 3",
+      "title": "Hold to aim, release to cast",
+      "body": "Press and hold EMBER LANCE to preview its arc. Release inside the gold ring for a Perfect Cast: +35% damage and a short slow-motion beat.",
+      "skip": "Skip tutorial",
+      "note": "One-thumb reach: all skills sit in the lower 40% of the screen",
+      "back": "Back",
+      "next": "Next tip"
+    },
+    "highlight": {
+      "targetTestId": "hud-skill-lance",
+      "designRect": {
+        "x": 416,
+        "y": 1704,
+        "w": 176,
+        "h": 168
+      }
+    }
+  }
+}

@@ -25,8 +25,12 @@ npm run build
 
 ## Layout conventions
 
-- Game/client code lives under `src/` (`src/app/` shell, `src/game/budget/`,
+- Game/client code lives under `src/` (`src/app/` shell, `src/contracts/` HUD bridge
+  contract, `src/hud/` HUD overlay owned by frontend, `src/game/budget/`,
   `src/game/render/`, `src/game/gltf/`, `src/game/spike/`).
+- The scene/renderer must not write DOM; HUD state flows only through the
+  `HudBridge` contract (`src/contracts/hud-bridge.ts`, `docs/HUD-BRIDGE-SIGNOFF.md`).
+  `index.html` keeps `#app > canvas#scene + #hud-root` as the single overlay seam.
 - Pure logic (budgets, quality flags, metrics) must stay importable without a DOM so
   `node:test` can unit-test it; do not add runtime dependencies without need.
 - `three` stays pinned to `0.188.0`; WebGL2 is the default renderer and WebGPURenderer

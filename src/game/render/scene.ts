@@ -1,12 +1,15 @@
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import type { StagePose } from "../../app/stage-pose";
 
 export interface Stage {
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
   readonly lights: readonly THREE.Light[];
   readonly addModel: (gltf: GLTF) => THREE.Object3D;
+  readonly applyPose: (pose: StagePose) => void;
   readonly update: (elapsedMs: number) => void;
+  readonly lastElapsedMs: () => number;
   readonly dispose: () => void;
 }
 
@@ -19,9 +22,14 @@ export function createStage(scene: THREE.Scene): Stage {
   rim.position.set(-4, 3, -5);
   scene.add(ambient, key, rim);
   scene.background = new THREE.Color(0x0d1018);
+  scene.fog = new THREE.Fog(0x0b0e22, 6, 22);
   const float = new THREE.Group();
   scene.add(float);
   let model: THREE.Object3D | null = null;
+  let elapsedMs = 0;
+  // Camera pose derived from the HUD zone contract: hero sits lower-centre in the clear band.
+  let cameraHeight = 0.56;
+  let cameraLookY = 0.42;
 
   const stage: Stage = {
     scene,
@@ -38,15 +46,23 @@ export function createStage(scene: THREE.Scene): Stage {
       normalized.scale.setScalar(1 / height);
       float.add(normalized);
       model = normalized;
-      camera.position.set(0.95, 0.75, 1.75);
-      camera.lookAt(0, 0.42, 0);
+      camera.position.set(0.95, cameraHeight, 1.75);
+      camera.lookAt(0, cameraLookY, 0);
       return normalized;
     },
-    update: (elapsedMs: number) => {
+    applyPose: (pose: StagePose) => {
+      // Hero sits lower-centre in the clear band (plan §5.2 obligation 1); the rig keeps the
+      // hem in frame while the header/dock bands stay dark and low-detail behind the HUD.
+      cameraHeight = 0.3 + pose.headerFraction * 1.5;
+      cameraLookY = Math.max(0.38, 0.15 + (pose.hero.y + 1) * 0.42);
+    },
+    update: (nextElapsedMs: number) => {
+      elapsedMs = nextElapsedMs;
       const t = elapsedMs / 1000;
       if (model) model.rotation.y = t * 0.45;
       float.position.y = Math.sin(t * 1.8) * 0.015;
     },
+    lastElapsedMs: () => elapsedMs,
     dispose: () => {
       scene.remove(ambient, key, rim, float);
     },

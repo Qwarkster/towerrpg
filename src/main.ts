@@ -1,25 +1,109 @@
 import "./styles/app.css";
 import { bootApp, startRenderLoop } from "./app/boot";
+import { createFrameCoalescer, createShellBridge, createShellClock, mountHudIfPresent } from "./app/hud-bridge";
+import { applyDocumentState } from "./app/dom-document";
+import { createSettingsStore, createShellController, loadSettings, osDefaultSettings } from "./app/settings-store";
+import type { HudSettings } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
+import { readQualityFlags } from "./game/render/quality";
 
-const canvas = document.getElementById("stage-canvas") as HTMLCanvasElement | null;
+const app = document.getElementById("app");
+const canvas = document.getElementById("scene") as HTMLCanvasElement | null;
+const hudRoot = document.getElementById("hud-root");
 const overlay = document.getElementById("loading-overlay");
 const progressBar = document.getElementById("load-progress") as HTMLProgressElement | null;
 const fallback = document.getElementById("fallback-panel");
 const fallbackReason = document.getElementById("fallback-reason");
-const rendererValue = document.getElementById("renderer-value");
-const tierValue = document.getElementById("tier-value");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const descriptionMeta = document.querySelector('meta[name="description"]');
+
+const reducedMotionQuery = typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+const hasVibration = typeof navigator !== "undefined" && "vibrate" in navigator;
+
+function safeStorage(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+const dataKeyFor = (attr: string) => attr.replace(/^data-/, "").replace(/-([a-z])/g, (_, c: string) => c.toUpperCase());
 
 async function main(): Promise<void> {
-  if (!canvas) return;
+  if (!canvas || !app || !hudRoot) return;
+  const search = window.location.search;
+  const quality = readQualityFlags(search, window.devicePixelRatio || 1);
+  const osReducedMotion = reducedMotionQuery?.matches ?? false;
+  const storage = safeStorage();
+  // OS defaults + persisted override; the single settings source for scene and HUD (obligation 5).
+  const baseSettings = osDefaultSettings(osReducedMotion, hasVibration);
+  const clock = createShellClock(Math.round(performance.now()));
+  const settings = createSettingsStore({ initial: loadSettings(baseSettings, storage), storage, now: clock.now });
+  let sceneMotion = osReducedMotion ? 0 : 1;
+  const applyProjection = (next: HudSettings) => {
+    sceneMotion = osReducedMotion || next.reduceMotion ? 0 : 1;
+  };
+  const controller = createShellController({
+    settings,
+    initialScene: { context: "ok", paused: false, quality: quality.tierId === "high" || quality.tierId === "low" ? quality.tierId : "mid" },
+    vibration: hasVibration,
+    now: clock.now,
+    schedule: (flush) => {
+      const id = requestAnimationFrame(flush);
+      return () => cancelAnimationFrame(id);
+    },
+  });
+
+  // One per-frame pass: coalesced HUD snapshot delivery + shell-owned document chrome.
+  const coalescer = createFrameCoalescer(() => {
+    applyProjection(settings.get());
+  }, (flush) => {
+    const id = requestAnimationFrame(flush);
+    return () => cancelAnimationFrame(id);
+  });
+  controller.subscribe((snapshot) => {
+    coalescer.request(snapshot);
+    clock.setPaused(snapshot.scene.paused || snapshot.scene.context === "lost");
+    applyDocumentState(snapshot, {
+      title: (value) => { if (document.title !== value) document.title = value; },
+      setMetaDescription: (value) => { if (descriptionMeta && descriptionMeta.getAttribute("content") !== value) descriptionMeta.setAttribute("content", value); },
+      setThemeColor: (value) => { if (themeMeta && themeMeta.getAttribute("content") !== value) themeMeta.setAttribute("content", value); },
+      setSceneAttributes: (attrs) => {
+        for (const [key, value] of Object.entries(attrs)) {
+          if (app.dataset[dataKeyFor(key)] !== value) app.setAttribute(key, value);
+        }
+      },
+    });
+  });
+
+  // The HUD owns all in-HUD DOM; the shell only creates the room and mounts it once.
+  const bridge = createShellBridge({
+    getSnapshot: controller.snapshot,
+    subscribe: controller.subscribe,
+    onEvent: controller.events,
+    commands: controller.commands,
+    clock,
+  });
+  const hudHandle = await mountHudIfPresent(hudRoot, bridge);
+  if (hudHandle) {
+    (window as unknown as { __towerrpgHud?: unknown }).__towerrpgHud = {
+      loadFixture: hudHandle.loadFixture,
+      advanceClock: hudHandle.advanceClock,
+      getSnapshot: bridge.getSnapshot,
+      commands: bridge.commands,
+    };
+  }
+
   const result = await bootApp({
     canvas,
+    search,
     onAssetProgress: (loaded, total) => {
       if (progressBar && total > 0) progressBar.value = Math.min(100, Math.round((loaded / total) * 100));
     },
+    onContextChange: (context) => controller.setContext(context),
   });
-  if (tierValue) tierValue.textContent = result.quality.tierId;
-  if (rendererValue) rendererValue.textContent = result.renderer;
+  controller.setQuality(result.quality.tierId === "high" || result.quality.tierId === "low" ? result.quality.tierId : "mid");
   if (result.renderer === "fallback" || !result.surface || !result.stage) {
     fallback?.removeAttribute("hidden");
     if (fallbackReason && result.fallbackReason) fallbackReason.textContent = result.fallbackReason;
@@ -34,14 +118,36 @@ async function main(): Promise<void> {
     firstPlayableMs: Math.round(result.firstPlayableMs),
     assetBytes: result.assetBytes,
     modelSummary: result.modelSummary,
+    hudMounted: hudHandle !== null,
   };
+  let previous = performance.now();
   let frames = 0;
-  startRenderLoop(result, () => {
-    frames += 1;
-    if (frames === 1) document.documentElement.dataset.ready = "true";
-  });
+  const stopLoop = startRenderLoop(
+    result,
+    () => {
+      frames += 1;
+      if (frames === 1) document.documentElement.dataset.ready = "true";
+    },
+    () => {
+      // Pause flags, a hidden tab, lost context and reduced motion stop the scene clock (obligations 3/5).
+      if (coalescer.isPending()) coalescer.flush();
+      const hidden = typeof document !== "undefined" && document.hidden === true;
+      const scene = controller.snapshot().scene;
+      const now = performance.now();
+      clock.tick(now - previous, hidden || scene.paused || scene.context === "lost");
+      previous = now;
+      return !hidden && !scene.paused && scene.context !== "lost";
+    },
+    () => sceneMotion === 0,
+  );
   const summary = `first-playable ${Math.round(result.firstPlayableMs)} ms, assets ${formatBytes(result.assetBytes)}`;
   document.documentElement.dataset.bootSummary = summary;
+  window.addEventListener("pagehide", () => {
+    stopLoop();
+    hudHandle?.destroy();
+    controller.dispose();
+    coalescer.dispose();
+  }, { once: true });
 }
 
 void main();

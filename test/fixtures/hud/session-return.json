@@ -1,0 +1,150 @@
+{
+  "schema": "towerrpg.hud-fixture/v0.1",
+  "id": "session-return",
+  "title": "Screen 07 — Session return summary and idle claim",
+  "sourceComp": "screens/07-session-return-summary.png",
+  "viewport": {
+    "width": 1080,
+    "height": 1920,
+    "referenceCss": {
+      "width": 390,
+      "height": 844
+    },
+    "dprCap": 2
+  },
+  "seed": 707,
+  "clock": {
+    "nowMs": 0,
+    "fixture": true
+  },
+  "snapshot": {
+    "revision": 1,
+    "mode": "session-return",
+    "combat": null,
+    "sessionReturn": {
+      "playerName": "Kael",
+      "awayMs": 27720000,
+      "floorHeld": {
+        "current": 12,
+        "tier": "Ember Vault"
+      },
+      "idleCap": {
+        "capMs": 28800000,
+        "remainingMs": 1080000,
+        "ratePerMin": 412
+      },
+      "earnings": [
+        {
+          "id": "gold",
+          "label": "Gold",
+          "amountLabel": "+2,140",
+          "icon": "coin",
+          "kind": "currency"
+        },
+        {
+          "id": "ember-shards",
+          "label": "Ember Shards",
+          "amountLabel": "+18",
+          "icon": "crystal",
+          "kind": "currency"
+        },
+        {
+          "id": "soul-embers",
+          "label": "Soul Embers",
+          "amountLabel": "+4",
+          "icon": "flame",
+          "kind": "currency"
+        },
+        {
+          "id": "ember-forged-plate",
+          "label": "Ember-forged Plate",
+          "amountLabel": "×1",
+          "icon": "shield",
+          "kind": "item"
+        },
+        {
+          "id": "cinder-dust",
+          "label": "Cinder Dust",
+          "amountLabel": "+12",
+          "icon": "sparkles",
+          "kind": "item"
+        }
+      ],
+      "report": {
+        "wavesCleared": 2,
+        "wavesTotal": 5,
+        "nowAtWave": 3,
+        "floorAttempts": 0,
+        "guardianAtPercent": 68,
+        "autoEquipped": 2
+      },
+      "dailyBonus": {
+        "ready": true,
+        "goldBonusPercent": 50,
+        "durationMs": 1800000,
+        "resetsInMs": 15120000
+      },
+      "boosts": {
+        "available": 1
+      },
+      "footerNote": "Offline idle starts after 2 min · saves every 15s · install PWA for push reminders"
+    },
+    "onboarding": null,
+    "settings": {
+      "textScale": 100,
+      "highContrast": false,
+      "reduceMotion": false,
+      "haptics": true,
+      "colorblind": "off",
+      "enemyHpPatterns": false,
+      "flashIntensity": "low",
+      "oneThumb": true,
+      "autoBattleDefault": true,
+      "audio": {
+        "master": 0.7,
+        "music": 0.7,
+        "sfx": 0.7
+      }
+    },
+    "capabilities": {
+      "vibration": true
+    },
+    "scene": {
+      "context": "ok",
+      "paused": true,
+      "quality": "high"
+    }
+  },
+  "expected": {
+    "screen": "07",
+    "mode": "session-return",
+    "visualBaseline": "visual/session-return-390x844.png",
+    "requiredTestIds": [
+      "sheet-session-return",
+      "ret-close",
+      "ret-cap",
+      "ret-cap-progress",
+      "ret-earnings",
+      "ret-report",
+      "ret-daily",
+      "ret-claim",
+      "ret-boost",
+      "ret-footer-note"
+    ],
+    "formatted": {
+      "title": "Welcome back, Kael",
+      "sub": "Away 7h 42m · squad held Floor 12 in Ember Vault",
+      "capTitle": "IDLE CAP 8h · 18m until full",
+      "capSub": "Idle earns for 8h offline · extend to 12h in Settings",
+      "rateChip": "412 gold / min",
+      "reportLine1": "Waves cleared: 2 of 5 · now at Wave 3",
+      "reportLine2": "Floor 13 attempt: 0 · Guardian awaits at 68%",
+      "reportLine3": "Squad auto-equipped 2 upgrades while you were away",
+      "dailyTitle": "DAILY FIRST CLEAR READY",
+      "dailySub": "+50% gold for 30 minutes · resets in 4h 12m",
+      "claim": "Claim & Continue",
+      "boost": "Boost rewards ×2 · 1 free",
+      "footer": "Offline idle starts after 2 min · saves every 15s · install PWA for push reminders"
+    }
+  }
+}

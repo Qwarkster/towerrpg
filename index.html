@@ -8,14 +8,11 @@
     <title>TowerRPG</title>
   </head>
   <body>
-    <div id="app" class="app-shell" data-orientation="portrait">
-      <header class="hud-top" aria-label="Tower status">
-        <div class="hud-chip">Floor <strong id="floor-value">1</strong></div>
-        <div class="hud-chip">Tier <strong id="tier-value">mid</strong></div>
-        <div class="hud-chip">Renderer <strong id="renderer-value">webgl2</strong></div>
-      </header>
-      <main class="stage" aria-label="Tower stage">
-        <canvas id="stage-canvas" aria-label="3D tower stage"></canvas>
+    <div id="app" class="app-shell" data-orientation="portrait" data-mode="combat" data-context="ok" data-paused="false" data-quality="mid">
+      <canvas id="scene" class="scene-canvas" aria-hidden="true"></canvas>
+      <!-- Frontend owns #hud-root (all HUD DOM, CSS, focus and live regions). The shell only mounts it. -->
+      <div id="hud-root"></div>
+      <div class="stage-layer" id="loading-layer">
         <div class="stage-overlay" id="loading-overlay" role="status" aria-live="polite">
           <p>Tuning the tower...</p>
           <progress id="load-progress" max="100" value="0"></progress>
@@ -24,11 +21,7 @@
           <h1>TowerRPG needs WebGL 2</h1>
           <p id="fallback-reason">This browser could not create a WebGL 2 context. Try a current mobile browser or enable hardware acceleration.</p>
         </section>
-      </main>
-      <nav class="hud-bottom" aria-label="Primary actions">
-        <button type="button" id="skill-button" class="action-button">Skill</button>
-        <button type="button" id="descend-button" class="action-button primary">Descend</button>
-      </nav>
+      </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
