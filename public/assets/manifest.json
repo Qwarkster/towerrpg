@@ -1,0 +1,307 @@
+{
+  "schema": "towerrpg.asset-manifest/v1",
+  "generated": "2026-12-28",
+  "description": "Production decimated hero LOD derivatives (A5 Step 1) with meshopt compression. All 3 embedded 512x512 PNG textures are byte-identical to the source; material Default preserves baseColor, normal and occlusion maps.",
+  "source": {
+    "path": "public/assets/hero_fighter_textured.glb",
+    "canonicalPackagePath": "agents/generalist/artifacts/towerrpg-visuals-3d/models/hero_fighter_textured.glb",
+    "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+    "bytes": 33981712,
+    "triangles": 310710,
+    "vertices": 932130,
+    "uniquePositions": 155415,
+    "uniquePositionUv": 167516,
+    "textures": 3,
+    "texturePngSha256": [
+      "3761b3018b56f8d408e7d3946c031e2a4b5dabc22082adec9c4e3c7acc495391",
+      "7f73c5884b8a8136b13919006affa75c1502a788bf8285a67f1ef8b23da1f39a",
+      "3adfb4818e912af95bbe3ae8a40c6b8ec0bfad4c0f805ba8186a3ee9a3eb5491"
+    ]
+  },
+  "pipeline": {
+    "name": "merge-by-position + UV-seam-preserving permissive meshoptimizer decimation + crease-60 normals + quantize + EXT_meshopt_compression (FILTER/high)",
+    "script": "scripts/assets/build-hero-lods.mjs",
+    "commandTemplate": "node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb public/assets/hero_fighter.<lod>.meshopt.glb <targetTris> --normal=crease --angle=60 --uvweight=0.05 --level=high --report=<report.json>",
+    "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+    "toolVersions": {
+      "node": "v20.20.2",
+      "@gltf-transform/core": "4.5.1",
+      "@gltf-transform/extensions": "4.5.1",
+      "@gltf-transform/functions": "4.5.1",
+      "meshoptimizer": "1.3.0"
+    },
+    "gzipMeasure": "gzip -9 -c <file> | wc -c",
+    "date": "2026-12-28",
+    "notes": [
+      "Source is a 310,710-triangle unindexed triangle soup with per-corner flat NORMALs and 932,130 vertices; merging by exact POSITION gives 155,415 unique positions and 167,516 unique (position, UV) vertices.",
+      "UV seams are preserved by splitting vertices per (position, UV) and decimating with meshoptimizer simplifyWithAttributes (UV attribute weight 0.05, Permissive flag): 0 geometric seam cracks across all three LODs.",
+      "Normals are recomputed as area-weighted crease normals at 60 degrees, keeping hard CAD edges crisp while sharing normals on smooth surfaces; vertex counts stay under the approved ceilings.",
+      "meshopt level high uses EXT_meshopt_compression FILTER method + KHR_mesh_quantization (POSITION Int16 normalized, NORMAL Int8 normalized, TEXCOORD_0 Uint16 normalized); gltf-transform quantize re-expresses the mesh node translation/scale so world-space geometry is unchanged (bbox matches source within 0.1 units).",
+      "The three 512x512 PNG images (baseColor, occlusionRoughnessMetallic, normal) are embedded byte-identical to the source; material Default keeps all three texture slots.",
+      "The existing 34 MB public/assets/hero_fighter_textured.glb source remains untouched for a separate cleanup PR (plan binary policy item 1, optional); runtime should reference the LOD0 derivative."
+    ]
+  },
+  "budgetPolicy": {
+    "units": "decimal bytes/MB as in notes/ASSET-OPTIMISATION.md (1 MB = 1,000,000 bytes); gzipBytes measured with gzip -9 -c",
+    "totalNewProductionHeroRawBytesMax": 3000000,
+    "singleAssetPmApprovalThresholdRawBytes": 2000000,
+    "singleAssetPmApprovalThresholdGzipBytes": 1500000
+  },
+  "assets": [
+    {
+      "id": "hero_fighter.lod0",
+      "path": "public/assets/hero_fighter.lod0.meshopt.glb",
+      "url": "./assets/hero_fighter.lod0.meshopt.glb",
+      "role": "hero",
+      "lod": "LOD0",
+      "label": "Aurelian Vanguard hero LOD0 (high / first playable)",
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "sha256": "743e0fa9f10ab7fdcf867299fdb3bc9ffa5a5e2b8b6e006c22a049e848220936",
+      "bytes": 886476,
+      "gzipBytes": 774220,
+      "triangles": 78000,
+      "vertices": 46073,
+      "textures": 3,
+      "material": "Default",
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.0001012097709462978,
+      "simplificationErrorAbs": 0.02116339613739915,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb public/assets/hero_fighter.lod0.meshopt.glb 78000 --normal=crease --angle=60 --uvweight=0.05 --level=high --report=agents/generalist/artifacts/towerrpg-a5-step1/reports/hero_fighter.lod0.report.json",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 80000,
+          "vertices": 50000,
+          "rawBytes": 1200000,
+          "gzipBytes": 1200000
+        },
+        "targets": {
+          "gzipBytes": 900000
+        },
+        "measured": {
+          "triangles": 78000,
+          "vertices": 46073,
+          "rawBytes": 886476,
+          "gzipBytes": 774220
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true,
+          "gzipTarget": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.999,
+        "worstPsnrDb": 35.98,
+        "worstFgMae": 0.935,
+        "sideBySide": "docs/assets-qa/hero_fighter-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/hero_fighter-lod-diff-heatmap.png",
+        "metricsJson": "agents/generalist/artifacts/towerrpg-a5-step1/qa/metrics.json"
+      }
+    },
+    {
+      "id": "hero_fighter.lod1",
+      "path": "public/assets/hero_fighter.lod1.meshopt.glb",
+      "url": "./assets/hero_fighter.lod1.meshopt.glb",
+      "role": "hero",
+      "lod": "LOD1",
+      "label": "Aurelian Vanguard hero LOD1 (mid)",
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "sha256": "3c64faa0dd69f1fab1471d1b30cd6bdb298b6be164894eafa5950747369eaaa5",
+      "bytes": 629040,
+      "gzipBytes": 585027,
+      "triangles": 31500,
+      "vertices": 19380,
+      "textures": 3,
+      "material": "Default",
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.00019298415281809866,
+      "simplificationErrorAbs": 0.040353812049400695,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb public/assets/hero_fighter.lod1.meshopt.glb 31500 --normal=crease --angle=60 --uvweight=0.05 --level=high --report=agents/generalist/artifacts/towerrpg-a5-step1/reports/hero_fighter.lod1.report.json",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 32000,
+          "vertices": 20000,
+          "rawBytes": 800000,
+          "gzipBytes": 650000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 31500,
+          "vertices": 19380,
+          "rawBytes": 629040,
+          "gzipBytes": 585027
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9986,
+        "worstPsnrDb": 34.06,
+        "worstFgMae": 1.174,
+        "sideBySide": "docs/assets-qa/hero_fighter-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/hero_fighter-lod-diff-heatmap.png",
+        "metricsJson": "agents/generalist/artifacts/towerrpg-a5-step1/qa/metrics.json"
+      }
+    },
+    {
+      "id": "hero_fighter.lod2",
+      "path": "public/assets/hero_fighter.lod2.meshopt.glb",
+      "url": "./assets/hero_fighter.lod2.meshopt.glb",
+      "role": "hero",
+      "lod": "LOD2",
+      "label": "Aurelian Vanguard hero LOD2 (low)",
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "sha256": "96cf124ebb018416f4761c820d62c845f4b357a31188cd47b3dcf3d80d8cd02f",
+      "bytes": 532960,
+      "gzipBytes": 510835,
+      "triangles": 15000,
+      "vertices": 9728,
+      "textures": 3,
+      "material": "Default",
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.0003558865573722869,
+      "simplificationErrorAbs": 0.07441740183011891,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb public/assets/hero_fighter.lod2.meshopt.glb 15000 --normal=crease --angle=60 --uvweight=0.05 --level=high --report=agents/generalist/artifacts/towerrpg-a5-step1/reports/hero_fighter.lod2.report.json",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 16000,
+          "vertices": 10000,
+          "rawBytes": 650000,
+          "gzipBytes": 550000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 15000,
+          "vertices": 9728,
+          "rawBytes": 532960,
+          "gzipBytes": 510835
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9979,
+        "worstPsnrDb": 31.83,
+        "worstFgMae": 1.609,
+        "sideBySide": "docs/assets-qa/hero_fighter-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/hero_fighter-lod-diff-heatmap.png",
+        "metricsJson": "agents/generalist/artifacts/towerrpg-a5-step1/qa/metrics.json"
+      }
+    }
+  ],
+  "totals": {
+    "assets": 3,
+    "rawBytes": 2048476,
+    "gzipBytes": 1870082,
+    "triangles": 124500,
+    "vertices": 75181,
+    "allWithinBudgets": true,
+    "within3MBRawBudget": true,
+    "anySingleAssetNeedsPmApproval": false
+  },
+  "qa": {
+    "method": "Three.js r188 GLTFLoader + meshopt_decoder.module.js (three@0.188.0), WebGL2 in headless Chromium 131 (SwiftShader), identical camera/lights/material across original and LOD0/1/2; 5 views (front, three-quarter, side, back, torso close-up) at 640x800.",
+    "renderer": "188",
+    "assetsLoadedCleanly": {
+      "original": {
+        "errors": [],
+        "triangles": 310710,
+        "vertices": 932130,
+        "textures": 3
+      },
+      "lod0": {
+        "errors": [],
+        "triangles": 78000,
+        "vertices": 46073,
+        "textures": 3
+      },
+      "lod1": {
+        "errors": [],
+        "triangles": 31500,
+        "vertices": 19380,
+        "textures": 3
+      },
+      "lod2": {
+        "errors": [],
+        "triangles": 15000,
+        "vertices": 9728,
+        "textures": 3
+      }
+    },
+    "sideBySide": "docs/assets-qa/hero_fighter-lod-side-by-side.png",
+    "diffHeatmap": "docs/assets-qa/hero_fighter-lod-diff-heatmap.png",
+    "fullResolutionArtifacts": "agents/generalist/artifacts/towerrpg-a5-step1/qa/",
+    "metricsJson": "agents/generalist/artifacts/towerrpg-a5-step1/qa/metrics.json",
+    "metricsSummary": {
+      "minSilhouetteIoU": 0.9979,
+      "maxFgMae": 1.609,
+      "minPsnrDb": 31.83,
+      "p95FgDiffMax": 4.0
+    },
+    "caveat": "Headless SwiftShader WebGL2 proxy; A5 timing/first-playable measurement is Step 3 (implementer/researcher) and remains unverified until measured on the canonical reference-4G profile."
+  }
+}
