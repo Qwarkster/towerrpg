@@ -8,10 +8,11 @@ import type {
   QualityTier,
   SkillId,
   SkillKey,
-  SkillStateView,
   TextScale,
 } from "../contracts/hud-bridge";
 import type { TierId } from "../game/budget/budgets";
+import { COMBAT_SEED, createCombatSimulation, type CombatSimulation } from "../game/combat/simulator";
+import { createSaveApiClient, type FetchLike } from "./save-api";
 
 const STORAGE_KEY = "towerrpg.settings.v1";
 const TEXT_SCALES: readonly TextScale[] = [100, 115, 125, 145];
@@ -215,8 +216,9 @@ export function motionScale(projection: Pick<SceneProjection, "reduceMotion">): 
 }
 
 // ---------------------------------------------------------------------------
-// Shell baseline gameplay model (Phase 2.1 placeholder; real combat replaces the
-// producer behind the same HudSnapshot/event surface). Kept pure for node:test.
+// Shell controller: deterministic Tier 1 combat producer (Phase 2.1), settings
+// store bridge, pause/clock flags, command log and save-API claim/boost relay.
+// Kept pure for node:test.
 // ---------------------------------------------------------------------------
 
 export interface ShellSkillSeed {
@@ -227,32 +229,21 @@ export interface ShellSkillSeed {
 }
 
 export const SHELL_SKILLS: readonly ShellSkillSeed[] = [
-  { id: "cleave", key: "1", name: "Cleave", icon: "sword" },
-  { id: "ward", key: "2", name: "Ward", icon: "shield" },
-  { id: "lance", key: "3", name: "Lance", icon: "bolt" },
-  { id: "inferno", key: "ULT", name: "Inferno", icon: "flame" },
+  { id: "cleave", key: "1", name: "CLEAVE", icon: "sword" },
+  { id: "ward", key: "2", name: "WARD", icon: "shield" },
+  { id: "lance", key: "3", name: "LANCE", icon: "bolt" },
+  { id: "inferno", key: "ULT", name: "INFERNO", icon: "flame" },
 ];
 
-/** First-run starting state the shell can honestly report before combat exists. */
+/** Deterministic starting snapshot for the combat producer (shared with tests/fallback). */
 export function createShellSnapshot(settings: HudSettings, scene: HudSnapshot["scene"], vibration: boolean): HudSnapshot {
-  const skills: SkillStateView[] = SHELL_SKILLS.map((skill) => ({ ...skill, state: "ready" as const }));
+  const simulation = createCombatSimulation({ seed: COMBAT_SEED, autoBattle: settings.autoBattleDefault, now: () => 0 });
+  const combat = simulation.getSnapshot();
+  simulation.dispose();
   return {
     revision: 0,
     mode: "combat",
-    combat: {
-      intensity: "idle",
-      floor: { current: 1, total: 30, tier: "Ember Vault", direction: "ascent", wave: 1, wavesTotal: 5, progress: 0, nextFloor: 2 },
-      resources: { gold: 0, goldPerMin: 0, emberShards: 0, gems: 0 },
-      player: { name: "Kael", archetype: "Ember Warden", level: 1, hp: 2400, hpMax: 2400, shield: 0 },
-      enemy: null,
-      autoBattle: settings.autoBattleDefault,
-      skills,
-      strike: { state: "ready", timing: null },
-      telegraph: null,
-      prompt: null,
-      combo: null,
-      floaters: [],
-    },
+    combat,
     sessionReturn: null,
     onboarding: null,
     settings,
@@ -272,6 +263,8 @@ export interface ShellController {
   readonly subscribe: (listener: (snapshot: HudSnapshot) => void) => () => void;
   readonly events: (listener: (event: HudEvent) => void) => () => void;
   readonly emit: (event: HudEvent) => void;
+  /** Advance the live combat simulation by a fixed-timestep slice; paused sheets stop it. */
+  readonly tick: (deltaMs: number) => void;
   readonly setPaused: (paused: boolean) => void;
   readonly setContext: (context: HudSnapshot["scene"]["context"]) => void;
   readonly setQuality: (quality: QualityTier) => void;
@@ -288,11 +281,18 @@ export interface ShellControllerOptions {
   readonly schedule?: (flush: () => void) => () => void;
   /** Deterministic fixture mode seeds the controller with the fixture snapshot (D6). */
   readonly initialSnapshot?: HudSnapshot;
+  /** Deterministic seed for the Tier 1 combat loop (defaults to COMBAT_SEED). */
+  readonly seed?: number;
+  /** Save-API client injection (tests/dev); undefined uses the platform fetch. */
+  readonly fetch?: FetchLike | null;
+  readonly baseUrl?: string;
+  readonly createIdempotencyKey?: () => string;
 }
 
-/** Minimal bridge state holder: revision guard, frame coalescing, command log, pause flags. */
+/** Bridge state holder: revision guard, frame coalescing, command log, pause flags, combat loop. */
 export function createShellController(options: ShellControllerOptions): ShellController {
   const now = options.now ?? (() => 0);
+  const fixtureMode = options.initialSnapshot !== undefined;
   // Frame coalescing: the shell delivers at most one snapshot per animation frame (UI-05).
   const schedule = options.schedule ?? ((flush: () => void) => {
     let timer: ReturnType<typeof setTimeout> | null = setTimeout(flush, 16);
@@ -301,13 +301,35 @@ export function createShellController(options: ShellControllerOptions): ShellCon
       timer = null;
     };
   });
-  let current = options.initialSnapshot
-    ? { ...options.initialSnapshot, settings: options.settings.get() }
-    : createShellSnapshot(options.settings.get(), options.initialScene, options.vibration ?? false);
-  let cancelFlush: (() => void) | null = null;
   const subscribers = new Set<(snapshot: HudSnapshot) => void>();
   const eventListeners = new Set<(event: HudEvent) => void>();
   const log: CommandLogEntry[] = [];
+  const emit = (event: HudEvent) => {
+    for (const listener of [...eventListeners]) listener(event);
+  };
+
+  const simulation: CombatSimulation | null = fixtureMode
+    ? null
+    : createCombatSimulation({
+        seed: options.seed ?? COMBAT_SEED,
+        autoBattle: options.settings.get().autoBattleDefault,
+        now,
+        emit,
+      });
+
+  let current: HudSnapshot = options.initialSnapshot
+    ? { ...options.initialSnapshot, settings: options.settings.get() }
+    : {
+        revision: 0,
+        mode: "combat",
+        combat: simulation!.getSnapshot(),
+        sessionReturn: null,
+        onboarding: null,
+        settings: options.settings.get(),
+        capabilities: { vibration: options.vibration ?? false },
+        scene: options.initialScene,
+      };
+  let cancelFlush: (() => void) | null = null;
 
   const flushNow = () => {
     if (cancelFlush) {
@@ -325,6 +347,10 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     current = { ...current, ...patch, revision: current.revision + 1, settings: options.settings.get() };
     scheduleFlush();
   };
+  const syncCombat = () => {
+    if (!simulation) return;
+    bump({ combat: simulation.getSnapshot() });
+  };
   const record = (command: string, detail?: unknown) => {
     log.push(detail === undefined ? { command, atMs: now() } : { command, detail, atMs: now() });
   };
@@ -333,21 +359,92 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     bump({ settings });
   });
 
+  // Fixture mode keeps a static fake bridge (HUD 2.0 harness); live mode relays to the save API.
+  const saveClient = createSaveApiClient(
+    { now },
+    { emit, createKey: options.createIdempotencyKey },
+    fixtureMode
+      ? {
+          baseUrl: options.baseUrl,
+          fetch: options.fetch !== undefined ? options.fetch : () => new Promise<never>(() => {}),
+        }
+      : { baseUrl: options.baseUrl, fetch: options.fetch },
+  );
+
   const commands: HudCommands = {
-    skillTap: (skillId) => record("skillTap", skillId),
-    skillHoldStart: (skillId) => record("skillHoldStart", skillId),
-    skillHoldEnd: (skillId) => record("skillHoldEnd", skillId),
-    skillCancel: (skillId) => record("skillCancel", skillId),
-    strikeTap: () => record("strikeTap"),
-    strikeHoldStart: () => record("strikeHoldStart"),
-    strikeHoldEnd: () => record("strikeHoldEnd"),
+    skillTap: (skillId) => {
+      record("skillTap", skillId);
+      if (simulation) {
+        simulation.skillTap(skillId);
+        syncCombat();
+      }
+    },
+    skillHoldStart: (skillId) => {
+      record("skillHoldStart", skillId);
+      if (simulation) {
+        simulation.skillHoldStart(skillId);
+        syncCombat();
+      }
+    },
+    skillHoldEnd: (skillId) => {
+      record("skillHoldEnd", skillId);
+      if (simulation) {
+        simulation.skillHoldEnd(skillId);
+        syncCombat();
+      }
+    },
+    skillCancel: (skillId) => {
+      record("skillCancel", skillId);
+      if (simulation) {
+        simulation.skillCancel(skillId);
+        syncCombat();
+      }
+    },
+    strikeTap: () => {
+      record("strikeTap");
+      if (simulation) {
+        simulation.strikeTap();
+        syncCombat();
+      }
+    },
+    strikeHoldStart: () => {
+      record("strikeHoldStart");
+      if (simulation) {
+        simulation.strikeHoldStart();
+        syncCombat();
+      }
+    },
+    strikeHoldEnd: () => {
+      record("strikeHoldEnd");
+      if (simulation) {
+        simulation.strikeHoldEnd();
+        syncCombat();
+      }
+    },
     setAutoBattle: (on) => {
       record("setAutoBattle", on);
-      const combat = current.combat;
-      if (combat) bump({ combat: { ...combat, autoBattle: on } });
+      if (simulation) {
+        simulation.setAutoBattle(on);
+        syncCombat();
+      } else {
+        const combat = current.combat;
+        if (combat) bump({ combat: { ...combat, autoBattle: on } });
+      }
     },
-    ascendFloor: () => record("ascendFloor"),
-    descendFloor: () => record("descendFloor"),
+    ascendFloor: () => {
+      record("ascendFloor");
+      if (simulation) {
+        simulation.ascendFloor();
+        syncCombat();
+      }
+    },
+    descendFloor: () => {
+      record("descendFloor");
+      if (simulation) {
+        simulation.descendFloor();
+        syncCombat();
+      }
+    },
     openSettings: () => {
       record("openSettings");
       bump({ mode: "settings", scene: { ...current.scene, paused: true } });
@@ -358,8 +455,14 @@ export function createShellController(options: ShellControllerOptions): ShellCon
         bump({ mode: "combat", scene: { ...current.scene, paused: false } });
       }
     },
-    claimIdle: (request) => record("claimIdle", request),
-    useBoost: (request) => record("useBoost", request),
+    claimIdle: (request) => {
+      record("claimIdle", request);
+      void saveClient.claimIdle(request).catch(() => {});
+    },
+    useBoost: (request) => {
+      record("useBoost", request);
+      void saveClient.useBoost(request).catch(() => {});
+    },
     updateSetting: (key, value) => {
       record("updateSetting", { key, value });
       options.settings.update(key, value);
@@ -388,8 +491,13 @@ export function createShellController(options: ShellControllerOptions): ShellCon
       eventListeners.add(listener);
       return () => eventListeners.delete(listener);
     },
-    emit: (event) => {
-      for (const listener of eventListeners) listener(event);
+    emit,
+    tick: (deltaMs) => {
+      if (!simulation || !(deltaMs > 0)) return;
+      const snapshot = current;
+      // Obligation 3: open sheets/settings, explicit pause and lost context stop the game clock.
+      if (snapshot.scene.paused || snapshot.scene.context === "lost" || snapshot.mode !== "combat") return;
+      if (simulation.advance(deltaMs) > 0) syncCombat();
     },
     setPaused: (paused) => bump({ scene: { ...current.scene, paused } }),
     setContext: (context) => bump({ scene: { ...current.scene, context } }),
@@ -397,6 +505,8 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     commands,
     log,
     dispose: () => {
+      saveClient.dispose();
+      simulation?.dispose();
       unsubscribeSettings();
       subscribers.clear();
       eventListeners.clear();

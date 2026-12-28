@@ -176,8 +176,10 @@ async function main(): Promise<void> {
       const hidden = typeof document !== "undefined" && document.hidden === true;
       const scene = controller.snapshot().scene;
       const now = performance.now();
-      clock.tick(now - previous, hidden || scene.paused || scene.context === "lost");
+      const delta = clock.tick(now - previous, hidden || scene.paused || scene.context === "lost");
       previous = now;
+      // The deterministic Tier 1 combat loop advances by the same unpaused delta as the clock.
+      if (delta > 0) controller.tick(delta);
       return !hidden && !scene.paused && scene.context !== "lost";
     },
     () => sceneMotion === 0,
