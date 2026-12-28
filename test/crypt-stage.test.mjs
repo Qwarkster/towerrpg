@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 
 import { createStage } from "../src/game/render/scene.ts";
@@ -132,6 +133,134 @@ test("crypt stage builds a representative Tier 1 scene under the A4 budgets", ()
   assert.equal(checkTextureSize(4, 4, "character-prop").ok, true);
   // The vendored hero GLB has 3×512×512 textures (notes/CRYPT-STAGE.md), within A4 caps.
   assert.equal(checkTextureSize(512, 512, "character-prop").ok, true);
+});
+
+function syntheticArchetypeModel(meshCount, totalTriangles) {
+  const group = new THREE.Group();
+  const baseTris = Math.floor(totalTriangles / meshCount);
+  const remainder = totalTriangles - baseTris * meshCount;
+  const materials = [];
+  for (let index = 0; index < meshCount; index += 1) {
+    const tris = baseTris + (index < remainder ? 1 : 0);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), 3));
+    const indices = new Uint32Array(tris * 3);
+    for (let t = 0; t < tris; t += 1) {
+      indices[t * 3] = 0;
+      indices[t * 3 + 1] = 1;
+      indices[t * 3 + 2] = 2;
+    }
+    geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+    const material = new THREE.MeshStandardMaterial({ color: 0x8899aa, emissive: 0x000000 });
+    materials.push(material);
+    const part = new THREE.Mesh(geometry, material);
+    part.name = `part-${index}`;
+    part.position.y = index * 0.02;
+    group.add(part);
+  }
+  return { gltf: { scene: group, animations: [] }, materials };
+}
+
+test("crypt stage enemy and guardian slots use attached archetype models and keep A4 budgets / cue mapping", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../public/assets/manifest.json", import.meta.url), "utf8"));
+  const enemyLod0 = manifest.assets.find((asset) => asset.model === "enemy_bonewalker" && asset.lod === "LOD0");
+  const guardianLod0 = manifest.assets.find((asset) => asset.model === "boss_spire_warden" && asset.lod === "LOD0");
+  assert.ok(enemyLod0 && guardianLod0, "manifest declares enemy and guardian LOD0 entries");
+
+  const stage = createStage(new THREE.Scene());
+  const baseStats = stage.stats();
+
+  // No archetype attached yet: procedural placeholder remains the fallback.
+  const simulation = createCombatSimulation({ seed: 1, autoBattle: false });
+  simulation.advance(50);
+  const baseSnapshot = simulation.getSnapshot();
+  stage.applySnapshot(baseSnapshot, 100);
+  stage.update(0, 100);
+  assert.equal(stage.inspect().enemyVisible, true);
+  assert.equal(stage.inspect().enemyArchetype, "crypt");
+  assert.equal(stage.inspect().enemyModel, "placeholder");
+  const placeholderStats = stage.stats();
+  assert.equal(placeholderStats.triangles, baseStats.triangles);
+
+  // Attach synthetic multi-mesh models mirroring the real LOD0 mesh/triangle inventory.
+  const enemyModel = syntheticArchetypeModel(enemyLod0.meshes, enemyLod0.triangles);
+  const guardianModel = syntheticArchetypeModel(guardianLod0.meshes, guardianLod0.triangles);
+  const enemyHolder = stage.addEnemyModel("crypt", enemyModel.gltf);
+  const guardianHolder = stage.addEnemyModel("guardian", guardianModel.gltf);
+  assert.equal(enemyHolder.name, "crypt-enemy-model-crypt");
+  assert.equal(guardianHolder.name, "crypt-enemy-model-guardian");
+  assert.equal(enemyHolder.visible, false, "attached model starts hidden until its archetype is active");
+  assert.equal(guardianHolder.visible, false);
+
+  const attachedStats = stage.stats();
+  assert.equal(attachedStats.meshes, baseStats.meshes + enemyLod0.meshes + guardianLod0.meshes);
+  assert.equal(attachedStats.triangles, baseStats.triangles + enemyLod0.triangles + guardianLod0.triangles);
+  assert.equal(attachedStats.textures, 0, "archetype derivatives ship no textures");
+
+  // Crypt enemy: placeholder body is replaced by the attached Bonewalker model.
+  stage.applySnapshot(baseSnapshot, 100);
+  stage.update(0, 100);
+  assert.equal(stage.inspect().enemyArchetype, "crypt");
+  assert.equal(stage.inspect().enemyModel, "asset");
+  assert.equal(enemyHolder.visible, true);
+  assert.equal(guardianHolder.visible, false);
+  const cryptStats = stage.stats();
+  assert.ok(cryptStats.visibleTriangles >= enemyLod0.triangles, `visible triangles ${cryptStats.visibleTriangles} include the enemy LOD0`);
+  assert.ok(cryptStats.drawCalls > placeholderStats.drawCalls + 15, "multi-mesh enemy asset adds its body draw calls");
+  assert.ok(cryptStats.drawCalls <= BUDGETS.drawCalls.lowTierTarget, `draw calls ${cryptStats.drawCalls} <= low-tier target`);
+  for (const tier of BUDGETS.tiers) {
+    const verdict = checkDrawCallBudget(cryptStats.drawCalls, tier.id);
+    assert.equal(verdict.ok, true, verdict.violations.join("; "));
+  }
+  // Guardian slot switches to the attached Warden model on a guardian snapshot.
+  const guardianSnapshot = {
+    ...baseSnapshot,
+    enemy: { ...baseSnapshot.enemy, id: "guardian-f5-w5-1", name: "Warden of the Spire", levelLabel: "GUARDIAN" },
+  };
+  stage.applySnapshot(guardianSnapshot, 200);
+  stage.update(0, 200);
+  assert.equal(stage.inspect().enemyArchetype, "guardian");
+  assert.equal(stage.inspect().enemyModel, "asset");
+  assert.equal(enemyHolder.visible, false);
+  assert.equal(guardianHolder.visible, true);
+  const guardianStats = stage.stats();
+  assert.ok(guardianStats.visibleTriangles >= guardianLod0.triangles, "guardian LOD0 triangles are visible");
+  assert.ok(guardianStats.drawCalls <= BUDGETS.drawCalls.lowTierTarget, `guardian draw calls ${guardianStats.drawCalls} <= low-tier target`);
+  for (const tier of BUDGETS.tiers) {
+    const verdict = checkDrawCallBudget(guardianStats.drawCalls, tier.id);
+    assert.equal(verdict.ok, true, verdict.violations.join("; "));
+  }
+
+  // Hit pulse drives emissive on the attached model materials and decays back to the base values.
+  const guardianMaterial = guardianModel.materials[0];
+  assert.equal(guardianMaterial.emissive.getHex(), 0x000000);
+  stage.handleEvent({ type: "enemy:damage", enemyId: guardianSnapshot.enemy.id, hp: 100, hpMax: 380, trailingHp: 150 }, 300);
+  stage.update(0, 300);
+  assert.ok(stage.inspect().enemyHit > 0);
+  assert.ok(guardianMaterial.emissiveIntensity > 0, "enemy hit flashes the attached model");
+  assert.notEqual(guardianMaterial.emissive.getHex(), 0x000000);
+  stage.update(0, 300 + CRYPT_TIMINGS.enemyHitMs + 10);
+  assert.equal(stage.cryptActivity().enemyHit, 0);
+  assert.equal(guardianMaterial.emissiveIntensity, 1);
+  assert.equal(guardianMaterial.emissive.getHex(), 0x000000);
+
+  // Defeat cue keeps the attached model through the defeat animation then hides it and resets emissive.
+  stage.handleEvent({ type: "enemy:defeated", enemyId: guardianSnapshot.enemy.id }, 5000);
+  stage.update(0, 5000 + CRYPT_TIMINGS.enemyDefeatMs / 2);
+  assert.equal(stage.inspect().enemyVisible, true);
+  assert.equal(stage.inspect().enemyModel, "asset");
+  assert.equal(guardianHolder.visible, true);
+  stage.update(0, 5000 + CRYPT_TIMINGS.enemyDefeatMs + 10);
+  assert.equal(stage.inspect().enemyVisible, false);
+  assert.equal(stage.inspect().enemyModel, null);
+  assert.equal(guardianHolder.visible, false);
+
+  // Replacing an attached model disposes the previous one without changing the rig contract.
+  const replacement = syntheticArchetypeModel(3, 300);
+  const replacedHolder = stage.addEnemyModel("guardian", replacement.gltf);
+  assert.equal(replacedHolder.name, "crypt-enemy-model-guardian");
+  stage.dispose();
+  assert.equal(stage.inspect().enemyVisible, false);
 });
 
 test("crypt mapping converts snapshots and events into telegraph, damage, defeat, inferno, wave and floor cues", () => {

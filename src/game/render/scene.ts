@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { StagePose } from "../../app/stage-pose";
 import type { CombatSnapshot, HudEvent } from "../../contracts/hud-bridge";
-import { createCryptStageRig, type CryptRigInspect } from "./crypt-stage";
+import { createCryptStageRig, type CryptRigInspect, type EnemyArchetype } from "./crypt-stage";
 import {
   applyCryptEvent,
   applyCryptProjection,
@@ -20,6 +20,8 @@ export interface Stage {
   readonly camera: THREE.PerspectiveCamera;
   readonly lights: readonly THREE.Light[];
   readonly addModel: (gltf: GLTF) => THREE.Object3D;
+  /** Attaches an optimised enemy/guardian archetype GLB to its crypt-stage slot. */
+  readonly addEnemyModel: (archetype: EnemyArchetype, gltf: GLTF) => THREE.Object3D;
   readonly applyPose: (pose: StagePose) => void;
   readonly update: (elapsedMs: number, gameNowMs?: number) => void;
   readonly lastElapsedMs: () => number;
@@ -77,6 +79,7 @@ export function createStage(scene: THREE.Scene): Stage {
       camera.lookAt(0, cameraLookY, 0);
       return normalized;
     },
+    addEnemyModel: (archetype: EnemyArchetype, gltf: GLTF) => crypt.attachEnemyModel(archetype, gltf),
     applyPose: (pose: StagePose) => {
       // Hero sits lower-centre in the clear band (plan §5.2 obligation 1); the rig keeps the
       // hem in frame while the header/dock bands stay dark and low-detail behind the HUD.

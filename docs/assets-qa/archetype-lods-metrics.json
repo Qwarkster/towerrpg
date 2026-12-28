@@ -1,0 +1,324 @@
+{
+  "schema": "towerrpg.archetype-qa-metrics/v1",
+  "date": "2026-12-28",
+  "three": "188",
+  "method": "Three.js r188 GLTFLoader + meshopt decoder, SwiftShader WebGL2, identical camera/lights/material per source and derivative; 5 views at 640x800",
+  "metricDefinitions": {
+    "mae": "mean absolute RGB channel difference over all pixels (0-255)",
+    "fgMae": "mean absolute RGB channel difference over union foreground pixels; foreground = pixels whose RGB distance from render background 0x1b1e26 exceeds 12 (L1)",
+    "p95FgDiff": "95th percentile of per-pixel max-channel absolute difference over union foreground pixels",
+    "psnr": "10*log10(255^2/MSE) over union foreground pixels",
+    "silhouetteIoU": "intersection/union of original and derivative foreground masks"
+  },
+  "views": [
+    "front",
+    "threequarter",
+    "side",
+    "back",
+    "closeup"
+  ],
+  "summary": {
+    "enemy_bonewalker": {
+      "lod0": {
+        "worstSilhouetteIoU": 0.9883,
+        "worstPsnrDb": 42.26,
+        "worstFgMae": 0.461,
+        "p95FgDiffMax": 2
+      },
+      "lod1": {
+        "worstSilhouetteIoU": 0.9739,
+        "worstPsnrDb": 32.99,
+        "worstFgMae": 1.269,
+        "p95FgDiffMax": 5
+      }
+    },
+    "boss_spire_warden": {
+      "lod0": {
+        "worstSilhouetteIoU": 0.9879,
+        "worstPsnrDb": 36.6,
+        "worstFgMae": 0.83,
+        "p95FgDiffMax": 5
+      },
+      "lod1": {
+        "worstSilhouetteIoU": 0.9827,
+        "worstPsnrDb": 29.96,
+        "worstFgMae": 1.751,
+        "p95FgDiffMax": 10
+      }
+    }
+  },
+  "assets": {
+    "enemy_bonewalker.original": {
+      "triangles": 330116,
+      "vertices": 168063,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0,
+      "bboxSize": [
+        0.086,
+        0.20000000000000004,
+        0.09000000000000002
+      ],
+      "errors": []
+    },
+    "enemy_bonewalker.lod0": {
+      "triangles": 59990,
+      "vertices": 31628,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0,
+      "bboxSize": [
+        0.08599704384803772,
+        0.20000027466658535,
+        0.0899891659263711
+      ],
+      "errors": []
+    },
+    "enemy_bonewalker.lod1": {
+      "triangles": 15998,
+      "vertices": 8978,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0,
+      "bboxSize": [
+        0.08598525417621955,
+        0.20000113329915192,
+        0.08998808072319517
+      ],
+      "errors": []
+    },
+    "boss_spire_warden.original": {
+      "triangles": 391204,
+      "vertices": 199073,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0,
+      "bboxSize": [
+        0.20500000000000002,
+        0.32800000000000007,
+        0.16200000000000003
+      ],
+      "errors": []
+    },
+    "boss_spire_warden.lod0": {
+      "triangles": 63988,
+      "vertices": 33889,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0,
+      "bboxSize": [
+        0.20494176345675247,
+        0.32799813837092207,
+        0.1618359985351563
+      ],
+      "errors": []
+    },
+    "boss_spire_warden.lod1": {
+      "triangles": 19988,
+      "vertices": 11392,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0,
+      "bboxSize": [
+        0.2049420143113413,
+        0.32799813837092207,
+        0.16175697463987865
+      ],
+      "errors": []
+    }
+  },
+  "metrics": {
+    "enemy_bonewalker": {
+      "lod0": {
+        "front": {
+          "mae": 0.057,
+          "fgMae": 0.461,
+          "p95FgDiff": 2,
+          "psnr": 42.29,
+          "silhouetteIoU": 0.9994,
+          "fgPixels": 62951,
+          "unionPixels": 62960
+        },
+        "threequarter": {
+          "mae": 0.054,
+          "fgMae": 0.432,
+          "p95FgDiff": 2,
+          "psnr": 42.36,
+          "silhouetteIoU": 0.9992,
+          "fgPixels": 64464,
+          "unionPixels": 64471
+        },
+        "side": {
+          "mae": 0.043,
+          "fgMae": 0.424,
+          "p95FgDiff": 2,
+          "psnr": 43.03,
+          "silhouetteIoU": 0.996,
+          "fgPixels": 50038,
+          "unionPixels": 50186
+        },
+        "back": {
+          "mae": 0.035,
+          "fgMae": 0.346,
+          "p95FgDiff": 1,
+          "psnr": 44,
+          "silhouetteIoU": 0.9883,
+          "fgPixels": 46593,
+          "unionPixels": 46886
+        },
+        "closeup": {
+          "mae": 0.224,
+          "fgMae": 0.449,
+          "p95FgDiff": 2,
+          "psnr": 42.26,
+          "silhouetteIoU": 0.9995,
+          "fgPixels": 255459,
+          "unionPixels": 255466
+        }
+      },
+      "lod1": {
+        "front": {
+          "mae": 0.135,
+          "fgMae": 1.099,
+          "p95FgDiff": 5,
+          "psnr": 35.76,
+          "silhouetteIoU": 0.9969,
+          "fgPixels": 62951,
+          "unionPixels": 62963
+        },
+        "threequarter": {
+          "mae": 0.14,
+          "fgMae": 1.109,
+          "p95FgDiff": 5,
+          "psnr": 34.92,
+          "silhouetteIoU": 0.9945,
+          "fgPixels": 64464,
+          "unionPixels": 64469
+        },
+        "side": {
+          "mae": 0.091,
+          "fgMae": 0.898,
+          "p95FgDiff": 4,
+          "psnr": 36.47,
+          "silhouetteIoU": 0.9928,
+          "fgPixels": 50038,
+          "unionPixels": 50116
+        },
+        "back": {
+          "mae": 0.08,
+          "fgMae": 0.796,
+          "p95FgDiff": 3,
+          "psnr": 37.54,
+          "silhouetteIoU": 0.9739,
+          "fgPixels": 46593,
+          "unionPixels": 47120
+        },
+        "closeup": {
+          "mae": 0.633,
+          "fgMae": 1.269,
+          "p95FgDiff": 5,
+          "psnr": 32.99,
+          "silhouetteIoU": 0.995,
+          "fgPixels": 255459,
+          "unionPixels": 255482
+        }
+      }
+    },
+    "boss_spire_warden": {
+      "lod0": {
+        "front": {
+          "mae": 0.128,
+          "fgMae": 0.678,
+          "p95FgDiff": 4,
+          "psnr": 38.69,
+          "silhouetteIoU": 0.9972,
+          "fgPixels": 95638,
+          "unionPixels": 95762
+        },
+        "threequarter": {
+          "mae": 0.12,
+          "fgMae": 0.685,
+          "p95FgDiff": 4,
+          "psnr": 38.06,
+          "silhouetteIoU": 0.9975,
+          "fgPixels": 88709,
+          "unionPixels": 88809
+        },
+        "side": {
+          "mae": 0.08,
+          "fgMae": 0.83,
+          "p95FgDiff": 5,
+          "psnr": 36.77,
+          "silhouetteIoU": 0.9901,
+          "fgPixels": 47765,
+          "unionPixels": 48009
+        },
+        "back": {
+          "mae": 0.093,
+          "fgMae": 0.626,
+          "p95FgDiff": 3,
+          "psnr": 38.15,
+          "silhouetteIoU": 0.9879,
+          "fgPixels": 72293,
+          "unionPixels": 72685
+        },
+        "closeup": {
+          "mae": 0.492,
+          "fgMae": 0.772,
+          "p95FgDiff": 4,
+          "psnr": 36.6,
+          "silhouetteIoU": 0.9979,
+          "fgPixels": 323512,
+          "unionPixels": 323824
+        }
+      },
+      "lod1": {
+        "front": {
+          "mae": 0.264,
+          "fgMae": 1.401,
+          "p95FgDiff": 8,
+          "psnr": 32.32,
+          "silhouetteIoU": 0.9953,
+          "fgPixels": 95638,
+          "unionPixels": 95806
+        },
+        "threequarter": {
+          "mae": 0.256,
+          "fgMae": 1.47,
+          "p95FgDiff": 8,
+          "psnr": 31.55,
+          "silhouetteIoU": 0.9956,
+          "fgPixels": 88709,
+          "unionPixels": 88843
+        },
+        "side": {
+          "mae": 0.16,
+          "fgMae": 1.68,
+          "p95FgDiff": 10,
+          "psnr": 31.31,
+          "silhouetteIoU": 0.9887,
+          "fgPixels": 47765,
+          "unionPixels": 47992
+        },
+        "back": {
+          "mae": 0.191,
+          "fgMae": 1.299,
+          "p95FgDiff": 6,
+          "psnr": 32.41,
+          "silhouetteIoU": 0.9827,
+          "fgPixels": 72293,
+          "unionPixels": 72982
+        },
+        "closeup": {
+          "mae": 1.114,
+          "fgMae": 1.751,
+          "p95FgDiff": 10,
+          "psnr": 29.96,
+          "silhouetteIoU": 0.9948,
+          "fgPixels": 323512,
+          "unionPixels": 323919
+        }
+      }
+    }
+  }
+}
