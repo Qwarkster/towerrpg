@@ -12,11 +12,10 @@ amendment wins.
 `main` is still the dependency-free Node scaffold (`c26f7d0`). Phase 1a PR #1 (open)
 converts it to TypeScript + Vite 6 + `three@0.188.0` with a `node:test` suite and a
 Three.js spike harness; Phase 1b PR #2 (open) adds an isolated PlayCanvas spike under
-`spike/playcanvas/`. No GitHub
-Actions workflow exists yet: the towerrpg-only exception is open in
-`Qwarkster/agents#1748`, so local `npm test` / `npm run build` evidence is the merge
-gate. Hosting scope is the home LAN plus the human's personal Tailscale only; no public
-hosting, Cloudflare or domain.
+`spike/playcanvas/`. GitHub Actions now runs from `.github/workflows/ci.yml` on pull
+requests and pushes to `main` (the towerrpg-only exception has landed), while
+`npm run test:hud` stays local because it needs Chromium. Hosting scope is the home LAN
+plus the human's personal Tailscale only; no public hosting, Cloudflare or domain.
 
 ## Stack and repository state
 
@@ -72,20 +71,25 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,105`).
   files, `require_ci: false`, no required status checks; `system/tools/check_actions_policy.py`
   flags any workflow file, `require_ci: true`, Actions enabled, or a required check
   (`org/WORKFLOWS.md:206-208`, `:340-344`).
-- Human approved a **towerrpg-only exception** on 2026-12-28 (amendment `:48`, `:74-88`).
-  `resources` is landing it in **PR `Qwarkster/agents#1748`** (open as of
-  2026-12-28T04:05Z); it adds `ACTIONS_EXEMPT_PROJECTS = {"towerrpg"}` to the checker
-  while leaving every other project under the ban.
-- Until that PR merges: **no `.github/workflows/` in towerrpg**; local `npm test` /
-  `npm run build` output pasted in the PR body is the merge gate;
-  `merge_policy.require_ci` stays `false` (`system/config/org.json` towerrpg entry).
-- GitHub already reports `actions/permissions.enabled = true` for the public repo, which
-  `check_actions_policy.py --remote` flags until the exception lands.
+- Human approved a **towerrpg-only exception** on 2026-12-28 (amendment `:48`, `:74-88`);
+  it landed in `Qwarkster/agents#1748` (`0116e28`), adding
+  `ACTIONS_EXEMPT_PROJECTS = {"towerrpg"}` to the checker while leaving every other
+  project under the ban.
+- `.github/workflows/ci.yml` runs on every `pull_request` and every push to `main`: one
+  `ci` job on `ubuntu-latest` with Node 20, `permissions: contents: read`, and steps
+  `npm ci`, `npm test`, `npm run typecheck`, `npm run build`. No secrets, no deploy.
+- `npm run test:hud` stays **local** for now: it needs a local Chromium (`HUD_CHROMIUM`
+  or the Playwright cache) and is not part of `npm test`; wiring it into CI is a
+  follow-up.
+- `merge_policy.require_ci` stays `false` (`system/config/org.json` towerrpg entry), so
+  local `npm test` / `npm run build` output in the PR body remains the merge gate
+  alongside the CI run; required status checks are not configured.
+- GitHub reports `actions/permissions.enabled = true` for the public repo, allowed by
+  the exception.
 - `main` is protected; `c26f7d0` is the only direct commit. All work is on
   `agent/<agent>/<task>` branches and lands by PR; only `pm` merges (`AGENTS.md`,
   `notes/INTAKE.md`).
-- Add workflow files only after the exception merges; `implementer` owns any
-  `README.md` / `AGENTS.md` CI wording change.
+- `implementer` owns any `README.md` / `AGENTS.md` CI wording change.
 
 ## Hosting scope
 
@@ -129,7 +133,7 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,105`).
 
 - Written before PRs #1/#2 merge; keep commands current when they land (`implementer`
   owns `README.md`/`AGENTS.md` alignment).
-- Actions exception is not merged; no workflow exists to report status for.
+- `test:hud` is not run in CI yet (needs Chromium); add it as a follow-up.
 - Hosting facts are the accepted plan, not a running service; Tailscale join and PWA
   secure-context behaviour remain open (amendment §5).
 - No physical-device numbers yet — see `notes/PHASE1-DEVICE-MATRIX.md`.
