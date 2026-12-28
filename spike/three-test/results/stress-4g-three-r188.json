@@ -1,0 +1,1951 @@
+{
+  "schema": "towerrpg.spike-browser/2",
+  "generatedAt": "2026-12-28T19:02:50.654Z",
+  "startedAt": "2026-12-28T19:02:06.922Z",
+  "commit": "6f034f77aba33b0724572bcf14b407b7d2153a16",
+  "node": "v18.19.1",
+  "browser": {
+    "executable": "/home/dave/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell",
+    "version": "131.0.6778.33",
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--ozone-platform=headless",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--ignore-gpu-blocklist",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--disable-backgrounding-occluded-windows",
+      "--mute-audio"
+    ],
+    "envDisplayStripped": true
+  },
+  "target": "app",
+  "profile": {
+    "id": "stress-4g",
+    "description": "slow-4G stress profile: mobile portrait viewport 390x844, DPR 2, CDP 1.6 Mbps down (209,715 B/s) / 750 kbps up (96,000 B/s) / 150 ms RTT + 4x CPU throttle, cache disabled, production gzip/brotli serving",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "deviceScaleFactor": 2,
+    "isMobile": true,
+    "hasTouch": true,
+    "network": {
+      "latencyMs": 150,
+      "downloadMbps": 1.6,
+      "uploadMbps": 0.75,
+      "downloadBytesPerSecond": 209715.2,
+      "uploadBytesPerSecond": 96000,
+      "downloadThroughputBytesPerSecond": 209715.2,
+      "uploadThroughputBytesPerSecond": 96000
+    },
+    "cpuThrottle": 4,
+    "cacheDisabled": "per-run (true for cold, false for warm)",
+    "canonical": false,
+    "a5": {
+      "firstPlayableColdMaxMs": 9000,
+      "firstPlayableWarmMaxMs": 5000,
+      "payloadTargetBytes": 1572864,
+      "payloadCeilingBytes": 2097152,
+      "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+    }
+  },
+  "serving": {
+    "root": "dist/",
+    "compression": {
+      "brQuality": 11,
+      "gzipLevel": 9,
+      "preferred": [
+        "br",
+        "gzip",
+        "identity"
+      ],
+      "prewarmedAtStartup": true,
+      "prewarmMs": 6930
+    },
+    "cacheControl": {
+      "html": "no-cache",
+      "other": "public, max-age=3600"
+    }
+  },
+  "webglProbe": {
+    "available": true,
+    "type": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "maxTexture": 8192,
+    "maxAniso": 16,
+    "halfFloat": true,
+    "loseContext": true
+  },
+  "runs": [
+    {
+      "kind": "cold",
+      "index": 1,
+      "profile": "stress-4g",
+      "target": "app",
+      "cacheDisabled": true,
+      "startedAt": "2026-12-28T19:02:14.062Z",
+      "runnerNavigationWallMs": 6357,
+      "ready": true,
+      "error": null,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "navigation": {
+        "startTime": 0,
+        "responseStart": 11.3,
+        "responseEnd": 161.1,
+        "domContentLoadedEventEnd": 1857.8,
+        "loadEventEnd": 1857.9,
+        "encodedBodySize": 565,
+        "decodedBodySize": 1555,
+        "transferSize": 865
+      },
+      "dataset": {
+        "ready": "true",
+        "firstFrameAt": 6347,
+        "bootSummary": "first-playable 4055 ms, assets 756.4 KiB",
+        "context": "ok"
+      },
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+      "boot": {
+        "renderer": "webgl2",
+        "tierId": "mid",
+        "renderScale": 0.5,
+        "firstPlayableMs": 4055,
+        "bootFirstPlayableAtMs": 6225,
+        "firstFrameAtMs": 6347,
+        "firstPlayableAtMs": 6347,
+        "firstFrameAfterAssetLoadMs": 127,
+        "assetBytes": 774593,
+        "modelSummary": {
+          "meshes": 1,
+          "materials": 1,
+          "textures": 3,
+          "triangles": 77676,
+          "bones": 0,
+          "skinnedMeshes": 0,
+          "animations": 0,
+          "images": []
+        },
+        "hudMounted": true,
+        "hudMountMs": 320,
+        "timings": {
+          "bootStartedAt": 2169.599999964237,
+          "surfaceReadyAt": 2254.899999976158,
+          "assetsLoadStartedAt": 2258.599999964237,
+          "assetsLoadEndedAt": 6220.099999964237,
+          "assetsLoadMs": 3961.5,
+          "bootCompletedAt": 6225,
+          "bootDurationMs": 4055.400000035763,
+          "assets": [
+            {
+              "url": "./assets/hero_fighter.lod0.meshopt.glb",
+              "bytes": 774593,
+              "loadMs": 3961.5,
+              "startedAt": 2258.599999964237,
+              "endedAt": 6220.099999964237
+            }
+          ]
+        }
+      },
+      "bootDiagnostics": {
+        "rendererInfo": {
+          "render": {
+            "calls": 1,
+            "triangles": 77676,
+            "points": 0,
+            "lines": 0,
+            "frame": 5
+          },
+          "memory": {
+            "geometries": 1,
+            "textures": 4
+          },
+          "programs": 1
+        },
+        "frameStats": {
+          "frames": 5,
+          "frameMs": 16.699999999999818,
+          "drawCalls": 1,
+          "triangles": 77676,
+          "atMs": 6659.800000011921
+        }
+      },
+      "timings": {
+        "navigationDocument": {
+          "startTime": 0,
+          "responseStart": 11.3,
+          "responseEnd": 161.1,
+          "domContentLoadedEventEnd": 1857.8,
+          "loadEventEnd": 1857.9,
+          "encodedBodySize": 565,
+          "decodedBodySize": 1555,
+          "transferSize": 865
+        },
+        "appBootStartedAtMs": 2169.599999964237,
+        "hudMountMs": 320,
+        "bootFirstPlayableAtMs": 6225,
+        "firstFrameAtMs": 6347,
+        "firstPlayableAtMs": 6347,
+        "firstFrameAfterAssetLoadMs": 127,
+        "bootDurationMs": 4055.400000035763,
+        "surfaceReadyAtMs": 2254.899999976158,
+        "surfaceCreateMs": 85.3,
+        "assetsLoadStartedAtMs": 2258.599999964237,
+        "assetsLoadEndedAtMs": 6220.099999964237,
+        "assetsLoadMs": 3961.5,
+        "assetLoad": {
+          "startedAt": 2258.599999964237,
+          "endedAt": 6220.099999964237,
+          "loadMs": 3961.5,
+          "bytes": 774593
+        },
+        "assetDownload": {
+          "requestStartMs": 2270.4,
+          "responseStartMs": 2271.8,
+          "responseEndMs": 6117.1,
+          "ttfbMs": 1.4,
+          "downloadMs": 3845.3,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "decodeParseAfterDownloadMs": 103,
+        "loadToFirstPlayableMs": 126.9
+      },
+      "payload": {
+        "firstPlayableEncodedBytes": 1089921,
+        "firstPlayableDecodedBytes": 2403177,
+        "firstPlayableTransferBytes": 1092021,
+        "documentEncodedBytes": 565,
+        "resourceEncodedBytes": 1089356,
+        "assetResource": {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "assetBytesReported": 774593,
+        "resourcesCount": 6,
+        "cacheHitLikely": false,
+        "serverRequests": [
+          {
+            "path": "/index.html",
+            "encoding": "br",
+            "rawBytes": 1555,
+            "encodedBytes": 565,
+            "status": 200,
+            "at": "2026-12-28T19:02:14.072Z"
+          },
+          {
+            "path": "/assets/main-Bilg72W1.js",
+            "encoding": "br",
+            "rawBytes": 28398,
+            "encodedBytes": 10277,
+            "status": 200,
+            "at": "2026-12-28T19:02:14.251Z"
+          },
+          {
+            "path": "/assets/main-C_Ib_hYX.css",
+            "encoding": "br",
+            "rawBytes": 1465,
+            "encodedBytes": 552,
+            "status": 200,
+            "at": "2026-12-28T19:02:14.252Z"
+          },
+          {
+            "path": "/assets/context-loss-probe-fYRaksKC.js",
+            "encoding": "br",
+            "rawBytes": 1327534,
+            "encodedBytes": 280188,
+            "status": 200,
+            "at": "2026-12-28T19:02:14.254Z"
+          },
+          {
+            "path": "/assets/hud-host-BK1y0Vhd.js",
+            "encoding": "br",
+            "rawBytes": 69817,
+            "encodedBytes": 18089,
+            "status": 200,
+            "at": "2026-12-28T19:02:15.925Z"
+          },
+          {
+            "path": "/assets/hud-os2-_1dJ.css",
+            "encoding": "br",
+            "rawBytes": 35620,
+            "encodedBytes": 5657,
+            "status": 200,
+            "at": "2026-12-28T19:02:16.217Z"
+          },
+          {
+            "path": "/assets/hero_fighter.lod0.meshopt.glb",
+            "encoding": "br",
+            "rawBytes": 938788,
+            "encodedBytes": 774593,
+            "status": 200,
+            "at": "2026-12-28T19:02:16.335Z"
+          }
+        ],
+        "serverRawBytes": 2403177,
+        "serverEncodedBytes": 1089921,
+        "serverEncodings": {
+          "br": 7
+        }
+      },
+      "rendererInfo": {
+        "render": {
+          "calls": 1,
+          "triangles": 77676,
+          "points": 0,
+          "lines": 0,
+          "frame": 5
+        },
+        "memory": {
+          "geometries": 1,
+          "textures": 4
+        },
+        "programs": 1
+      },
+      "frameStats": {
+        "frames": 5,
+        "frameMs": 16.699999999999818,
+        "drawCalls": 1,
+        "triangles": 77676,
+        "atMs": 6659.800000011921
+      },
+      "a5": {
+        "profile": "stress-4g",
+        "canonical": false,
+        "kind": "cold",
+        "firstPlayableMs": 6347,
+        "firstPlayableMaxMs": 9000,
+        "timingPass": true,
+        "payloadEncodedBytes": 1089921,
+        "payloadTargetBytes": 1572864,
+        "payloadCeilingBytes": 2097152,
+        "payloadTargetPass": true,
+        "payloadCeilingPass": true,
+        "rules": {
+          "firstPlayableColdMaxMs": 9000,
+          "firstPlayableWarmMaxMs": 5000,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+        }
+      },
+      "heap": {
+        "source": "CDP Runtime.getHeapUsage",
+        "usedBytes": 4858812,
+        "totalBytes": 10510336,
+        "performanceMetrics": {
+          "Documents": 2,
+          "Frames": 1,
+          "Nodes": 255,
+          "LayoutCount": 0,
+          "JSHeapUsedSize": 4858812,
+          "JSHeapTotalSize": 10510336
+        },
+        "pagePerformanceMemory": {
+          "usedJSHeapSize": 11900000,
+          "totalJSHeapSize": 18200000,
+          "jsHeapSizeLimit": 3760000000
+        }
+      },
+      "contextLoss": {
+        "supported": true,
+        "pass": true,
+        "lostEvent": true,
+        "restoredEvent": true,
+        "frameAdvanced": true,
+        "recoveryMs": 152.9000000357628,
+        "framesBefore": 12,
+        "framesAfter": 4,
+        "framesAfterRestoreBase": 0,
+        "contextStateBefore": "ok",
+        "contextStateLost": "lost",
+        "contextStateRestored": "ok",
+        "reason": null,
+        "datasetContextAfter": "ok"
+      },
+      "screenshot": {
+        "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-1.png",
+        "bytes": 184287,
+        "width": 780,
+        "height": 1688
+      },
+      "webglProbe": {
+        "available": true,
+        "type": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "maxTexture": 8192,
+        "maxAniso": 16,
+        "halfFloat": true,
+        "loseContext": true
+      },
+      "resources": [
+        {
+          "name": "/assets/main-Bilg72W1.js",
+          "initiatorType": "script",
+          "startTime": 183.9,
+          "requestStart": 185.4,
+          "responseStart": 188.1,
+          "responseEnd": 445.4,
+          "duration": 261.5,
+          "encodedBodySize": 10277,
+          "decodedBodySize": 28398,
+          "transferSize": 10577
+        },
+        {
+          "name": "/assets/context-loss-probe-fYRaksKC.js",
+          "initiatorType": "other",
+          "startTime": 184.5,
+          "requestStart": 185.7,
+          "responseStart": 191.2,
+          "responseEnd": 1740.8,
+          "duration": 1556.3,
+          "encodedBodySize": 280188,
+          "decodedBodySize": 1327534,
+          "transferSize": 280488
+        },
+        {
+          "name": "/assets/main-C_Ib_hYX.css",
+          "initiatorType": "link",
+          "startTime": 185,
+          "requestStart": 185.7,
+          "responseStart": 188.5,
+          "responseEnd": 346.3,
+          "duration": 161.3,
+          "encodedBodySize": 552,
+          "decodedBodySize": 1465,
+          "transferSize": 852
+        },
+        {
+          "name": "/assets/hud-host-BK1y0Vhd.js",
+          "initiatorType": "script",
+          "startTime": 1856.3,
+          "requestStart": 1857.4,
+          "responseStart": 1861.5,
+          "responseEnd": 2098.1,
+          "duration": 241.8,
+          "encodedBodySize": 18089,
+          "decodedBodySize": 69817,
+          "transferSize": 18389
+        },
+        {
+          "name": "/assets/hud-os2-_1dJ.css",
+          "initiatorType": "link",
+          "startTime": 2151.7,
+          "requestStart": 2152.3,
+          "responseStart": 2153.6,
+          "responseEnd": 2327.3,
+          "duration": 175.6,
+          "encodedBodySize": 5657,
+          "decodedBodySize": 35620,
+          "transferSize": 5957
+        },
+        {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "initiatorType": "fetch",
+          "startTime": 2269.8,
+          "requestStart": 2270.4,
+          "responseStart": 2271.8,
+          "responseEnd": 6117.1,
+          "duration": 3847.3,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        }
+      ],
+      "spikeReport": null,
+      "warmPrime": null
+    },
+    {
+      "kind": "cold",
+      "index": 2,
+      "profile": "stress-4g",
+      "target": "app",
+      "cacheDisabled": true,
+      "startedAt": "2026-12-28T19:02:23.099Z",
+      "runnerNavigationWallMs": 6356,
+      "ready": true,
+      "error": null,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "navigation": {
+        "startTime": 0,
+        "responseStart": 2.5,
+        "responseEnd": 153.8,
+        "domContentLoadedEventEnd": 1870.9,
+        "loadEventEnd": 1870.9,
+        "encodedBodySize": 565,
+        "decodedBodySize": 1555,
+        "transferSize": 865
+      },
+      "dataset": {
+        "ready": "true",
+        "firstFrameAt": 6348,
+        "bootSummary": "first-playable 4057 ms, assets 756.4 KiB",
+        "context": "ok"
+      },
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+      "boot": {
+        "renderer": "webgl2",
+        "tierId": "mid",
+        "renderScale": 0.5,
+        "firstPlayableMs": 4057,
+        "bootFirstPlayableAtMs": 6242,
+        "firstFrameAtMs": 6348,
+        "firstPlayableAtMs": 6348,
+        "firstFrameAfterAssetLoadMs": 110,
+        "assetBytes": 774593,
+        "modelSummary": {
+          "meshes": 1,
+          "materials": 1,
+          "textures": 3,
+          "triangles": 77676,
+          "bones": 0,
+          "skinnedMeshes": 0,
+          "animations": 0,
+          "images": []
+        },
+        "hudMounted": true,
+        "hudMountMs": 326,
+        "timings": {
+          "bootStartedAt": 2185.199999988079,
+          "surfaceReadyAt": 2270.100000023842,
+          "assetsLoadStartedAt": 2274.100000023842,
+          "assetsLoadEndedAt": 6237.300000011921,
+          "assetsLoadMs": 3963.199999988079,
+          "bootCompletedAt": 6242.100000023842,
+          "bootDurationMs": 4056.900000035763,
+          "assets": [
+            {
+              "url": "./assets/hero_fighter.lod0.meshopt.glb",
+              "bytes": 774593,
+              "loadMs": 3963.199999988079,
+              "startedAt": 2274.100000023842,
+              "endedAt": 6237.300000011921
+            }
+          ]
+        }
+      },
+      "bootDiagnostics": {
+        "rendererInfo": {
+          "render": {
+            "calls": 1,
+            "triangles": 77676,
+            "points": 0,
+            "lines": 0,
+            "frame": 5
+          },
+          "memory": {
+            "geometries": 1,
+            "textures": 4
+          },
+          "programs": 1
+        },
+        "frameStats": {
+          "frames": 5,
+          "frameMs": 16.699999999999818,
+          "drawCalls": 1,
+          "triangles": 77676,
+          "atMs": 6616.800000011921
+        }
+      },
+      "timings": {
+        "navigationDocument": {
+          "startTime": 0,
+          "responseStart": 2.5,
+          "responseEnd": 153.8,
+          "domContentLoadedEventEnd": 1870.9,
+          "loadEventEnd": 1870.9,
+          "encodedBodySize": 565,
+          "decodedBodySize": 1555,
+          "transferSize": 865
+        },
+        "appBootStartedAtMs": 2185.199999988079,
+        "hudMountMs": 326,
+        "bootFirstPlayableAtMs": 6242,
+        "firstFrameAtMs": 6348,
+        "firstPlayableAtMs": 6348,
+        "firstFrameAfterAssetLoadMs": 110,
+        "bootDurationMs": 4056.900000035763,
+        "surfaceReadyAtMs": 2270.100000023842,
+        "surfaceCreateMs": 84.9,
+        "assetsLoadStartedAtMs": 2274.100000023842,
+        "assetsLoadEndedAtMs": 6237.300000011921,
+        "assetsLoadMs": 3963.199999988079,
+        "assetLoad": {
+          "startedAt": 2274.100000023842,
+          "endedAt": 6237.300000011921,
+          "loadMs": 3963.199999988079,
+          "bytes": 774593
+        },
+        "assetDownload": {
+          "requestStartMs": 2285.8,
+          "responseStartMs": 2287.5,
+          "responseEndMs": 6132.4,
+          "ttfbMs": 1.7,
+          "downloadMs": 3844.9,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "decodeParseAfterDownloadMs": 104.9,
+        "loadToFirstPlayableMs": 110.7
+      },
+      "payload": {
+        "firstPlayableEncodedBytes": 1089921,
+        "firstPlayableDecodedBytes": 2403177,
+        "firstPlayableTransferBytes": 1092021,
+        "documentEncodedBytes": 565,
+        "resourceEncodedBytes": 1089356,
+        "assetResource": {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "assetBytesReported": 774593,
+        "resourcesCount": 6,
+        "cacheHitLikely": false,
+        "serverRequests": [
+          {
+            "path": "/index.html",
+            "encoding": "br",
+            "rawBytes": 1555,
+            "encodedBytes": 565,
+            "status": 200,
+            "at": "2026-12-28T19:02:23.102Z"
+          },
+          {
+            "path": "/assets/main-Bilg72W1.js",
+            "encoding": "br",
+            "rawBytes": 28398,
+            "encodedBytes": 10277,
+            "status": 200,
+            "at": "2026-12-28T19:02:23.280Z"
+          },
+          {
+            "path": "/assets/main-C_Ib_hYX.css",
+            "encoding": "br",
+            "rawBytes": 1465,
+            "encodedBytes": 552,
+            "status": 200,
+            "at": "2026-12-28T19:02:23.282Z"
+          },
+          {
+            "path": "/assets/context-loss-probe-fYRaksKC.js",
+            "encoding": "br",
+            "rawBytes": 1327534,
+            "encodedBytes": 280188,
+            "status": 200,
+            "at": "2026-12-28T19:02:23.282Z"
+          },
+          {
+            "path": "/assets/hud-host-BK1y0Vhd.js",
+            "encoding": "br",
+            "rawBytes": 69817,
+            "encodedBytes": 18089,
+            "status": 200,
+            "at": "2026-12-28T19:02:24.971Z"
+          },
+          {
+            "path": "/assets/hud-os2-_1dJ.css",
+            "encoding": "br",
+            "rawBytes": 35620,
+            "encodedBytes": 5657,
+            "status": 200,
+            "at": "2026-12-28T19:02:25.268Z"
+          },
+          {
+            "path": "/assets/hero_fighter.lod0.meshopt.glb",
+            "encoding": "br",
+            "rawBytes": 938788,
+            "encodedBytes": 774593,
+            "status": 200,
+            "at": "2026-12-28T19:02:25.388Z"
+          }
+        ],
+        "serverRawBytes": 2403177,
+        "serverEncodedBytes": 1089921,
+        "serverEncodings": {
+          "br": 7
+        }
+      },
+      "rendererInfo": {
+        "render": {
+          "calls": 1,
+          "triangles": 77676,
+          "points": 0,
+          "lines": 0,
+          "frame": 5
+        },
+        "memory": {
+          "geometries": 1,
+          "textures": 4
+        },
+        "programs": 1
+      },
+      "frameStats": {
+        "frames": 5,
+        "frameMs": 16.699999999999818,
+        "drawCalls": 1,
+        "triangles": 77676,
+        "atMs": 6616.800000011921
+      },
+      "a5": {
+        "profile": "stress-4g",
+        "canonical": false,
+        "kind": "cold",
+        "firstPlayableMs": 6348,
+        "firstPlayableMaxMs": 9000,
+        "timingPass": true,
+        "payloadEncodedBytes": 1089921,
+        "payloadTargetBytes": 1572864,
+        "payloadCeilingBytes": 2097152,
+        "payloadTargetPass": true,
+        "payloadCeilingPass": true,
+        "rules": {
+          "firstPlayableColdMaxMs": 9000,
+          "firstPlayableWarmMaxMs": 5000,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+        }
+      },
+      "heap": {
+        "source": "CDP Runtime.getHeapUsage",
+        "usedBytes": 4607648,
+        "totalBytes": 10772480,
+        "performanceMetrics": {
+          "Documents": 2,
+          "Frames": 1,
+          "Nodes": 256,
+          "LayoutCount": 0,
+          "JSHeapUsedSize": 4607648,
+          "JSHeapTotalSize": 10772480
+        },
+        "pagePerformanceMemory": {
+          "usedJSHeapSize": 11900000,
+          "totalJSHeapSize": 18200000,
+          "jsHeapSizeLimit": 3760000000
+        }
+      },
+      "contextLoss": {
+        "supported": true,
+        "pass": true,
+        "lostEvent": true,
+        "restoredEvent": true,
+        "frameAdvanced": true,
+        "recoveryMs": 196.80000001192093,
+        "framesBefore": 13,
+        "framesAfter": 4,
+        "framesAfterRestoreBase": 0,
+        "contextStateBefore": "ok",
+        "contextStateLost": "lost",
+        "contextStateRestored": "ok",
+        "reason": null,
+        "datasetContextAfter": "ok"
+      },
+      "screenshot": {
+        "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-2.png",
+        "bytes": 184291,
+        "width": 780,
+        "height": 1688
+      },
+      "webglProbe": {
+        "available": true,
+        "type": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "maxTexture": 8192,
+        "maxAniso": 16,
+        "halfFloat": true,
+        "loseContext": true
+      },
+      "resources": [
+        {
+          "name": "/assets/main-Bilg72W1.js",
+          "initiatorType": "script",
+          "startTime": 175.7,
+          "requestStart": 177.2,
+          "responseStart": 179.8,
+          "responseEnd": 438.9,
+          "duration": 263.2,
+          "encodedBodySize": 10277,
+          "decodedBodySize": 28398,
+          "transferSize": 10577
+        },
+        {
+          "name": "/assets/context-loss-probe-fYRaksKC.js",
+          "initiatorType": "other",
+          "startTime": 176.5,
+          "requestStart": 177.4,
+          "responseStart": 182.3,
+          "responseEnd": 1733.8,
+          "duration": 1557.3,
+          "encodedBodySize": 280188,
+          "decodedBodySize": 1327534,
+          "transferSize": 280488
+        },
+        {
+          "name": "/assets/main-C_Ib_hYX.css",
+          "initiatorType": "link",
+          "startTime": 176.6,
+          "requestStart": 177.3,
+          "responseStart": 181.7,
+          "responseEnd": 339.9,
+          "duration": 163.3,
+          "encodedBodySize": 552,
+          "decodedBodySize": 1465,
+          "transferSize": 852
+        },
+        {
+          "name": "/assets/hud-host-BK1y0Vhd.js",
+          "initiatorType": "script",
+          "startTime": 1868.8,
+          "requestStart": 1870,
+          "responseStart": 1871.1,
+          "responseEnd": 2112.8,
+          "duration": 244,
+          "encodedBodySize": 18089,
+          "decodedBodySize": 69817,
+          "transferSize": 18389
+        },
+        {
+          "name": "/assets/hud-os2-_1dJ.css",
+          "initiatorType": "link",
+          "startTime": 2166.1,
+          "requestStart": 2166.8,
+          "responseStart": 2167.9,
+          "responseEnd": 2340.9,
+          "duration": 174.8,
+          "encodedBodySize": 5657,
+          "decodedBodySize": 35620,
+          "transferSize": 5957
+        },
+        {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "initiatorType": "fetch",
+          "startTime": 2285.1,
+          "requestStart": 2285.8,
+          "responseStart": 2287.5,
+          "responseEnd": 6132.4,
+          "duration": 3847.3,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        }
+      ],
+      "spikeReport": null,
+      "warmPrime": null
+    },
+    {
+      "kind": "cold",
+      "index": 3,
+      "profile": "stress-4g",
+      "target": "app",
+      "cacheDisabled": true,
+      "startedAt": "2026-12-28T19:02:32.114Z",
+      "runnerNavigationWallMs": 6345,
+      "ready": true,
+      "error": null,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "navigation": {
+        "startTime": 0,
+        "responseStart": 2.5,
+        "responseEnd": 153.8,
+        "domContentLoadedEventEnd": 1852.7,
+        "loadEventEnd": 1852.8,
+        "encodedBodySize": 565,
+        "decodedBodySize": 1555,
+        "transferSize": 865
+      },
+      "dataset": {
+        "ready": "true",
+        "firstFrameAt": 6337,
+        "bootSummary": "first-playable 4053 ms, assets 756.4 KiB",
+        "context": "ok"
+      },
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+      "boot": {
+        "renderer": "webgl2",
+        "tierId": "mid",
+        "renderScale": 0.5,
+        "firstPlayableMs": 4053,
+        "bootFirstPlayableAtMs": 6220,
+        "firstFrameAtMs": 6337,
+        "firstPlayableAtMs": 6337,
+        "firstFrameAfterAssetLoadMs": 122,
+        "assetBytes": 774593,
+        "modelSummary": {
+          "meshes": 1,
+          "materials": 1,
+          "textures": 3,
+          "triangles": 77676,
+          "bones": 0,
+          "skinnedMeshes": 0,
+          "animations": 0,
+          "images": []
+        },
+        "hudMounted": true,
+        "hudMountMs": 322,
+        "timings": {
+          "bootStartedAt": 2166.7999999523163,
+          "surfaceReadyAt": 2248.5,
+          "assetsLoadStartedAt": 2252.899999976158,
+          "assetsLoadEndedAt": 6214.5,
+          "assetsLoadMs": 3961.600000023842,
+          "bootCompletedAt": 6220.099999964237,
+          "bootDurationMs": 4053.300000011921,
+          "assets": [
+            {
+              "url": "./assets/hero_fighter.lod0.meshopt.glb",
+              "bytes": 774593,
+              "loadMs": 3961.600000023842,
+              "startedAt": 2252.899999976158,
+              "endedAt": 6214.5
+            }
+          ]
+        }
+      },
+      "bootDiagnostics": {
+        "rendererInfo": {
+          "render": {
+            "calls": 1,
+            "triangles": 77676,
+            "points": 0,
+            "lines": 0,
+            "frame": 4
+          },
+          "memory": {
+            "geometries": 1,
+            "textures": 4
+          },
+          "programs": 1
+        },
+        "frameStats": {
+          "frames": 4,
+          "frameMs": 183.30000000000018,
+          "drawCalls": 1,
+          "triangles": 77676,
+          "atMs": 6570.299999952316
+        }
+      },
+      "timings": {
+        "navigationDocument": {
+          "startTime": 0,
+          "responseStart": 2.5,
+          "responseEnd": 153.8,
+          "domContentLoadedEventEnd": 1852.7,
+          "loadEventEnd": 1852.8,
+          "encodedBodySize": 565,
+          "decodedBodySize": 1555,
+          "transferSize": 865
+        },
+        "appBootStartedAtMs": 2166.7999999523163,
+        "hudMountMs": 322,
+        "bootFirstPlayableAtMs": 6220,
+        "firstFrameAtMs": 6337,
+        "firstPlayableAtMs": 6337,
+        "firstFrameAfterAssetLoadMs": 122,
+        "bootDurationMs": 4053.300000011921,
+        "surfaceReadyAtMs": 2248.5,
+        "surfaceCreateMs": 81.7,
+        "assetsLoadStartedAtMs": 2252.899999976158,
+        "assetsLoadEndedAtMs": 6214.5,
+        "assetsLoadMs": 3961.600000023842,
+        "assetLoad": {
+          "startedAt": 2252.899999976158,
+          "endedAt": 6214.5,
+          "loadMs": 3961.600000023842,
+          "bytes": 774593
+        },
+        "assetDownload": {
+          "requestStartMs": 2264,
+          "responseStartMs": 2265.2,
+          "responseEndMs": 6110.5,
+          "ttfbMs": 1.2,
+          "downloadMs": 3845.3,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "decodeParseAfterDownloadMs": 104,
+        "loadToFirstPlayableMs": 122.5
+      },
+      "payload": {
+        "firstPlayableEncodedBytes": 1089921,
+        "firstPlayableDecodedBytes": 2403177,
+        "firstPlayableTransferBytes": 1092021,
+        "documentEncodedBytes": 565,
+        "resourceEncodedBytes": 1089356,
+        "assetResource": {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        },
+        "assetBytesReported": 774593,
+        "resourcesCount": 6,
+        "cacheHitLikely": false,
+        "serverRequests": [
+          {
+            "path": "/index.html",
+            "encoding": "br",
+            "rawBytes": 1555,
+            "encodedBytes": 565,
+            "status": 200,
+            "at": "2026-12-28T19:02:32.117Z"
+          },
+          {
+            "path": "/assets/main-Bilg72W1.js",
+            "encoding": "br",
+            "rawBytes": 28398,
+            "encodedBytes": 10277,
+            "status": 200,
+            "at": "2026-12-28T19:02:32.294Z"
+          },
+          {
+            "path": "/assets/main-C_Ib_hYX.css",
+            "encoding": "br",
+            "rawBytes": 1465,
+            "encodedBytes": 552,
+            "status": 200,
+            "at": "2026-12-28T19:02:32.296Z"
+          },
+          {
+            "path": "/assets/context-loss-probe-fYRaksKC.js",
+            "encoding": "br",
+            "rawBytes": 1327534,
+            "encodedBytes": 280188,
+            "status": 200,
+            "at": "2026-12-28T19:02:32.297Z"
+          },
+          {
+            "path": "/assets/hud-host-BK1y0Vhd.js",
+            "encoding": "br",
+            "rawBytes": 69817,
+            "encodedBytes": 18089,
+            "status": 200,
+            "at": "2026-12-28T19:02:33.969Z"
+          },
+          {
+            "path": "/assets/hud-os2-_1dJ.css",
+            "encoding": "br",
+            "rawBytes": 35620,
+            "encodedBytes": 5657,
+            "status": 200,
+            "at": "2026-12-28T19:02:34.265Z"
+          },
+          {
+            "path": "/assets/hero_fighter.lod0.meshopt.glb",
+            "encoding": "br",
+            "rawBytes": 938788,
+            "encodedBytes": 774593,
+            "status": 200,
+            "at": "2026-12-28T19:02:34.380Z"
+          }
+        ],
+        "serverRawBytes": 2403177,
+        "serverEncodedBytes": 1089921,
+        "serverEncodings": {
+          "br": 7
+        }
+      },
+      "rendererInfo": {
+        "render": {
+          "calls": 1,
+          "triangles": 77676,
+          "points": 0,
+          "lines": 0,
+          "frame": 4
+        },
+        "memory": {
+          "geometries": 1,
+          "textures": 4
+        },
+        "programs": 1
+      },
+      "frameStats": {
+        "frames": 4,
+        "frameMs": 183.30000000000018,
+        "drawCalls": 1,
+        "triangles": 77676,
+        "atMs": 6570.299999952316
+      },
+      "a5": {
+        "profile": "stress-4g",
+        "canonical": false,
+        "kind": "cold",
+        "firstPlayableMs": 6337,
+        "firstPlayableMaxMs": 9000,
+        "timingPass": true,
+        "payloadEncodedBytes": 1089921,
+        "payloadTargetBytes": 1572864,
+        "payloadCeilingBytes": 2097152,
+        "payloadTargetPass": true,
+        "payloadCeilingPass": true,
+        "rules": {
+          "firstPlayableColdMaxMs": 9000,
+          "firstPlayableWarmMaxMs": 5000,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+        }
+      },
+      "heap": {
+        "source": "CDP Runtime.getHeapUsage",
+        "usedBytes": 4542784,
+        "totalBytes": 10772480,
+        "performanceMetrics": {
+          "Documents": 2,
+          "Frames": 1,
+          "Nodes": 257,
+          "LayoutCount": 0,
+          "JSHeapUsedSize": 4622040,
+          "JSHeapTotalSize": 10772480
+        },
+        "pagePerformanceMemory": {
+          "usedJSHeapSize": 11200000,
+          "totalJSHeapSize": 18200000,
+          "jsHeapSizeLimit": 3760000000
+        }
+      },
+      "contextLoss": {
+        "supported": true,
+        "pass": true,
+        "lostEvent": true,
+        "restoredEvent": true,
+        "frameAdvanced": true,
+        "recoveryMs": 110.10000002384186,
+        "framesBefore": 14,
+        "framesAfter": 5,
+        "framesAfterRestoreBase": 0,
+        "contextStateBefore": "ok",
+        "contextStateLost": "lost",
+        "contextStateRestored": "ok",
+        "reason": null,
+        "datasetContextAfter": "ok"
+      },
+      "screenshot": {
+        "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-3.png",
+        "bytes": 184161,
+        "width": 780,
+        "height": 1688
+      },
+      "webglProbe": {
+        "available": true,
+        "type": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "maxTexture": 8192,
+        "maxAniso": 16,
+        "halfFloat": true,
+        "loseContext": true
+      },
+      "resources": [
+        {
+          "name": "/assets/main-Bilg72W1.js",
+          "initiatorType": "script",
+          "startTime": 176.4,
+          "requestStart": 177.4,
+          "responseStart": 179.2,
+          "responseEnd": 438.2,
+          "duration": 261.8,
+          "encodedBodySize": 10277,
+          "decodedBodySize": 28398,
+          "transferSize": 10577
+        },
+        {
+          "name": "/assets/context-loss-probe-fYRaksKC.js",
+          "initiatorType": "other",
+          "startTime": 177.5,
+          "requestStart": 178.6,
+          "responseStart": 181.8,
+          "responseEnd": 1733.6,
+          "duration": 1556.1,
+          "encodedBodySize": 280188,
+          "decodedBodySize": 1327534,
+          "transferSize": 280488
+        },
+        {
+          "name": "/assets/main-C_Ib_hYX.css",
+          "initiatorType": "link",
+          "startTime": 177.6,
+          "requestStart": 178.4,
+          "responseStart": 181.1,
+          "responseEnd": 339.3,
+          "duration": 161.7,
+          "encodedBodySize": 552,
+          "decodedBodySize": 1465,
+          "transferSize": 852
+        },
+        {
+          "name": "/assets/hud-host-BK1y0Vhd.js",
+          "initiatorType": "script",
+          "startTime": 1852,
+          "requestStart": 1852.7,
+          "responseStart": 1854.3,
+          "responseEnd": 2091.2,
+          "duration": 239.2,
+          "encodedBodySize": 18089,
+          "decodedBodySize": 69817,
+          "transferSize": 18389
+        },
+        {
+          "name": "/assets/hud-os2-_1dJ.css",
+          "initiatorType": "link",
+          "startTime": 2147.6,
+          "requestStart": 2148.7,
+          "responseStart": 2149.8,
+          "responseEnd": 2327.1,
+          "duration": 179.5,
+          "encodedBodySize": 5657,
+          "decodedBodySize": 35620,
+          "transferSize": 5957
+        },
+        {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "initiatorType": "fetch",
+          "startTime": 2263.4,
+          "requestStart": 2264,
+          "responseStart": 2265.2,
+          "responseEnd": 6110.5,
+          "duration": 3847.1,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 774893
+        }
+      ],
+      "spikeReport": null,
+      "warmPrime": null
+    },
+    {
+      "kind": "warm",
+      "index": 1,
+      "profile": "stress-4g",
+      "target": "app",
+      "cacheDisabled": false,
+      "startedAt": "2026-12-28T19:02:47.541Z",
+      "runnerNavigationWallMs": 828,
+      "ready": true,
+      "error": null,
+      "pageErrors": [],
+      "consoleErrors": [],
+      "navigation": {
+        "startTime": 0,
+        "responseStart": 2.1,
+        "responseEnd": 155.6,
+        "domContentLoadedEventEnd": 479.3,
+        "loadEventEnd": 481.3,
+        "encodedBodySize": 565,
+        "decodedBodySize": 1555,
+        "transferSize": 865
+      },
+      "dataset": {
+        "ready": "true",
+        "firstFrameAt": 816,
+        "bootSummary": "first-playable 213 ms, assets 756.4 KiB",
+        "context": "ok"
+      },
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "dpr": 2
+      },
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+      "boot": {
+        "renderer": "webgl2",
+        "tierId": "mid",
+        "renderScale": 0.5,
+        "firstPlayableMs": 213,
+        "bootFirstPlayableAtMs": 760,
+        "firstFrameAtMs": 816,
+        "firstPlayableAtMs": 816,
+        "firstFrameAfterAssetLoadMs": 58,
+        "assetBytes": 774593,
+        "modelSummary": {
+          "meshes": 1,
+          "materials": 1,
+          "textures": 3,
+          "triangles": 77676,
+          "bones": 0,
+          "skinnedMeshes": 0,
+          "animations": 0,
+          "images": []
+        },
+        "hudMounted": true,
+        "hudMountMs": 70,
+        "timings": {
+          "bootStartedAt": 547.1000000238419,
+          "surfaceReadyAt": 629.1999999880791,
+          "assetsLoadStartedAt": 630.8000000119209,
+          "assetsLoadEndedAt": 758.6999999880791,
+          "assetsLoadMs": 127.89999997615814,
+          "bootCompletedAt": 759.8000000119209,
+          "bootDurationMs": 212.69999998807907,
+          "assets": [
+            {
+              "url": "./assets/hero_fighter.lod0.meshopt.glb",
+              "bytes": 774593,
+              "loadMs": 127.89999997615814,
+              "startedAt": 630.8000000119209,
+              "endedAt": 758.6999999880791
+            }
+          ]
+        }
+      },
+      "bootDiagnostics": {
+        "rendererInfo": {
+          "render": {
+            "calls": 1,
+            "triangles": 77676,
+            "points": 0,
+            "lines": 0,
+            "frame": 6
+          },
+          "memory": {
+            "geometries": 1,
+            "textures": 4
+          },
+          "programs": 1
+        },
+        "frameStats": {
+          "frames": 6,
+          "frameMs": 16.600000000000023,
+          "drawCalls": 1,
+          "triangles": 77676,
+          "atMs": 1016.1999999880791
+        }
+      },
+      "timings": {
+        "navigationDocument": {
+          "startTime": 0,
+          "responseStart": 2.1,
+          "responseEnd": 155.6,
+          "domContentLoadedEventEnd": 479.3,
+          "loadEventEnd": 481.3,
+          "encodedBodySize": 565,
+          "decodedBodySize": 1555,
+          "transferSize": 865
+        },
+        "appBootStartedAtMs": 547.1000000238419,
+        "hudMountMs": 70,
+        "bootFirstPlayableAtMs": 760,
+        "firstFrameAtMs": 816,
+        "firstPlayableAtMs": 816,
+        "firstFrameAfterAssetLoadMs": 58,
+        "bootDurationMs": 212.69999998807907,
+        "surfaceReadyAtMs": 629.1999999880791,
+        "surfaceCreateMs": 82.1,
+        "assetsLoadStartedAtMs": 630.8000000119209,
+        "assetsLoadEndedAtMs": 758.6999999880791,
+        "assetsLoadMs": 127.89999997615814,
+        "assetLoad": {
+          "startedAt": 630.8000000119209,
+          "endedAt": 758.6999999880791,
+          "loadMs": 127.89999997615814,
+          "bytes": 774593
+        },
+        "assetDownload": {
+          "requestStartMs": 639.3,
+          "responseStartMs": 639.3,
+          "responseEndMs": 656,
+          "ttfbMs": 0,
+          "downloadMs": 16.7,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 0
+        },
+        "decodeParseAfterDownloadMs": 102.7,
+        "loadToFirstPlayableMs": 57.3
+      },
+      "payload": {
+        "firstPlayableEncodedBytes": 1089921,
+        "firstPlayableDecodedBytes": 2403177,
+        "firstPlayableTransferBytes": 865,
+        "documentEncodedBytes": 565,
+        "resourceEncodedBytes": 1089356,
+        "assetResource": {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 0
+        },
+        "assetBytesReported": 774593,
+        "resourcesCount": 6,
+        "cacheHitLikely": true,
+        "serverRequests": [
+          {
+            "path": "/index.html",
+            "encoding": "br",
+            "rawBytes": 1555,
+            "encodedBytes": 565,
+            "status": 200,
+            "at": "2026-12-28T19:02:47.545Z"
+          }
+        ],
+        "serverRawBytes": 1555,
+        "serverEncodedBytes": 565,
+        "serverEncodings": {
+          "br": 1
+        }
+      },
+      "rendererInfo": {
+        "render": {
+          "calls": 1,
+          "triangles": 77676,
+          "points": 0,
+          "lines": 0,
+          "frame": 6
+        },
+        "memory": {
+          "geometries": 1,
+          "textures": 4
+        },
+        "programs": 1
+      },
+      "frameStats": {
+        "frames": 6,
+        "frameMs": 16.600000000000023,
+        "drawCalls": 1,
+        "triangles": 77676,
+        "atMs": 1016.1999999880791
+      },
+      "a5": {
+        "profile": "stress-4g",
+        "canonical": false,
+        "kind": "warm",
+        "firstPlayableMs": 816,
+        "firstPlayableMaxMs": 5000,
+        "timingPass": true,
+        "payloadEncodedBytes": 1089921,
+        "payloadTargetBytes": 1572864,
+        "payloadCeilingBytes": 2097152,
+        "payloadTargetPass": true,
+        "payloadCeilingPass": true,
+        "rules": {
+          "firstPlayableColdMaxMs": 9000,
+          "firstPlayableWarmMaxMs": 5000,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+        }
+      },
+      "heap": {
+        "source": "CDP Runtime.getHeapUsage",
+        "usedBytes": 6860704,
+        "totalBytes": 16015360,
+        "performanceMetrics": {
+          "Documents": 3,
+          "Frames": 1,
+          "Nodes": 517,
+          "LayoutCount": 0,
+          "JSHeapUsedSize": 6860704,
+          "JSHeapTotalSize": 16015360
+        },
+        "pagePerformanceMemory": {
+          "usedJSHeapSize": 10000000,
+          "totalJSHeapSize": 14300000,
+          "jsHeapSizeLimit": 3760000000
+        }
+      },
+      "contextLoss": {
+        "supported": true,
+        "pass": true,
+        "lostEvent": true,
+        "restoredEvent": true,
+        "frameAdvanced": true,
+        "recoveryMs": 117.09999996423721,
+        "framesBefore": 15,
+        "framesAfter": 3,
+        "framesAfterRestoreBase": 0,
+        "contextStateBefore": "ok",
+        "contextStateLost": "lost",
+        "contextStateRestored": "ok",
+        "reason": null,
+        "datasetContextAfter": "ok"
+      },
+      "screenshot": {
+        "path": "spike/three-test/results/stress-4g/stress-4g-app-warm-1.png",
+        "bytes": 184161,
+        "width": 780,
+        "height": 1688
+      },
+      "webglProbe": {
+        "available": true,
+        "type": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "vendor": "Google Inc. (Google)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "maxTexture": 8192,
+        "maxAniso": 16,
+        "halfFloat": true,
+        "loseContext": true
+      },
+      "resources": [
+        {
+          "name": "/assets/main-Bilg72W1.js",
+          "initiatorType": "script",
+          "startTime": 397.4,
+          "requestStart": 397.4,
+          "responseStart": 397.4,
+          "responseEnd": 397.4,
+          "duration": 0,
+          "encodedBodySize": 10277,
+          "decodedBodySize": 28398,
+          "transferSize": 0
+        },
+        {
+          "name": "/assets/context-loss-probe-fYRaksKC.js",
+          "initiatorType": "other",
+          "startTime": 399.7,
+          "requestStart": 399.7,
+          "responseStart": 399.7,
+          "responseEnd": 399.7,
+          "duration": 0,
+          "encodedBodySize": 280188,
+          "decodedBodySize": 1327534,
+          "transferSize": 0
+        },
+        {
+          "name": "/assets/main-C_Ib_hYX.css",
+          "initiatorType": "link",
+          "startTime": 401.6,
+          "requestStart": 401.6,
+          "responseStart": 401.6,
+          "responseEnd": 401.6,
+          "duration": 0,
+          "encodedBodySize": 552,
+          "decodedBodySize": 1465,
+          "transferSize": 0
+        },
+        {
+          "name": "/assets/hud-host-BK1y0Vhd.js",
+          "initiatorType": "script",
+          "startTime": 478.5,
+          "requestStart": 478.5,
+          "responseStart": 478.5,
+          "responseEnd": 478.5,
+          "duration": 0,
+          "encodedBodySize": 18089,
+          "decodedBodySize": 69817,
+          "transferSize": 0
+        },
+        {
+          "name": "/assets/hud-os2-_1dJ.css",
+          "initiatorType": "link",
+          "startTime": 539.5,
+          "requestStart": 539.5,
+          "responseStart": 539.5,
+          "responseEnd": 539.5,
+          "duration": 0,
+          "encodedBodySize": 5657,
+          "decodedBodySize": 35620,
+          "transferSize": 0
+        },
+        {
+          "name": "/assets/hero_fighter.lod0.meshopt.glb",
+          "initiatorType": "fetch",
+          "startTime": 638.2,
+          "requestStart": 639.3,
+          "responseStart": 639.3,
+          "responseEnd": 656,
+          "duration": 17.8,
+          "encodedBodySize": 774593,
+          "decodedBodySize": 938788,
+          "transferSize": 0
+        }
+      ],
+      "spikeReport": null,
+      "warmPrime": {
+        "ready": true,
+        "error": null,
+        "serverRequests": [
+          {
+            "path": "/index.html",
+            "encoding": "br",
+            "rawBytes": 1555,
+            "encodedBytes": 565,
+            "status": 200,
+            "at": "2026-12-28T19:02:40.937Z"
+          },
+          {
+            "path": "/assets/main-Bilg72W1.js",
+            "encoding": "br",
+            "rawBytes": 28398,
+            "encodedBytes": 10277,
+            "status": 200,
+            "at": "2026-12-28T19:02:41.117Z"
+          },
+          {
+            "path": "/assets/main-C_Ib_hYX.css",
+            "encoding": "br",
+            "rawBytes": 1465,
+            "encodedBytes": 552,
+            "status": 200,
+            "at": "2026-12-28T19:02:41.119Z"
+          },
+          {
+            "path": "/assets/context-loss-probe-fYRaksKC.js",
+            "encoding": "br",
+            "rawBytes": 1327534,
+            "encodedBytes": 280188,
+            "status": 200,
+            "at": "2026-12-28T19:02:41.119Z"
+          },
+          {
+            "path": "/assets/hud-host-BK1y0Vhd.js",
+            "encoding": "br",
+            "rawBytes": 69817,
+            "encodedBytes": 18089,
+            "status": 200,
+            "at": "2026-12-28T19:02:42.798Z"
+          },
+          {
+            "path": "/assets/hud-os2-_1dJ.css",
+            "encoding": "br",
+            "rawBytes": 35620,
+            "encodedBytes": 5657,
+            "status": 200,
+            "at": "2026-12-28T19:02:43.096Z"
+          },
+          {
+            "path": "/assets/hero_fighter.lod0.meshopt.glb",
+            "encoding": "br",
+            "rawBytes": 938788,
+            "encodedBytes": 774593,
+            "status": 200,
+            "at": "2026-12-28T19:02:43.209Z"
+          }
+        ],
+        "firstPlayableMs": 6337
+      }
+    }
+  ],
+  "summary": {
+    "cold": {
+      "count": 3,
+      "firstPlayableMs": {
+        "count": 3,
+        "min": 6337,
+        "median": 6347,
+        "max": 6348,
+        "values": [
+          6347,
+          6348,
+          6337
+        ]
+      },
+      "bootFirstPlayableAtMs": {
+        "count": 3,
+        "min": 6220,
+        "median": 6225,
+        "max": 6242,
+        "values": [
+          6225,
+          6242,
+          6220
+        ]
+      },
+      "payloadEncodedBytes": {
+        "count": 3,
+        "min": 1089921,
+        "median": 1089921,
+        "max": 1089921,
+        "values": [
+          1089921,
+          1089921,
+          1089921
+        ]
+      },
+      "assetResourceEncodedBytes": {
+        "count": 3,
+        "min": 774593,
+        "median": 774593,
+        "max": 774593,
+        "values": [
+          774593,
+          774593,
+          774593
+        ]
+      },
+      "decodeParseAfterDownloadMs": {
+        "count": 3,
+        "min": 103,
+        "median": 104,
+        "max": 104.9,
+        "values": [
+          103,
+          104.9,
+          104
+        ]
+      },
+      "firstFrameAfterAssetLoadMs": {
+        "count": 3,
+        "min": 110,
+        "median": 122,
+        "max": 127,
+        "values": [
+          127,
+          110,
+          122
+        ]
+      },
+      "rendererCalls": {
+        "count": 3,
+        "min": 1,
+        "median": 1,
+        "max": 1,
+        "values": [
+          1,
+          1,
+          1
+        ]
+      },
+      "rendererTriangles": {
+        "count": 3,
+        "min": 77676,
+        "median": 77676,
+        "max": 77676,
+        "values": [
+          77676,
+          77676,
+          77676
+        ]
+      },
+      "heapUsedBytes": {
+        "count": 3,
+        "min": 4542784,
+        "median": 4607648,
+        "max": 4858812,
+        "values": [
+          4858812,
+          4607648,
+          4542784
+        ]
+      },
+      "contextLossPassCount": 3
+    },
+    "warm": {
+      "count": 1,
+      "firstPlayableMs": {
+        "count": 1,
+        "min": 816,
+        "median": 816,
+        "max": 816,
+        "values": [
+          816
+        ]
+      },
+      "bootFirstPlayableAtMs": {
+        "count": 1,
+        "min": 760,
+        "median": 760,
+        "max": 760,
+        "values": [
+          760
+        ]
+      },
+      "payloadEncodedBytes": {
+        "count": 1,
+        "min": 1089921,
+        "median": 1089921,
+        "max": 1089921,
+        "values": [
+          1089921
+        ]
+      },
+      "assetResourceEncodedBytes": {
+        "count": 1,
+        "min": 774593,
+        "median": 774593,
+        "max": 774593,
+        "values": [
+          774593
+        ]
+      },
+      "decodeParseAfterDownloadMs": {
+        "count": 1,
+        "min": 102.7,
+        "median": 102.7,
+        "max": 102.7,
+        "values": [
+          102.7
+        ]
+      },
+      "firstFrameAfterAssetLoadMs": {
+        "count": 1,
+        "min": 58,
+        "median": 58,
+        "max": 58,
+        "values": [
+          58
+        ]
+      },
+      "rendererCalls": {
+        "count": 1,
+        "min": 1,
+        "median": 1,
+        "max": 1,
+        "values": [
+          1
+        ]
+      },
+      "rendererTriangles": {
+        "count": 1,
+        "min": 77676,
+        "median": 77676,
+        "max": 77676,
+        "values": [
+          77676
+        ]
+      },
+      "heapUsedBytes": {
+        "count": 1,
+        "min": 6860704,
+        "median": 6860704,
+        "max": 6860704,
+        "values": [
+          6860704
+        ]
+      },
+      "contextLossPassCount": 1
+    },
+    "a5": {
+      "profile": "stress-4g",
+      "canonical": false,
+      "rules": {
+        "firstPlayableColdMaxMs": 9000,
+        "firstPlayableWarmMaxMs": 5000,
+        "payloadTargetBytes": 1572864,
+        "payloadCeilingBytes": 2097152,
+        "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+      },
+      "cold": [
+        {
+          "profile": "stress-4g",
+          "canonical": false,
+          "kind": "cold",
+          "firstPlayableMs": 6347,
+          "firstPlayableMaxMs": 9000,
+          "timingPass": true,
+          "payloadEncodedBytes": 1089921,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "payloadTargetPass": true,
+          "payloadCeilingPass": true,
+          "rules": {
+            "firstPlayableColdMaxMs": 9000,
+            "firstPlayableWarmMaxMs": 5000,
+            "payloadTargetBytes": 1572864,
+            "payloadCeilingBytes": 2097152,
+            "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+          }
+        },
+        {
+          "profile": "stress-4g",
+          "canonical": false,
+          "kind": "cold",
+          "firstPlayableMs": 6348,
+          "firstPlayableMaxMs": 9000,
+          "timingPass": true,
+          "payloadEncodedBytes": 1089921,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "payloadTargetPass": true,
+          "payloadCeilingPass": true,
+          "rules": {
+            "firstPlayableColdMaxMs": 9000,
+            "firstPlayableWarmMaxMs": 5000,
+            "payloadTargetBytes": 1572864,
+            "payloadCeilingBytes": 2097152,
+            "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+          }
+        },
+        {
+          "profile": "stress-4g",
+          "canonical": false,
+          "kind": "cold",
+          "firstPlayableMs": 6337,
+          "firstPlayableMaxMs": 9000,
+          "timingPass": true,
+          "payloadEncodedBytes": 1089921,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "payloadTargetPass": true,
+          "payloadCeilingPass": true,
+          "rules": {
+            "firstPlayableColdMaxMs": 9000,
+            "firstPlayableWarmMaxMs": 5000,
+            "payloadTargetBytes": 1572864,
+            "payloadCeilingBytes": 2097152,
+            "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+          }
+        }
+      ],
+      "warm": [
+        {
+          "profile": "stress-4g",
+          "canonical": false,
+          "kind": "warm",
+          "firstPlayableMs": 816,
+          "firstPlayableMaxMs": 5000,
+          "timingPass": true,
+          "payloadEncodedBytes": 1089921,
+          "payloadTargetBytes": 1572864,
+          "payloadCeilingBytes": 2097152,
+          "payloadTargetPass": true,
+          "payloadCeilingPass": true,
+          "rules": {
+            "firstPlayableColdMaxMs": 9000,
+            "firstPlayableWarmMaxMs": 5000,
+            "payloadTargetBytes": 1572864,
+            "payloadCeilingBytes": 2097152,
+            "source": "pm-approved revised A5 for the non-canonical --throttle stress profile: <=9,000 ms cold / <=5,000 ms warm, payload <=2 MB gzip (target <=1.5 MB)"
+          }
+        }
+      ],
+      "verdict": {
+        "coldTimingPass": true,
+        "coldTimingMedianPass": true,
+        "warmTimingPass": true,
+        "payloadCeilingPass": true,
+        "payloadTargetPass": true,
+        "contextLossPass": true
+      }
+    },
+    "representativeSceneDrawCalls": {
+      "status": "recorded-separately",
+      "singleHeroDrawCalls": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "note": "This harness renders the single LOD0 hero (1 draw call / 3 textures). A4 representative-scene 100-200 draw-call budget is NOT validated here; record representative-scene draw calls separately."
+    }
+  }
+}

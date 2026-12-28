@@ -122,13 +122,13 @@ Committed evidence JSON + screenshots:
 
 | Profile | Runs | First playable (nav -> first frame) | Boot complete | First frame after asset | Payload (br) | LOD0 br asset | Decode/parse | Context loss | Heap (post-load) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference-4g cold | 3 | median **1,676 ms** (min 1,665 / max 1,823) | median 1,563 ms | median 118 ms (max 212) | **1,089,921 B** | 774,593 B | median 110.2 ms | 3/3 pass | 4.8–6.6 MB |
-| reference-4g warm | 1 | **733 ms** | 666 ms | 68 ms | 1,089,921 B logical (HTML 565 B served, assets cache-hit) | cache hit | 99.7 ms | pass | 6.9 MB |
-| stress-4g cold (`--throttle`) | 3 | median **6,444 ms** (min 6,337 / max 6,502) | median 6,323 ms | median 115 ms | 1,089,921 B | 774,593 B | median 103.2 ms | 3/3 pass | 4.6 MB |
-| stress-4g warm (`--throttle`) | 1 | **854 ms** | 778 ms | 77 ms | HTML served, assets cache-hit | cache hit | 96.9 ms | pass | 6.8 MB |
+| reference-4g cold | 3 | median **1,720 ms** (min 1,656 / max 1,733) | median 1,595 ms | median 124 ms (max 143) | **1,089,921 B** | 774,593 B | median 121.5 ms | 3/3 pass | 4.8–6.8 MB |
+| reference-4g warm | 1 | **647 ms** | 590 ms | 58 ms | 1,089,921 B logical (HTML 565 B served, assets cache-hit) | cache hit | 93.2 ms | pass | 6.8 MB |
+| stress-4g cold (`--throttle`) | 3 | median **6,347 ms** (min 6,337 / max 6,348) | median 6,225 ms | median 122 ms (max 127) | 1,089,921 B | 774,593 B | median 104.0 ms | 3/3 pass | 4.5–4.9 MB |
+| stress-4g warm (`--throttle`) | 1 | **816 ms** | 760 ms | 58 ms | HTML served, assets cache-hit | cache hit | 102.7 ms | pass | 6.9 MB |
 
-- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 1,676 ms;
-  all 3 cold runs <=1,823 ms); first-playable gzip payload <=3 MB target / <=5 MB
+- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 1,720 ms;
+  all 3 cold runs <=1,733 ms); first-playable gzip payload <=3 MB target / <=5 MB
   ceiling **pass** (1,089,921 B brotli; 1,042.4 KiB); context-loss recovery **pass**.
 - Stress-4g revised A5: cold <=9,000 ms **pass**; warm <=5,000 ms **pass**; payload
   <=2 MB gzip **pass** (1,089,921 B; also under 1.5 MB target).

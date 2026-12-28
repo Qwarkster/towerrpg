@@ -120,8 +120,8 @@ profile is only a proxy and is marked unverified until measured on hardware.
   `--throttle` (stress 1.6 Mbps/150 ms/4x CPU), cold + warm runs, WEBGL_lose_context
   injection, JS heap capture and JSON+screenshot evidence.
   See `docs/ASSET-PIPELINE.md` and `spike/three-test/results/*-three-r188.json`:
-  reference-4g cold first-playable median 1,676 ms, payload 1,089,921 B brotli;
-  stress-4g cold median 6,444 ms, warm 854 ms. Headless SwiftShader numbers remain
+  reference-4g cold first-playable median 1,720 ms, payload 1,089,921 B brotli;
+  stress-4g cold median 6,347 ms, warm 816 ms. Headless SwiftShader numbers remain
   provisional until physical devices are available.
 
 ## Notes / limitations
