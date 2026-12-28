@@ -4,6 +4,7 @@ import { createStage } from "../game/render/scene";
 import { createRenderSurface, hasWebGL2Support, type RenderSurface } from "../game/render/renderer";
 import { readQualityFlags, type QualityFlags } from "../game/render/quality";
 import { STAGE_ASSETS, type StageAsset } from "./assets";
+import { stagePose, type StagePose } from "./stage-pose";
 import * as THREE from "three";
 
 export interface BootResult {
@@ -15,7 +16,13 @@ export interface BootResult {
   readonly modelSummary: ReturnType<typeof summarizeGltf> | null;
   readonly surface: RenderSurface | null;
   readonly stage: ReturnType<typeof createStage> | null;
+  readonly pose: StagePose;
   readonly fallbackReason: string | null;
+  readonly contextLostHandlers: ContextLossHandlers | null;
+}
+
+export interface ContextLossHandlers {
+  readonly dispose: () => void;
 }
 
 export interface BootOptions {
@@ -24,17 +31,43 @@ export interface BootOptions {
   readonly assets?: readonly StageAsset[];
   readonly dpr?: number;
   readonly onAssetProgress?: (loaded: number, total: number, asset: string) => void;
+  readonly onContextChange?: (state: "ok" | "lost") => void;
+  readonly reducedMotion?: () => boolean;
+}
+
+/**
+ * Listens to webglcontextlost/restored on the canvas and reports through the callback
+ * (plan §5.2 obligation 4: surface as scene:context events). The shell never paints
+ * directly; the HUD shows the non-blocking status banner.
+ */
+export function watchContextLoss(canvas: HTMLCanvasElement, onChange: (state: "ok" | "lost") => void): ContextLossHandlers {
+  const handleLost = (event: Event) => {
+    event.preventDefault();
+    onChange("lost");
+  };
+  const handleRestored = () => onChange("ok");
+  canvas.addEventListener("webglcontextlost", handleLost, false);
+  canvas.addEventListener("webglcontextrestored", handleRestored, false);
+  return {
+    dispose: () => {
+      canvas.removeEventListener("webglcontextlost", handleLost, false);
+      canvas.removeEventListener("webglcontextrestored", handleRestored, false);
+    },
+  };
 }
 
 export async function bootApp(options: BootOptions): Promise<BootResult> {
   const started = performance.now();
+  const pose = stagePose();
   const quality = readQualityFlags(options.search ?? window.location.search, options.dpr ?? window.devicePixelRatio ?? 1);
   const assets = options.assets ?? STAGE_ASSETS;
   if (!hasWebGL2Support()) {
-    return { quality, renderer: "fallback", assetsLoaded: [], assetBytes: 0, firstPlayableMs: performance.now() - started, modelSummary: null, surface: null, stage: null, fallbackReason: "WebGL2 is unavailable in this browser" };
+    return { quality, renderer: "fallback", assetsLoaded: [], assetBytes: 0, firstPlayableMs: performance.now() - started, modelSummary: null, surface: null, stage: null, pose, fallbackReason: "WebGL2 is unavailable in this browser", contextLostHandlers: null };
   }
-  const surface = await createRenderSurface(options.canvas, quality, window.innerWidth, window.innerHeight);
+  const surface = await createRenderSurface(options.canvas, quality, options.canvas.clientWidth || window.innerWidth, options.canvas.clientHeight || window.innerHeight);
+  const contextLostHandlers = options.onContextChange ? watchContextLoss(options.canvas, options.onContextChange) : null;
   const stage = createStage(new THREE.Scene());
+  stage.applyPose(pose);
   const loaded: string[] = [];
   let assetBytes = 0;
   let modelSummary: ReturnType<typeof summarizeGltf> | null = null;
@@ -51,21 +84,31 @@ export async function bootApp(options: BootOptions): Promise<BootResult> {
   }
   surface.resize(window.innerWidth, window.innerHeight);
   const firstPlayableMs = performance.now() - started;
-  return { quality, renderer: surface.kind, assetsLoaded: loaded, assetBytes, firstPlayableMs, modelSummary, surface, stage, fallbackReason: null };
+  return { quality, renderer: surface.kind, assetsLoaded: loaded, assetBytes, firstPlayableMs, modelSummary, surface, stage, pose, fallbackReason: null, contextLostHandlers };
 }
 
-export function startRenderLoop(result: BootResult, onFrame: (frameMs: number, drawCalls: number, triangles: number) => void): () => void {
+export function startRenderLoop(
+  result: BootResult,
+  onFrame: (frameMs: number, drawCalls: number, triangles: number) => void,
+  shouldAnimate: () => boolean = () => true,
+  reducedMotion: () => boolean = () => false,
+): () => void {
   const surface = result.surface;
   const stage = result.stage;
   if (!surface || !stage) return () => {};
   let previous = performance.now();
+  let elapsedMs = stage.lastElapsedMs();
   let raf = 0;
   const tick = (now: number) => {
-    const elapsed = now - previous;
+    const delta = Math.max(0, now - previous);
     previous = now;
-    stage.update(now);
+    // Reduced motion, pause flags and lost context stop the animation clock (obligations 3/5).
+    const animate = shouldAnimate() && !reducedMotion();
+    // Advance by delta (not absolute rAF time) so pause/reduced-motion resume without a jump.
+    if (animate) elapsedMs += delta;
+    stage.update(elapsedMs);
     surface.render(stage.scene, stage.camera);
-    onFrame(elapsed, surface.drawCalls(), surface.renderer.info.render.triangles);
+    onFrame(delta, surface.drawCalls(), surface.renderer.info.render.triangles);
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);

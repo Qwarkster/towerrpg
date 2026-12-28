@@ -7,10 +7,13 @@ test("app shell is portrait-first with viewport meta and a WebGL2 fallback", () 
   assert.match(html, /name="viewport"/);
   assert.match(html, /class="app-shell" data-orientation="portrait"/);
   assert.match(html, /id="fallback-panel"/);
-  assert.match(html, /id="stage-canvas"/);
+  assert.match(html, /<canvas id="scene"/);
+  assert.match(html, /<div id="hud-root"><\/div>/);
+  assert.match(html, /id="app" class="app-shell" data-orientation="portrait"/);
   const css = readFileSync(new URL("../src/styles/app.css", import.meta.url), "utf8");
-  assert.match(css, /max-width: 540px/);
-  assert.match(css, /min-height: 48px/);
+  assert.match(css, /#hud-root/);
+  assert.match(css, /pointer-events: none/);
+  assert.match(css, /min-height: 100dvh/);
   assert.match(css, /prefers-reduced-motion/);
 });
 
@@ -19,4 +22,26 @@ test("renderer module defaults to WebGL2 and opts into WebGPURenderer", () => {
   assert.match(source, /new WebGLRenderer/);
   assert.match(source, /new WebGPURenderer\(\{ canvas, antialias: true, alpha: false, forceWebGL: false \}\)/);
   assert.match(source, /hasWebGL2Support/);
+});
+
+test("scene obligations are wired in the shell sources (bridge, context loss, pause, pose)", () => {
+  const boot = readFileSync(new URL("../src/app/boot.ts", import.meta.url), "utf8");
+  assert.match(boot, /webglcontextlost/);
+  assert.match(boot, /webglcontextrestored/);
+  assert.match(boot, /watchContextLoss/);
+  const main = readFileSync(new URL("../src/main.ts", import.meta.url), "utf8");
+  assert.match(main, /createShellBridge/);
+  assert.match(main, /mountHudIfPresent\(hudRoot, bridge\)/);
+  assert.match(main, /osDefaultSettings\(osReducedMotion/);
+  assert.match(main, /settings\.subscribe|createSettingsStore\(/);
+  assert.match(main, /onContextChange/);
+  assert.match(main, /document\.hidden/);
+  assert.match(main, /hudHandle\?\.destroy\(\)/);
+  const bridge = readFileSync(new URL("../src/app/hud-bridge.ts", import.meta.url), "utf8");
+  assert.match(bridge, /now: \(\) => deps\.clock\.now\(\)/);
+  const contract = readFileSync(new URL("../src/contracts/hud-bridge.ts", import.meta.url), "utf8");
+  for (const marker of ["HudSnapshot", "HudEvent", "HudCommands", "HudBridge", "HudHandle", "ScreenMode", "TelegraphState", "FloaterSpec"]) {
+    assert.match(contract, new RegExp(`export (interface|type) ${marker}\\b`));
+  }
+  assert.doesNotMatch(contract, /export declare function mountHud/);
 });

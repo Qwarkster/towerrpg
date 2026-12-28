@@ -1,0 +1,221 @@
+{
+  "schema": "towerrpg.hud-fixture/v0.1",
+  "id": "settings",
+  "title": "Screen 08 — Accessibility settings",
+  "sourceComp": "screens/08-accessibility-settings.png",
+  "viewport": {
+    "width": 1080,
+    "height": 1920,
+    "referenceCss": {
+      "width": 390,
+      "height": 844
+    },
+    "dprCap": 2
+  },
+  "seed": 808,
+  "clock": {
+    "nowMs": 0,
+    "fixture": true
+  },
+  "snapshot": {
+    "revision": 1,
+    "mode": "settings",
+    "combat": {
+      "intensity": "idle",
+      "floor": {
+        "current": 12,
+        "total": 30,
+        "tier": "Ember Vault",
+        "direction": "ascent",
+        "wave": 3,
+        "wavesTotal": 5,
+        "progress": 0.68,
+        "nextFloor": 13
+      },
+      "resources": {
+        "gold": 12480,
+        "goldPerMin": 412,
+        "emberShards": 36,
+        "gems": 85
+      },
+      "player": {
+        "name": "Kael",
+        "archetype": "Ember Warden",
+        "level": 14,
+        "hp": 1840,
+        "hpMax": 2400,
+        "shield": 144
+      },
+      "enemy": {
+        "id": "cinder-wraith",
+        "name": "Cinder Wraith",
+        "levelLabel": "Lv 12",
+        "hp": 420,
+        "hpMax": 1000,
+        "trailingHp": 500,
+        "statusTags": [
+          {
+            "kind": "weak",
+            "label": "Weak: Frost"
+          },
+          {
+            "kind": "resist",
+            "label": "Resists Ember"
+          }
+        ],
+        "alert": false
+      },
+      "autoBattle": true,
+      "skills": [
+        {
+          "id": "cleave",
+          "key": "1",
+          "name": "CLEAVE",
+          "icon": "sword",
+          "state": "ready"
+        },
+        {
+          "id": "ward",
+          "key": "2",
+          "name": "WARD",
+          "icon": "shield",
+          "state": "ready"
+        },
+        {
+          "id": "lance",
+          "key": "3",
+          "name": "LANCE",
+          "icon": "bolt",
+          "state": "ready"
+        },
+        {
+          "id": "inferno",
+          "key": "ULT",
+          "name": "INFERNO",
+          "icon": "flame",
+          "state": "charging",
+          "charge": 0.8
+        }
+      ],
+      "strike": {
+        "state": "ready",
+        "timing": null
+      },
+      "telegraph": null,
+      "prompt": null,
+      "combo": null,
+      "floaters": [
+        {
+          "id": "f-1",
+          "kind": "damage",
+          "text": "412",
+          "x": 560,
+          "y": 676
+        },
+        {
+          "id": "f-2",
+          "kind": "damage",
+          "text": "128",
+          "x": 780,
+          "y": 730
+        }
+      ]
+    },
+    "sessionReturn": null,
+    "onboarding": null,
+    "settings": {
+      "textScale": 125,
+      "highContrast": true,
+      "reduceMotion": true,
+      "haptics": true,
+      "colorblind": "deuteranopia",
+      "enemyHpPatterns": true,
+      "flashIntensity": "low",
+      "oneThumb": true,
+      "autoBattleDefault": true,
+      "audio": {
+        "master": 0.7,
+        "music": 0.7,
+        "sfx": 0.7
+      }
+    },
+    "capabilities": {
+      "vibration": true
+    },
+    "scene": {
+      "context": "ok",
+      "paused": true,
+      "quality": "high"
+    }
+  },
+  "expected": {
+    "screen": "08",
+    "mode": "settings",
+    "visualBaseline": "visual/settings-390x844.png",
+    "requiredTestIds": [
+      "sheet-settings",
+      "set-back",
+      "set-group-display",
+      "set-group-vision",
+      "set-group-controls",
+      "set-text-size-minus",
+      "set-text-size-value",
+      "set-text-size-plus",
+      "set-toggle-high-contrast",
+      "set-toggle-reduce-motion",
+      "set-toggle-haptics",
+      "set-toggle-enemy-hp-patterns",
+      "set-toggle-one-thumb",
+      "set-toggle-auto-battle-default",
+      "set-value-colorblind",
+      "set-value-flash",
+      "set-value-audio",
+      "set-reset",
+      "set-done"
+    ],
+    "formatted": {
+      "title": "Accessibility",
+      "sub": "WCAG 2.2 AA targets · one-thumb layout · reduced motion",
+      "textSize": "Large · 125%",
+      "groups": [
+        "DISPLAY",
+        "VISION & COLOR",
+        "CONTROLS & AUDIO"
+      ],
+      "values": {
+        "colorblind": "Deuteranopia",
+        "flashIntensity": "Low · 20%",
+        "audio": "70%"
+      },
+      "buttons": {
+        "reset": "Reset defaults",
+        "done": "Done"
+      }
+    },
+    "controls": {
+      "textSize": {
+        "min": 100,
+        "max": 145,
+        "steps": [
+          100,
+          115,
+          125,
+          145
+        ]
+      },
+      "switches": [
+        "high-contrast",
+        "reduce-motion",
+        "haptics",
+        "enemy-hp-patterns",
+        "one-thumb",
+        "auto-battle-default"
+      ],
+      "valueButtons": [
+        "colorblind",
+        "flash",
+        "audio"
+      ]
+    }
+  }
+}
