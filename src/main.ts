@@ -1,4 +1,5 @@
 import "./styles/app.css";
+import { initPwaShell } from "./pwa";
 import { bootApp, injectContextLoss, startRenderLoop } from "./app/boot";
 import { createFrameCoalescer, createShellBridge, createShellClock, mountHudIfPresent } from "./app/hud-bridge";
 import { applyDocumentState } from "./app/dom-document";
@@ -366,4 +367,5 @@ async function main(): Promise<void> {
   document.documentElement.dataset.bootSummary = summary;
 }
 
+initPwaShell();
 void main();

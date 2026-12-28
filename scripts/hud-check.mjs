@@ -210,7 +210,12 @@ async function main() {
   const port = typeof address === "object" && address ? address.port : 5199;
   const base = `http://127.0.0.1:${port}`;
   report.baseUrl = base;
-  const browser = await chromium.launch({ executablePath, args: ["--no-sandbox"] });
+  // --disable-dev-shm-usage/--disable-gpu/--disable-software-rasterizer keep headless Chromium
+  // alive in the sandboxed org host (no X display / tiny /dev/shm); fixtures need no WebGL.
+  const browser = await chromium.launch({
+    executablePath,
+    args: ["--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu", "--disable-software-rasterizer"],
+  });
   report.chromium = await browser.version();
   console.log(`HUD check: ${base} (Chromium ${report.chromium}) -> ${outDir}`);
   try {

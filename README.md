@@ -53,6 +53,7 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `scripts/assets/build-hero-lods.mjs` — authoritative Step 1 deterministic hero LOD pipeline; `scripts/assets/verify-manifest.mjs` — offline manifest verifier; `scripts/build-assets.mjs` — `npm run assets:build` wrapper; `scripts/spike-*.mjs` — reproducible measurement scripts (`scripts/spike-browser.mjs` supports `--profile reference-4g` and `--throttle` stress profiles; see `docs/ASSET-PIPELINE.md`).
 - `public/assets/` — production meshopt LOD hero GLBs (LOD0 78,000 tris / 886,476 B raw / 774,220 B gzip -9) and `towerrpg.asset-manifest/v1` `manifest.json` (`assets/source/` keeps the 34 MB authoring source out of runtime).
 - `test/` — `node:test` suite; `test/fixtures/hud/` — vendored HUD fixtures (dev/test only).
+- `public/manifest.webmanifest`, `public/icons/`, `public/sw.js`, `src/pwa/`, `scripts/pwa/` — PWA shell (manifest/icons, secure-context-gated app-shell service worker, LAN-HTTP degraded banner, install/update affordances); verification guide in `docs/PWA.md`.
 - `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).
 - CI runs from `.github/workflows/ci.yml` (towerrpg-only Actions exception,
   `Qwarkster/agents#1748`); see `docs/CI.md`. Local `npm test` / `npm run build`
