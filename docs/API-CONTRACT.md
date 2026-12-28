@@ -1,17 +1,29 @@
 # TowerRPG local-service API contract
 
-Status: Phase 1 P1-I contract stub (`schemaVersion` 1), 2026-12-28 UTC. Owner: implementer.
-Scope: the local always-on Node/TypeScript service on the home host (amendment §2 and §4
-P1-I). The service is reachable on the home LAN and, when the human enrolls/serves the host,
-through personal Tailscale (`tailscale serve`). It is not publicly hosted; there are no
+Status: Phase 2 slice 2 local save API + durable local store (`schemaVersion` 1),
+2026-12-28 UTC. Owner: implementer.
+Scope: the local Node/TypeScript service on the home host (amendment §2 and §4 P1-I). The
+service is reachable on the home LAN and, when the human enrolls/serves the host, through
+personal Tailscale (`tailscale serve`). It is not publicly hosted; there are no
 Cloudflare/D1/R2/domain assumptions.
 
-This document is the source of truth for the HTTP contract. The runnable stub lives in
-`src/server/` (`createApiHandler` pure handler, in-memory store, and `startHttpServer` on an
-ephemeral loopback port) and the contract tests live in `test/api-contract.test.mjs`.
+This document is the source of truth for the HTTP contract. The runnable reference
+implementation lives in `src/server/` (`createApiHandler` pure handler,
+`createInMemoryStore` for tests, `createDurableStore` for the Phase 2 local file store,
+`startHttpServer` adapter and `src/server/main.mjs` local service entry). Contract tests
+live in `test/api-contract.test.mjs`; durable-store and shell persistence tests live in
+`test/save-persistence.test.mjs` and `test/save-shell.test.mjs`.
 
-## 1. Deployment and trust boundary (for Phase 3)
+## 1. Deployment and trust boundary
 
+- **Phase 2 local deployment:** `npm run build && npm start` runs `src/server/main.mjs` on
+  `127.0.0.1:8788` by default, serves the built `dist/` PWA and the API from the same
+  origin, and persists state to `TOWER_RPG_STATE_DIR` (default `./.towerrpg-state`,
+  gitignored; file `<state dir>/state.json`). `TOWER_RPG_HOST`, `TOWER_RPG_PORT` and
+  `TOWER_RPG_DIST_DIR` configure the bind and static directory. The Vite dev/preview server
+  proxies `/api` and `/healthz` to `TOWER_RPG_API_URL` (default `http://127.0.0.1:8788`).
+  The Phase 2 store is file-backed JSON (§6); the Phase 3 always-on service decision
+  (systemd unit, Tailscale enrollment, storage engine/SQLite, backup/restore) is still open.
 - **Canonical PWA origin:** `https://<host>.<tailnet>.ts.net` served by
   `tailscale serve --bg http://127.0.0.1:<port>` (Tailscale-terminated TLS). The canonical
   origin is the single account/PWA origin because `http://<lan-ip>` and the Tailscale HTTPS
@@ -19,7 +31,7 @@ ephemeral loopback port) and the contract tests live in `test/api-contract.test.
   and installs).
 - **LAN bind:** the Phase 3 service will bind `0.0.0.0:<unprivileged port>` (e.g. 3080/8788)
   for LAN clients. `tailscale serve` proxies only `http://127.0.0.1:<port>`, which works with
-  a `0.0.0.0` bind. The Phase 1 stub factory (`src/server/http-server.mjs`) defaults to
+  a `0.0.0.0` bind. The reference factory (`src/server/http-server.mjs`) defaults to
   `127.0.0.1:0` (ephemeral loopback); pass `{ host: "0.0.0.0", port: <port> }` in Phase 3.
 - **No TLS termination in this app:** the Node service speaks plain HTTP. Tailscale Serve
   terminates TLS for the canonical origin; LAN clients use degraded plain HTTP (WebGL2 +
@@ -28,7 +40,7 @@ ephemeral loopback port) and the contract tests live in `test/api-contract.test.
 - **Never trust proxy/Tailscale identity headers for auth.** LAN clients can spoof
   `Tailscale-User-*`, `X-Forwarded-For`, `X-Forwarded-Proto`, etc. Authentication uses only
   the server-issued opaque bearer token in `Authorization` and server-side session records.
-  The stub does not read `X-Forwarded-*` or `Tailscale-*` headers at all.
+  The reference handler does not read `X-Forwarded-*` or `Tailscale-*` headers at all.
 - **Single-household identity:** no public accounts, no email/password/passkeys, no shared
   API secret in the client bundle. Each browser creates a guest profile and receives a
   random opaque bearer token once; the server stores only its SHA-256 hash. Access is
@@ -48,7 +60,7 @@ ephemeral loopback port) and the contract tests live in `test/api-contract.test.
   `; charset=utf-8` allowed). Non-empty bodies without that content type return
   `415 unsupported_media_type`. Malformed JSON returns `400 invalid_json`. Maximum request
   body is **64 KiB (65,536 bytes)**; larger returns `413 payload_too_large` (default; the
-  stub option `maxBodyBytes` can lower it).
+  handler option `maxBodyBytes` can lower it).
 - **Response bodies:** all responses are JSON with `Content-Type: application/json;
   charset=utf-8`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`,
   `Referrer-Policy: no-referrer`. Error responses are documented in §3.
@@ -75,7 +87,7 @@ ephemeral loopback port) and the contract tests live in `test/api-contract.test.
   for 7 days (bounded to 256 records per profile/operation; oldest evicted). The same key
   returns the stored outcome byte-for-byte with the header `Idempotency-Replayed: true` and
   never credits twice. One request may be in flight per key; a concurrent duplicate returns
-  `409 idempotency_in_flight` with `Retry-After: 1` (the stub handler is synchronous, so
+  `409 idempotency_in_flight` with `Retry-After: 1` (the reference handler is synchronous, so
   in-flight is an atomic check-set critical section; Phase 3's persistent store must enforce
   the same uniqueness transactionally). This is compatible with the existing browser client
   `src/app/save-api.ts`, which POSTs `/api/idle/claim` and `/api/idle/boost` with header
@@ -142,7 +154,7 @@ creation is keyed by the socket `remoteAddress` only.
 | `telemetry` | 12 / min | profile id |
 | `accountDelete` | 5 / min | profile id |
 
-The stub accepts `rateLimits` overrides for tests; the defaults above are the contract.
+The reference handler accepts `rateLimits` overrides for tests; the defaults above are the contract.
 Behind `tailscale serve` every proxied request arrives from loopback, so tailnet clients
 share one `guestCreate` bucket; this is deliberate for a single household and avoids
 trusting spoofable forwarded/Tailscale headers.
@@ -166,10 +178,12 @@ Unauthenticated health probe for the systemd/probe timer and monitoring (researc
 
 - `status`: `"ok"` or `"degraded"`.
 - `version`: service/package version; `release`: release/build marker.
-- `db`: `"ok"` or `"error"` (Phase 3: SQLite read/write probe; Phase 1 stub: injected
-  snapshot, default ok).
-- `disk_free_mb`: non-negative integer MiB free on the state filesystem (Phase 3 via
-  `statfs`; stub: injected value).
+- `db`: `"ok"` or `"error"` (reference handler: injected snapshot, default ok; local
+  service entry: ok while the durable store is loaded/operational; a Phase 3 SQLite probe
+  can replace this).
+- `disk_free_mb`: non-negative integer MiB free on the state filesystem (local service
+  entry probes the state directory with `statfs` when available; handler default/injected
+  value otherwise).
 - **200** when `db == "ok"` and `disk_free_mb >= 100`; **503** with the same body shape
   (status `"degraded"`) otherwise. Probe timers should alert after 2 consecutive failures.
 - Other methods: `405 method_not_allowed` (`Allow: GET`).
@@ -616,12 +630,34 @@ After deletion, the old bearer token returns `401 unauthorized` (`invalid_token`
 protected endpoint; a new guest can be created normally. A second delete with the same
 token also returns `401`. Errors: `401`, `405`, `429`.
 
-## 6. Stub implementation and tests (Phase 1)
+## 6. Phase 2 local store implementation and tests
 
 - `src/server/contract.ts` — schema versions, limits, defaults (`DEFAULT_SETTINGS`,
   `DEFAULT_RATE_LIMITS`), telemetry enums, request/response types.
-- `src/server/store.ts` — in-memory store (`profiles`, `sessions` keyed by token hash,
-  `idempotency`, `telemetry`), profile/session/idempotency records.
+- `src/server/store.ts` — the Map-shaped store seam plus two implementations:
+  - `createInMemoryStore()` for tests/ephemeral handlers (`profiles`, `sessions` keyed by
+    token hash, `idempotency`, `telemetry`).
+  - `createDurableStore({ stateDir, filename?, now?, logger? })` for the local service:
+    loads/saves `<stateDir>/state.json` (`format: "towerrpg.state"`, `schemaVersion: 1`;
+    profiles, sessions, completed idempotency records with their stored responses, and
+    telemetry batches). Persistence uses a same-directory temp file, `fsync` and atomic
+    `rename` with mode `0600`; only SHA-256 token hashes are written (never raw bearer
+    tokens). No state directory or state file is committed to git.
+  - The API handler calls `store.persist()` after each mutating operation (guest creation,
+    logout, session expiry cleanup, `PUT /api/save`, claim, boost, telemetry, account
+    deletion). Rate-limit buckets stay in-memory per process and reset on service restart.
+  - **Load validation and corrupt-store recovery:** the whole file is validated strictly
+    (schema version, known keys, profile/settings/resource bounds, session and idempotency
+    foreign keys, telemetry event schema). A malformed JSON file or schema-invalid state is
+    quarantined as `state.json.corrupt-<timestamp>[-n]` (never overwritten), a warning is
+    logged, and the store starts empty rather than crashing; the next mutation writes a
+    fresh valid state file.
+  - **Idempotency across restarts:** a completed claim/boost record with its response is
+    persisted atomically with the profile mutation. After a restart the same idempotency key
+    returns the stored response body/status with `Idempotency-Replayed: true` and does not
+    credit again; a different key immediately after a claim returns zero rewards. In-flight
+    markers are memory-only because the handler is synchronous and persists only completion,
+    so a crash before persist leaves the previous state and a retry safely recomputes.
 - `src/server/validate.ts` — strict validators for guest, settings patch, save update and
   telemetry batch (collects path-tagged issues, never trusts client types).
 - `src/server/idle.ts` — pure idle preview using the balance simulator
@@ -629,25 +665,41 @@ token also returns `401`. Errors: `401`, `405`, `429`.
   server-derived deterministic RNG seeds.
 - `src/server/handler.ts` — DOM-free pure request handler `createApiHandler(options)`:
   `handle({ method, path, headers, body, remoteAddress }) -> { status, headers, body }`.
-  Options: injected `now` clock, `randomBytes`, `store`, `configOverride`, `service`,
-  `health`, `sessionTtlMs`, `initialBoosts`, `rateLimits`, `maxBodyBytes`.
+  Options: injected `now` clock, `randomBytes`, `store` (in-memory or durable), `configOverride`,
+  `service`, `health`, `sessionTtlMs`, `initialBoosts`, `rateLimits`, `maxBodyBytes`.
 - `src/server/http-server.mjs` — optional `node:http` adapter (`createHttpServer`,
   `startHttpServer`) listening on `127.0.0.1:0` by default, returning `{ url, port, close }`;
-  no new runtime dependencies. TypeScript sources run through the existing `tsx` test
-  loader (`npm test`).
-- `src/server/index.ts` — re-exports.
+  when `staticDir` is supplied it also serves the built PWA (with SPA index fallback and
+  traversal-safe path resolution) from the same origin.
+- `src/server/main.mjs` — local service entry (`npm start`): durable store in
+  `TOWER_RPG_STATE_DIR`, API + built `dist/` on `TOWER_RPG_HOST:TOWER_RPG_PORT`, graceful
+  SIGINT/SIGTERM close.
+- **Shell save wiring (Phase 2 slice 2):** `src/app/save-api.ts` persists the guest session
+  descriptor (bearer token + profile metadata, never committed) under localStorage key
+  `towerrpg.session.v1`; `src/main.ts` restores the session/save on boot (or creates a guest
+  on first load), applies server settings and floor/resources to the shared store and HUD
+  snapshot, sends settings/progress via `PUT /api/save` (optimistic `baseSequence`,
+  monotonic floor and bounded resource deltas), and relays claim/boost with the bearer
+  token and per-sheet idempotency keys. The HUD bridge contract is unchanged.
 - Tests: `test/api-contract.test.mjs` exercises the handler directly and the HTTP adapter on
-  `127.0.0.1:0` for every endpoint, validation, server clock authority/monotonicity, 8 h
-  cap, gate stops, idempotent double claim/boost, save conflicts, per-key settings LWW,
-  config version/fallback, telemetry bounds, rate limits, `/healthz` and account deletion.
-  Run with `npm test` (and `npm run typecheck`, `npm run build`).
+  `127.0.0.1:0` for every endpoint; `test/save-persistence.test.mjs` covers durable
+  round-trip validation, persistence across reload/service restart, claim/boost replay after
+  restart, corrupt-store quarantine recovery and static serving; `test/save-shell.test.mjs`
+  covers localStorage session validation, shell save sync across reload+restart, expired/
+  offline session bootstrap and save-client bearer/response wiring. Run with `npm test`
+  (and `npm run typecheck`, `npm run build`).
+- Reproducible local check: `npm run verify:persistence` starts `src/server/main.mjs`
+  twice against a temp state directory and asserts guest/save/claim replay survive both
+  restarts without double-crediting.
 - Quick local HTTP smoke (ephemeral loopback port): `node --import tsx --input-type=module -e 'import { startHttpServer } from "./src/server/http-server.mjs"; const s = await startHttpServer(); console.log(s.url); await s.close();'`.
 
-No new runtime dependency is added; Node 18.19.1 (host) and Node 20+ (CI/engines) are both
-supported by the stub. **No `node:sqlite`** is used: SQLite persistence and its schema are a
-Phase 3 service decision (the chain-of-trust design above — token hashes, server timestamps,
-monotonic sequence, idempotency uniqueness, telemetry bounds — is what the Phase 3 store must
-preserve).
+No new runtime dependency is added; `@types/node` is a dev-only type dependency for the
+server store. Node 18.19.1 (host) and Node 20+ (CI/engines) are supported by the local
+service. **No `node:sqlite`** is used: the Phase 2 store is file-backed JSON behind the
+existing Map-shaped seam, and the Phase 3 always-on service/storage decision (including
+whether to move to SQLite) remains open; the chain-of-trust design above — token hashes,
+server timestamps, monotonic sequence, idempotency uniqueness, telemetry bounds — is what
+any Phase 3 store must preserve.
 
 ## 7. Compatibility notes
 
@@ -660,5 +712,7 @@ preserve).
   `floorHeld`, `rewards`, `boosts.available`); the shell is responsible for formatting.
 - `settings` inside the save matches `HudSettings` from `src/contracts/hud-bridge.ts`
   (Q-06: versioned save, server-timestamp per-key last-write-wins).
-- Phase 3 will add the persistent SQLite store, static PWA serving, systemd unit/runbook
-  and backup/restore; those are deliberately out of scope for this P1-I stub PR.
+- Phase 2 slice 2 adds the durable local file store, shell guest/session/save wiring and
+  static `dist/` serving through `npm start`; the Phase 3 always-on service (systemd
+  unit/runbook, Tailscale/LAN deployment, storage-engine/SQLite decision and
+  backup/restore) remains the next deployment decision.

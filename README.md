@@ -17,7 +17,9 @@ npm install       # install dependencies (node_modules/)
 npm test          # unit tests (what CI/PR evidence runs)
 npm run typecheck # tsc --noEmit
 npm run build     # tsc --noEmit && vite build -> dist/
-npm run dev       # Vite dev server
+npm run dev       # Vite dev server (proxies /api and /healthz to TOWER_RPG_API_URL)
+npm start         # local service: durable store + API + built dist/ (run npm run build first)
+npm run verify:persistence # scripted check: state survives reload + service restart
 npm run preview   # serve the built bundle
 npm run assets:build  # deterministic Step 1 LOD0/LOD1/LOD2 rebuild + manifest verification (Node 20+)
 npm run assets:verify # verify public/assets/manifest.json and LOD artifacts offline
@@ -34,7 +36,12 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `src/contracts/hud-bridge.ts` — HUD ↔ app-shell bridge contract v0.1 (adopted; see
   `docs/HUD-BRIDGE-SIGNOFF.md`).
 - `src/app/hud-bridge.ts`, `src/app/settings-store.ts`, `src/app/save-api.ts` — shell bridge
-  adapter, pausable clock, shared settings store and idle-claim idempotency client.
+  adapter, pausable clock, shared settings store, local guest session restore and save
+  sync (idle-claim/boost idempotency, settings/progress persistence).
+- `src/server/` — local save API: pure handler, strict validators, idle preview,
+  in-memory store (tests) and durable file store `createDurableStore` (`state.json`,
+  atomic writes, quarantine-on-corruption); `src/server/main.mjs` (`npm start`) serves the
+  API and built `dist/` on one local origin. See `notes/SAVE-PERSISTENCE.md`.
 - `src/app/hud-fixtures.ts`, `src/app/stage-pose.ts` — HUD fixture query/loader and the fixed
   portrait camera pose (top 25% / bottom 40% HUD bands).
 - `src/styles/app.css` — mobile HUD/app-shell styles (48 px touch targets, safe-area insets, reduced motion).

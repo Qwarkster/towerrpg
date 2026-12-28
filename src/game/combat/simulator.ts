@@ -140,6 +140,13 @@ interface TimingWindow {
   elapsedMs: number;
 }
 
+export interface SavedCombatProgress {
+  readonly floor?: number;
+  readonly resources?: { readonly gold?: number; readonly emberShards?: number; readonly gems?: number };
+  readonly playerName?: string;
+  readonly playerArchetype?: string;
+}
+
 export interface CombatSimulationOptions {
   readonly seed?: number;
   /** Monotonic game clock (HudBridge.now) in ms; used for timing-window closeAtMs. */
@@ -147,6 +154,9 @@ export interface CombatSimulationOptions {
   /** Auto-battle starts from the shared setting (default true). */
   readonly autoBattle?: boolean;
   readonly initialFloor?: number;
+  readonly initialResources?: { readonly gold?: number; readonly emberShards?: number; readonly gems?: number };
+  readonly playerName?: string;
+  readonly playerArchetype?: string;
   readonly emit?: (event: HudEvent) => void;
 }
 
@@ -164,6 +174,8 @@ export interface CombatSimulation {
   readonly setAutoBattle: (on: boolean) => void;
   readonly ascendFloor: () => void;
   readonly descendFloor: () => void;
+  /** Restores server-authoritative saved progress after bootstrap/claim; never emits HUD events. */
+  readonly setSavedProgress: (progress: SavedCombatProgress) => void;
   readonly dispose: () => void;
 }
 
@@ -173,6 +185,10 @@ function clamp01(value: number): number {
 
 function ceilMs(value: number): number {
   return Math.max(0, Math.ceil(value));
+}
+
+function savedAmount(value: unknown): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0;
 }
 
 export function createCombatSimulation(options: CombatSimulationOptions = {}): CombatSimulation {
@@ -188,11 +204,13 @@ export function createCombatSimulation(options: CombatSimulationOptions = {}): C
   let clearedWavesInFloor = 0;
   let elapsedMs = 0;
   let accumulatorMs = 0;
-  let gold = 0;
-  let emberShards = 0;
-  const gems = 0;
+  let gold = savedAmount(options.initialResources?.gold);
+  let emberShards = savedAmount(options.initialResources?.emberShards);
+  let gems = savedAmount(options.initialResources?.gems);
   let hp = PLAYER_HP_MAX;
   let autoBattle = options.autoBattle ?? true;
+  let playerName = options.playerName && options.playerName.trim().length > 0 ? options.playerName : PLAYER_NAME;
+  let playerArchetype = options.playerArchetype && options.playerArchetype.trim().length > 0 ? options.playerArchetype : PLAYER_ARCHETYPE;
 
   let enemy: EnemyInternal | null = null;
   let enemySeq = 0;
@@ -677,8 +695,8 @@ export function createCombatSimulation(options: CombatSimulationOptions = {}): C
       gems,
     };
     const player: PlayerState = {
-      name: PLAYER_NAME,
-      archetype: PLAYER_ARCHETYPE,
+      name: playerName,
+      archetype: playerArchetype,
       level: PLAYER_LEVEL,
       hp,
       hpMax: PLAYER_HP_MAX,
@@ -831,6 +849,36 @@ export function createCombatSimulation(options: CombatSimulationOptions = {}): C
     },
     ascendFloor: () => changeFloor(floor + 1, "ascent"),
     descendFloor: () => changeFloor(floor - 1, "descent"),
+    setSavedProgress: (progress) => {
+      if (progress.floor !== undefined && Number.isFinite(progress.floor)) {
+        const nextFloor = Math.min(COMBAT_FLOORS_TOTAL, Math.max(1, Math.floor(progress.floor)));
+        if (nextFloor !== floor) {
+          floor = nextFloor;
+          direction = "ascent";
+          wave = 1;
+          clearedWavesInFloor = 0;
+          enemy = null;
+          spawnDelayMs = 0;
+          floorTransitionMs = 0;
+          hp = PLAYER_HP_MAX;
+          resetCombo();
+          clearEncounterTransients();
+        }
+      }
+      if (progress.resources) {
+        if (typeof progress.resources.gold === "number" && Number.isFinite(progress.resources.gold) && progress.resources.gold >= 0) {
+          gold = Math.floor(progress.resources.gold);
+        }
+        if (typeof progress.resources.emberShards === "number" && Number.isFinite(progress.resources.emberShards) && progress.resources.emberShards >= 0) {
+          emberShards = Math.floor(progress.resources.emberShards);
+        }
+        if (typeof progress.resources.gems === "number" && Number.isFinite(progress.resources.gems) && progress.resources.gems >= 0) {
+          gems = Math.floor(progress.resources.gems);
+        }
+      }
+      if (progress.playerName && progress.playerName.trim().length > 0) playerName = progress.playerName;
+      if (progress.playerArchetype && progress.playerArchetype.trim().length > 0) playerArchetype = progress.playerArchetype;
+    },
     dispose: () => {
       listeners.clear();
       accumulatorMs = 0;
