@@ -45,3 +45,31 @@ test("scene obligations are wired in the shell sources (bridge, context loss, pa
   }
   assert.doesNotMatch(contract, /export declare function mountHud/);
 });
+
+test("HUD shell fixes B2/B3/B5 are wired (dev fixture mode, stage layering, wall-clock settings)", () => {
+  const css = readFileSync(new URL("../src/styles/app.css", import.meta.url), "utf8");
+  const hudZ = Number(css.match(/#hud-root\s*\{[^}]*z-index:\s*(\d+)/)?.[1] ?? Number.NaN);
+  const stageZ = Number(css.match(/\.stage-layer\s*\{[^}]*z-index:\s*(\d+)/)?.[1] ?? Number.NaN);
+  assert.ok(Number.isFinite(hudZ) && Number.isFinite(stageZ), "both layers declare a numeric z-index");
+  assert.ok(stageZ > hudZ, `stage-layer (${stageZ}) must sit above #hud-root (${hudZ})`);
+
+  const main = readFileSync(new URL("../src/main.ts", import.meta.url), "utf8");
+  assert.match(main, /parseFixtureQuery\(search\)/);
+  assert.match(main, /resolveFixtureMode\(/);
+  assert.match(main, /import\.meta\.env\.DEV/);
+  assert.match(main, /dataset\.plate/);
+  assert.match(main, /loadHudFixture\(/);
+  assert.match(main, /fixture\.clock\.nowMs/);
+  assert.match(main, /if \(fixture\) \{/);
+  assert.match(main, /clock\.advance\(ms\)/);
+  assert.match(main, /advanceClock: \(ms: number\) =>/);
+  assert.match(main, /defaults: baseSettings/);
+  const settingsBlock = main.match(/createSettingsStore\(\{[\s\S]*?\}\);/)?.[0] ?? "";
+  assert.ok(settingsBlock.length > 0);
+  assert.doesNotMatch(settingsBlock, /now:\s*clock\.now/, "undo window must not use the pausable scene clock");
+
+  const bridge = readFileSync(new URL("../src/app/hud-bridge.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(bridge, /@vite-ignore/);
+  assert.match(bridge, /import\("\.\/hud-host"\)/);
+  assert.match(bridge, /reportHudMountFailure/);
+});

@@ -1,4 +1,4 @@
-import type { HudBridge, HudEvent, HudHandle, HudSnapshot } from "../contracts/hud-bridge";
+import type { HudBridge, HudEvent, HudHandle, HudModule, HudSnapshot } from "../contracts/hud-bridge";
 import type { SettingsStore } from "./settings-store";
 import { motionScale, projectSceneSettings, type SceneProjection } from "./settings-store";
 import type { TierId } from "../game/budget/budgets";
@@ -122,12 +122,39 @@ export function sceneMotionScale(projection: SceneProjection): number {
   return motionScale(projection);
 }
 
-/** Calls mountHud(root, bridge) once and swallows the "not built yet" case until HUD 2.0 lands. */
-export async function mountHudIfPresent(root: HTMLElement, bridge: HudBridge): Promise<HudHandle | null> {
+const HUD_PLACEHOLDER_MESSAGE = "HUD module not built yet";
+const HUD_PLACEHOLDER_CODE = "HUD_NOT_BUILT";
+
+function isHudPlaceholderMiss(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  return error.message.startsWith(HUD_PLACEHOLDER_MESSAGE) || (error as Error & { code?: string }).code === HUD_PLACEHOLDER_CODE;
+}
+
+function reportHudMountFailure(phase: "load" | "mount", error: unknown): void {
+  console.error(`[towerrpg] HUD ${phase} failed; continuing with an empty #hud-root`, error);
+}
+
+/**
+ * Calls mountHud(root, bridge) once. The HUD placeholder's "not built yet" miss stays
+ * silent until HUD 2.0 lands; any real load or mount failure is logged, not swallowed.
+ * The literal import is left visible to Vite so dev resolves it and the build bundles it.
+ */
+export async function mountHudIfPresent(
+  root: HTMLElement,
+  bridge: HudBridge,
+  loadHost: () => Promise<HudModule> = () => import("./hud-host"),
+): Promise<HudHandle | null> {
+  let mod: HudModule;
   try {
-    const mod = await import(/* @vite-ignore */ "./hud-host");
+    mod = await loadHost();
+  } catch (error) {
+    reportHudMountFailure("load", error);
+    return null;
+  }
+  try {
     return mod.mountHud(root, bridge);
   } catch (error) {
+    if (!isHudPlaceholderMiss(error)) reportHudMountFailure("mount", error);
     return null;
   }
 }

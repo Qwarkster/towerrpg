@@ -17,9 +17,9 @@ import {
   qualityTierFor,
 } from "../src/app/settings-store.ts";
 import { createShellClock, createShellBridge, createFrameCoalescer, mountHudIfPresent } from "../src/app/hud-bridge.ts";
-import { applyDocumentState, documentTitleFor, sceneAttributesFor, themeColorFor } from "../src/app/dom-document.ts";
+import { applyDocumentState, documentTitleFor, sceneAttributesFor, themeColorFor, DOCUMENT_DESCRIPTION } from "../src/app/dom-document.ts";
 import { stagePose, designAnchorToPercent } from "../src/app/stage-pose.ts";
-import { parseFixtureQuery, isValidHudFixture, HUD_FIXTURE_IDS } from "../src/app/hud-fixtures.ts";
+import { parseFixtureQuery, resolveFixtureMode, isValidHudFixture, HUD_FIXTURE_IDS } from "../src/app/hud-fixtures.ts";
 
 const fixtureDir = new URL("./fixtures/hud/", import.meta.url);
 
@@ -50,6 +50,9 @@ test("fixture query parses dev/test flags and ignores unknown fixture ids", () =
   assert.equal(parseFixtureQuery("?fixture=not-real").fixture, null);
   assert.equal(parseFixtureQuery("?plate=white").plate, null);
   assert.equal(parseFixtureQuery("").hudGallery, false);
+  const query = parseFixtureQuery("?fixture=active-combat&plate=scene-bright");
+  assert.deepEqual(resolveFixtureMode(query, true), { plate: "scene-bright", fixtureId: "active-combat" });
+  assert.deepEqual(resolveFixtureMode(query, false), { plate: null, fixtureId: null }, "fixture flags are inert in production builds");
 });
 
 test("shared settings: OS defaults, sanitize and persistence round-trip", () => {
@@ -102,6 +105,32 @@ test("settings reset + undo only within the 5 s window (D-11)", () => {
   now += 5001;
   assert.equal(store.undoReset(), null);
   assert.equal(store.get().highContrast, false);
+});
+
+test("settings reset restores OS defaults, not persisted initial, and undo uses wall time (D-11)", () => {
+  const osDefaults = osDefaultSettings(true, false);
+  const persisted = { ...osDefaults, reduceMotion: false, textScale: 145, highContrast: true };
+  let wall = 10_000;
+  let game = 500;
+  const store = createSettingsStore({ initial: persisted, defaults: osDefaults, now: () => wall });
+  assert.deepEqual(store.get(), persisted);
+  const reset = store.reset();
+  assert.deepEqual(reset, osDefaults, "reset must restore OS defaults");
+  assert.equal(store.get().textScale, 100);
+  assert.equal(store.get().reduceMotion, true);
+  assert.equal(store.get().haptics, false);
+
+  // A paused scene clock (game unchanged) must not extend the 5 s wall-clock undo window.
+  game += 0;
+  wall += 5000;
+  assert.equal(store.undoReset().textScale, 145);
+  assert.equal(store.get().reduceMotion, false);
+
+  store.reset();
+  wall += 5001;
+  assert.equal(store.undoReset(), null, "undo expires after 5 s wall time");
+  assert.deepEqual(store.get(), osDefaults);
+  assert.equal(game, 500);
 });
 
 test("scene projection keeps scene and HUD settings consistent (obligation 5)", () => {
@@ -231,12 +260,45 @@ test("shell bridge exposes the HudBridge surface and optional HUD mount degrades
   assert.equal(typeof bridge.commands.skillTap, "function");
   assert.equal(bridge.now(), 7);
   const root = { id: "hud-root" };
-  // The default host seam (src/app/hud-host.ts) throws until frontend ships src/hud/index: the shell degrades to null.
-  assert.equal(await mountHudIfPresent(root, bridge), null);
+  // The default host seam degrades to null until src/hud/index lands; once frontend replaces
+  // hud-host.ts it must return a real HudHandle instead, so accept either shape here.
+  const mounted = await mountHudIfPresent(root, bridge);
+  assert.ok(mounted === null || typeof mounted.destroy === "function", "mountHudIfPresent returns a HudHandle once the HUD exists");
   const shellSnapshot = createShellSnapshot(settings.get(), controller.snapshot().scene, true);
   assert.equal(shellSnapshot.capabilities.vibration, true);
   assert.equal(shellSnapshot.combat.skills.length, 4);
   controller.dispose();
+});
+
+test("mountHudIfPresent returns a real HUD handle, stays quiet on the placeholder miss and logs real failures", async () => {
+  const clock = createShellClock(0);
+  const settings = createSettingsStore({ initial: defaultSettings() });
+  const controller = createShellController({ settings, initialScene: { context: "ok", paused: false, quality: "mid" }, now: clock.now });
+  const bridge = createShellBridge({ getSnapshot: controller.snapshot, subscribe: controller.subscribe, onEvent: controller.events, commands: controller.commands, clock });
+  const root = { id: "hud-root" };
+  const handle = { destroy() {} };
+
+  const real = await mountHudIfPresent(root, bridge, async () => ({ mountHud: () => handle }));
+  assert.equal(real, handle);
+
+  const logged = [];
+  const originalError = console.error;
+  console.error = (...args) => logged.push(args);
+  try {
+    const placeholder = Object.assign(new Error("HUD module not built yet (src/hud/index)"), { code: "HUD_NOT_BUILT" });
+    assert.equal(await mountHudIfPresent(root, bridge, async () => ({ mountHud: () => { throw placeholder; } })), null);
+    assert.equal(logged.length, 0, "placeholder miss stays silent");
+
+    assert.equal(await mountHudIfPresent(root, bridge, async () => ({ mountHud: () => { throw new Error("HUD mount bug"); } })), null);
+    assert.equal(logged.length, 1, "real mount failure is logged, not swallowed");
+    assert.match(String(logged[0][1]?.message ?? logged[0][1]), /HUD mount bug/);
+
+    assert.equal(await mountHudIfPresent(root, bridge, async () => { throw new Error("chunk load failed"); }), null);
+    assert.equal(logged.length, 2, "module load failure is logged");
+  } finally {
+    console.error = originalError;
+    controller.dispose();
+  }
 });
 
 test("scene framing contract reserves the top 25% and bottom 40% for the HUD (obligation 1)", () => {
@@ -277,6 +339,7 @@ test("document state mirrors title, theme color and scene attributes", () => {
     setSceneAttributes: (attrs) => { seen.attrs = attrs; },
   });
   assert.equal(seen.title, "TowerRPG — Settings");
+  assert.equal(seen.meta, DOCUMENT_DESCRIPTION);
   assert.equal(seen.theme, "#2a1414");
   assert.equal(seen.attrs["data-context"], "lost");
   assert.ok(existsSync(new URL("../src/contracts/hud-bridge.ts", import.meta.url)));

@@ -7,5 +7,7 @@ import type { HudBridge, HudHandle } from "../contracts/hud-bridge";
  */
 export function mountHud(root: HTMLElement, bridge: HudBridge): HudHandle {
   const marker = root.id || "hud-root";
-  throw new Error(`HUD module not built yet (src/hud/index); root=${marker}; revision=${bridge.getSnapshot().revision}`);
+  const error = new Error(`HUD module not built yet (src/hud/index); root=${marker}; revision=${bridge.getSnapshot().revision}`) as Error & { code?: string };
+  error.code = "HUD_NOT_BUILT";
+  throw error;
 }

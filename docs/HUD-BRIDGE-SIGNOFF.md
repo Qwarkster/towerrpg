@@ -81,12 +81,57 @@ the bottom of the file). Draft owner: frontend (P1-F, artifact `art-20261228-1eb
 - Sign-off on this file and the D1 delta; ping `implementer` with any rename request
   before HUD 2.1 combat wiring.
 
+## Shell fixes requested at sign-off (B1–B5 + minor)
+
+Frontend signed off contract v0.1 and D1–D6 with no renames (artifact
+`art-20261228-2f25da`) and requested these shell-only fixes before HUD 2.0/2.1:
+
+- **B1 — reset restores OS defaults**: `createSettingsStore` takes a `defaults` option
+  (OS defaults from `osDefaultSettings(...)`) separate from `initial` (persisted
+  settings). `main.ts` passes both, so `reset()` restores OS defaults after a reload
+  rather than the persisted settings (D-11).
+- **B2 — D6 fixture mode wired in `src/main.ts`**: `?fixture=<id>&plate=...` is parsed
+  with `parseFixtureQuery` and gated on `import.meta.env.DEV` via
+  `resolveFixtureMode`, so it is inert in production builds. In dev it sets
+  `#app[data-plate]`, loads the fixture (`loadHudFixture`; the dynamic import keeps
+  fixtures out of the prod bundle), seeds the controller snapshot and fake clock
+  (`fixture.clock.nowMs`), skips `bootApp` and the render loop (no fallback panel, no
+  rAF clock advance), hides the loading overlay, and exposes `window.__towerrpgHud`
+  with closure `loadFixture`/`advanceClock` (advances the shell fake clock) plus
+  `getSnapshot`/`commands`.
+- **B3 — loading/fallback above the HUD**: `.stage-layer` is `z-index: 30`, above
+  `#hud-root` (`z-index: 20`), so the loading overlay and WebGL2 fallback panel are
+  never covered once the HUD mounts.
+- **B4 — HUD mount failures are not silent**: `mountHudIfPresent` keeps the
+  placeholder "HUD module not built yet" miss silent, logs any other load/mount failure
+  with `console.error`, and accepts an injectable loader for tests. The dynamic import
+  literal `import("./hud-host")` no longer carries `@vite-ignore`, so Vite dev resolves
+  it (`/src/app/hud-host.ts`) and the build emits the `hud-host` chunk. The shell test
+  accepts either `null` (placeholder) or a real `HudHandle`, so replacing
+  `hud-host.ts` with the real HUD needs no test edit.
+- **B5 — wall-clock undo window**: the settings store's `now` is a wall-clock source
+  (defaults to `performance.now`) for the 5 s reset undo window; `main.ts` no longer
+  passes the pausable scene clock, so opening settings cannot keep undo alive. The HUD
+  should dismiss its reset toast after 5 s wall time (e.g. `setTimeout`), not
+  `bridge.now()`.
+
+Minor fixes/notes:
+- `applyDocumentState` now calls `setMetaDescription`.
+- `window.__towerrpgHud.loadFixture/advanceClock` are closures over the `HudHandle`
+  (receiver-safe); `advanceClock` advances the shell fake clock before delegating.
+- `loadHudFixture` still uses a `@vite-ignore` template import relative to
+  `src/app/hud-fixtures.ts`, so it resolves under the Vite dev server only; the visual
+  harness must run `npm run dev` (or pass a custom loader).
+- Onboarding pause remains shell-owned (there is no `setPaused` command in the
+  contract); settings updates surface through `subscribe` snapshots
+  (`settings:changed` is not a separate event).
+
 ## Verification in this PR
 
 ```bash
-npm test          # 30 tests (16 existing + 14 shell-seam tests)
+npm test          # 33 tests (16 existing + 17 shell-seam tests)
 npm run typecheck # tsc --noEmit
-npm run build     # tsc --noEmit && vite build
+npm run build     # tsc --noEmit && vite build (emits hud-host chunk; no fixture chunks)
 ```
 
 Headless Chromium boot check (home host, SwiftShader unavailable so WebGL falls back):

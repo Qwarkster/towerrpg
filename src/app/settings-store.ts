@@ -101,13 +101,18 @@ export interface SettingsStore {
 }
 
 export function createSettingsStore(options: {
+  /** Starting settings (persisted override); OS defaults when omitted. */
   readonly initial?: HudSettings;
+  /** OS defaults restored by reset() (D-11); kept separate from `initial` (persisted settings). */
+  readonly defaults?: HudSettings;
   readonly storage?: SettingsStorage | null;
+  /** Wall-clock source (ms) for the 5 s undo window; not the pausable game clock (B5). */
   readonly now?: () => number;
 } = {}): SettingsStore {
-  const base = options.initial ?? defaultSettings();
+  const defaults = options.defaults ?? defaultSettings();
+  const base = options.initial ?? defaults;
   const storage = options.storage ?? null;
-  const now = options.now ?? (() => 0);
+  const now = options.now ?? (() => (typeof performance !== "undefined" && typeof performance.now === "function" ? performance.now() : Date.now()));
   let current = base;
   let lastReset: { readonly previous: HudSettings; readonly at: number } | null = null;
   const listeners = new Set<(settings: HudSettings) => void>();
@@ -135,10 +140,10 @@ export function createSettingsStore(options: {
       commit(next);
     },
     reset: () => {
-      if (settingsEqual(current, base)) return base;
+      if (settingsEqual(current, defaults)) return defaults;
       lastReset = { previous: current, at: now() };
-      commit(base);
-      return base;
+      commit(defaults);
+      return defaults;
     },
     undoReset: () => {
       if (!lastReset || now() - lastReset.at > 5000) return null;
@@ -281,6 +286,8 @@ export interface ShellControllerOptions {
   readonly vibration?: boolean;
   readonly now?: () => number;
   readonly schedule?: (flush: () => void) => () => void;
+  /** Deterministic fixture mode seeds the controller with the fixture snapshot (D6). */
+  readonly initialSnapshot?: HudSnapshot;
 }
 
 /** Minimal bridge state holder: revision guard, frame coalescing, command log, pause flags. */
@@ -294,7 +301,9 @@ export function createShellController(options: ShellControllerOptions): ShellCon
       timer = null;
     };
   });
-  let current = createShellSnapshot(options.settings.get(), options.initialScene, options.vibration ?? false);
+  let current = options.initialSnapshot
+    ? { ...options.initialSnapshot, settings: options.settings.get() }
+    : createShellSnapshot(options.settings.get(), options.initialScene, options.vibration ?? false);
   let cancelFlush: (() => void) | null = null;
   const subscribers = new Set<(snapshot: HudSnapshot) => void>();
   const eventListeners = new Set<(event: HudEvent) => void>();
