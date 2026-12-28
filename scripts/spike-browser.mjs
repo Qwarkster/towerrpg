@@ -769,6 +769,12 @@ const a5Summary = profile.a5
     }
   : null;
 
+const measuredRendererInfo = runs.map((run) => ({
+  calls: run.rendererInfo?.render?.calls ?? null,
+  triangles: run.rendererInfo?.render?.triangles ?? null,
+  textures: run.rendererInfo?.memory?.textures ?? null,
+}));
+
 const output = {
   schema: "towerrpg.spike-browser/2",
   generatedAt: new Date().toISOString(),
@@ -787,8 +793,8 @@ const output = {
     a5: a5Summary,
     representativeSceneDrawCalls: {
       status: "recorded-separately",
-      singleHeroDrawCalls: runs.map((run) => run.rendererInfo?.render?.calls ?? null),
-      note: "This harness renders the single LOD0 hero (1 draw call / 3 textures). A4 representative-scene 100-200 draw-call budget is NOT validated here; record representative-scene draw calls separately.",
+      measuredRendererInfo,
+      note: "Measured renderer.info covers the Tier 1 crypt stage (hero LOD0 + crypt environment/enemies; 13-19 calls / 78,518-78,654 tris / 4 textures), not a representative A4 scene. The A4 representative-scene 100-200 draw-call budget is NOT validated here; record representative-scene draw calls separately.",
     },
   },
 };
