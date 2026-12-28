@@ -1,6 +1,19 @@
 import * as THREE from "three";
 import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { StagePose } from "../../app/stage-pose";
+import type { CombatSnapshot, HudEvent } from "../../contracts/hud-bridge";
+import { createCryptStageRig, type CryptRigInspect } from "./crypt-stage";
+import {
+  applyCryptEvent,
+  applyCryptProjection,
+  createCryptCueState,
+  resolveCryptActivity,
+  syncCryptSnapshot,
+  type CryptCueActivity,
+  type CryptCueState,
+  type CryptProjection,
+} from "./crypt-mapping";
+import { collectStageStats, type StageStats } from "./stage-stats";
 
 export interface Stage {
   readonly scene: THREE.Scene;
@@ -8,9 +21,19 @@ export interface Stage {
   readonly lights: readonly THREE.Light[];
   readonly addModel: (gltf: GLTF) => THREE.Object3D;
   readonly applyPose: (pose: StagePose) => void;
-  readonly update: (elapsedMs: number) => void;
+  readonly update: (elapsedMs: number, gameNowMs?: number) => void;
   readonly lastElapsedMs: () => number;
   readonly dispose: () => void;
+  /** Reconciles the Tier 1 crypt stage from the live combat snapshot (HUD bridge unchanged). */
+  readonly applySnapshot: (snapshot: CombatSnapshot | null, gameNowMs?: number) => void;
+  /** Applies one discrete combat HudEvent to the stage cues. */
+  readonly handleEvent: (event: HudEvent, gameNowMs?: number) => void;
+  /** Applies the shared settings projection (reduce motion, flash, colour-blind, quality). */
+  readonly applyProjection: (projection: Partial<CryptProjection>) => void;
+  readonly cryptState: () => CryptCueState;
+  readonly cryptActivity: () => CryptCueActivity;
+  readonly inspect: () => CryptRigInspect;
+  readonly stats: () => StageStats;
 }
 
 export function createStage(scene: THREE.Scene): Stage {
@@ -25,8 +48,12 @@ export function createStage(scene: THREE.Scene): Stage {
   scene.fog = new THREE.Fog(0x0b0e22, 6, 22);
   const float = new THREE.Group();
   scene.add(float);
+  const crypt = createCryptStageRig();
+  scene.add(crypt.root);
   let model: THREE.Object3D | null = null;
   let elapsedMs = 0;
+  let gameNowMs = 0;
+  let cueState = createCryptCueState();
   // Camera pose derived from the HUD zone contract: hero sits lower-centre in the clear band.
   let cameraHeight = 0.56;
   let cameraLookY = 0.42;
@@ -56,8 +83,11 @@ export function createStage(scene: THREE.Scene): Stage {
       cameraHeight = 0.3 + pose.headerFraction * 1.5;
       cameraLookY = Math.max(0.38, 0.15 + (pose.hero.y + 1) * 0.42);
     },
-    update: (nextElapsedMs: number) => {
+    update: (nextElapsedMs: number, nextGameNowMs?: number) => {
       elapsedMs = nextElapsedMs;
+      gameNowMs = nextGameNowMs ?? nextElapsedMs;
+      const activity = resolveCryptActivity(cueState, gameNowMs);
+      crypt.applyFrame(elapsedMs, activity);
       const t = elapsedMs / 1000;
       if (model) model.rotation.y = t * 0.45;
       float.position.y = Math.sin(t * 1.8) * 0.015;
@@ -65,7 +95,27 @@ export function createStage(scene: THREE.Scene): Stage {
     lastElapsedMs: () => elapsedMs,
     dispose: () => {
       scene.remove(ambient, key, rim, float);
+      crypt.dispose();
+      scene.remove(crypt.root);
     },
+    applySnapshot: (snapshot: CombatSnapshot | null, nextGameNowMs?: number) => {
+      if (typeof nextGameNowMs === "number") gameNowMs = nextGameNowMs;
+      cueState = syncCryptSnapshot(cueState, snapshot);
+      crypt.applyFrame(elapsedMs, resolveCryptActivity(cueState, gameNowMs));
+    },
+    handleEvent: (event: HudEvent, nextGameNowMs?: number) => {
+      if (typeof nextGameNowMs === "number") gameNowMs = nextGameNowMs;
+      cueState = applyCryptEvent(cueState, event, gameNowMs);
+      crypt.applyFrame(elapsedMs, resolveCryptActivity(cueState, gameNowMs));
+    },
+    applyProjection: (projection: Partial<CryptProjection>) => {
+      cueState = applyCryptProjection(cueState, projection);
+      crypt.applyFrame(elapsedMs, resolveCryptActivity(cueState, gameNowMs));
+    },
+    cryptState: () => cueState,
+    cryptActivity: () => resolveCryptActivity(cueState, gameNowMs),
+    inspect: () => crypt.inspect(),
+    stats: () => collectStageStats(scene),
   };
   return stage;
 }
