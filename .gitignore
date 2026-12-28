@@ -16,3 +16,6 @@ build/
 
 # local HUD check output
 test/visual/latest/
+
+# local save/persistence state (Phase 2 durable store; never commit)
+.towerrpg-state/

@@ -4,9 +4,20 @@ import { createFrameCoalescer, createShellBridge, createShellClock, mountHudIfPr
 import { applyDocumentState } from "./app/dom-document";
 import { loadHudFixture, parseFixtureQuery, resolveFixtureMode } from "./app/hud-fixtures";
 import type { HudFixture } from "./app/hud-fixtures";
-import { createSettingsStore, createShellController, loadSettings, osDefaultSettings, projectSceneSettings } from "./app/settings-store";
+import {
+  createSettingsStore,
+  createShellController,
+  loadSettings,
+  osDefaultSettings,
+  projectSceneSettings,
+  sanitizeSettings,
+  settingsEqual,
+} from "./app/settings-store";
+import type { ShellProgressSnapshot } from "./app/settings-store";
+import { createSaveSyncClient } from "./app/save-api";
 import type { HudSettings, HudSnapshot } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
+import { PLAYER_ARCHETYPE, PLAYER_NAME } from "./game/combat/simulator";
 import { readQualityFlags } from "./game/render/quality";
 import { probeWebGLContextLoss } from "./game/render/context-loss-probe";
 import type { Stage } from "./game/render/scene";
@@ -47,31 +58,101 @@ async function main(): Promise<void> {
   const storage = safeStorage();
   // OS defaults + persisted override; the single settings source for scene and HUD (obligation 5).
   const baseSettings = osDefaultSettings(osReducedMotion, hasVibration);
+  const localSettings = fixture ? fixture.snapshot.settings : loadSettings(baseSettings, storage);
   const clock = createShellClock(fixture ? fixture.clock.nowMs : Math.round(performance.now()));
+  // Local guest session + durable save sync (Phase 2 slice 2): restore the stored bearer token
+  // and server save, or create a guest on first load. Fixture mode stays offline/deterministic.
+  const saveSync = fixture
+    ? null
+    : createSaveSyncClient({
+        storage,
+        profile: { displayName: PLAYER_NAME, archetype: PLAYER_ARCHETYPE },
+      });
+  let saveBootstrap: Awaited<ReturnType<NonNullable<typeof saveSync>["bootstrap"]>> | null = null;
+  if (saveSync) {
+    try {
+      saveBootstrap = await saveSync.bootstrap();
+    } catch {
+      saveBootstrap = null;
+    }
+  }
+  const savedGame = !fixture && saveBootstrap?.save ? saveBootstrap.save : null;
   // reset() restores the OS defaults, not the persisted initial settings (D-11/B1); undo expiry
   // uses the store's wall clock so a paused scene clock cannot hold the 5 s window open (B5).
   const settings = createSettingsStore({
     defaults: baseSettings,
-    initial: fixture ? fixture.snapshot.settings : loadSettings(baseSettings, storage),
+    initial: localSettings,
     storage: fixture ? null : storage,
   });
+  if (savedGame) {
+    // Server save is authoritative for persisted per-profile settings; writes localStorage too.
+    settings.set(sanitizeSettings(savedGame.settings, baseSettings));
+  }
   let sceneMotion = osReducedMotion ? 0 : 1;
   let stage: Stage | null = null;
   const applyProjection = (next: HudSettings) => {
     sceneMotion = osReducedMotion || next.reduceMotion ? 0 : 1;
     stage?.applyProjection(projectSceneSettings(next, quality.tierId, osReducedMotion));
   };
+  let settingsTimer: ReturnType<typeof setTimeout> | null = null;
+  let progressTimer: ReturnType<typeof setTimeout> | null = null;
+  let pendingProgress: ShellProgressSnapshot | null = null;
+  const scheduleSettingsSave = (next: HudSettings) => {
+    if (!saveSync) return;
+    if (settingsTimer !== null) clearTimeout(settingsTimer);
+    settingsTimer = setTimeout(() => {
+      settingsTimer = null;
+      void saveSync.putSettings(next).catch(() => {});
+    }, 300);
+  };
+  const flushProgress = () => {
+    if (!saveSync || !pendingProgress) return;
+    const next = pendingProgress;
+    pendingProgress = null;
+    void saveSync.putProgress(next).catch(() => {});
+  };
+  const scheduleProgressSave = (progress: ShellProgressSnapshot) => {
+    if (!saveSync) return;
+    pendingProgress = progress;
+    if (progressTimer !== null) return;
+    progressTimer = setTimeout(() => {
+      progressTimer = null;
+      flushProgress();
+    }, 750);
+  };
+  const initialProgress = savedGame
+    ? {
+        floorCleared: savedGame.progress.floorCleared,
+        floorCount: savedGame.progress.floorCount,
+        resources: savedGame.resources,
+        playerName: savedGame.player.name,
+        archetype: savedGame.player.archetype,
+      }
+    : undefined;
   const controller = createShellController({
     settings,
     initialScene: { context: "ok", paused: false, quality: quality.tierId === "high" || quality.tierId === "low" ? quality.tierId : "mid" },
     vibration: hasVibration,
     now: clock.now,
     initialSnapshot: fixture?.snapshot,
+    initialProgress,
+    getAuthToken: () => saveSync?.token() ?? null,
+    onSaveResponse: (command, response) => {
+      saveSync?.handleCommandResponse(command, response.body);
+    },
+    onProgress: scheduleProgressSave,
     schedule: (flush) => {
       const id = requestAnimationFrame(flush);
       return () => cancelAnimationFrame(id);
     },
   });
+  if (!fixture && saveSync && saveBootstrap?.online) {
+    settings.subscribe(scheduleSettingsSave);
+    // First-time guest: migrate existing local settings onto the profile so a reload restores them.
+    if (saveBootstrap.created && savedGame && !settingsEqual(settings.get(), sanitizeSettings(savedGame.settings, baseSettings))) {
+      void saveSync.putSettings(settings.get()).catch(() => {});
+    }
+  }
 
   // One per-frame pass: coalesced HUD snapshot delivery + shell-owned document chrome.
   const coalescer = createFrameCoalescer(() => {
@@ -129,6 +210,17 @@ async function main(): Promise<void> {
     hudHandle?.destroy();
     controller.dispose();
     coalescer.dispose();
+    if (settingsTimer !== null) {
+      clearTimeout(settingsTimer);
+      settingsTimer = null;
+      if (saveSync) void saveSync.putSettings(settings.get()).catch(() => {});
+    }
+    if (progressTimer !== null) {
+      clearTimeout(progressTimer);
+      progressTimer = null;
+    }
+    flushProgress();
+    saveSync?.dispose();
   }, { once: true });
 
   if (fixture) {

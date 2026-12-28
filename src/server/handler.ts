@@ -248,6 +248,9 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
   const rateLimits: RateLimitConfig = { ...DEFAULT_RATE_LIMITS, ...(options.rateLimits ?? {}) };
   const rateBuckets = new Map<string, RateBucket>();
   let uniqueCounter = 0;
+  const persistStore = (): void => {
+    store.persist?.();
+  };
 
   const randomHex = (byteLength: number): string => bytesToHex(randomBytes(byteLength));
 
@@ -411,6 +414,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
     }
     if (session.expiresAtMs <= nowMs) {
       store.sessions.delete(sessionHash);
+      persistStore();
       return {
         ok: false,
         response: failure(nowMs, 401, "unauthorized", "session expired", { details: { reason: "session_expired" } }),
@@ -419,6 +423,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
     const profile = store.profiles.get(session.profileId);
     if (!profile) {
       store.sessions.delete(sessionHash);
+      persistStore();
       return {
         ok: false,
         response: failure(nowMs, 401, "unauthorized", "invalid session token", { details: { reason: "invalid_token" } }),
@@ -596,6 +601,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
     store.profiles.set(profileId, profile);
     const expiresAtMs = nowMs + sessionTtlMs;
     store.sessions.set(tokenHash, { tokenHash, profileId, createdAtMs: nowMs, expiresAtMs });
+    persistStore();
     return success(201, {
       ok: true,
       serverTimeMs: nowMs,
@@ -616,6 +622,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
 
   const logoutRoute = (nowMs: number, auth: AuthSuccess): ApiResponse => {
     store.sessions.delete(auth.sessionHash);
+    persistStore();
     return success(200, { ok: true, serverTimeMs: nowMs, revokedAtMs: nowMs });
   };
 
@@ -696,6 +703,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
     applySaveUpdate(profile, validation.update, nowMs, nextSequence);
     profile.serverSequence = nextSequence;
     profile.updatedAtMs = nowMs;
+    persistStore();
     return success(200, {
       ok: true,
       serverTimeMs: nowMs,
@@ -758,6 +766,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
         boosts: { available: profile.boostsAvailable, armed: profile.boostArmed },
       });
       store.idempotency.set(recordKey, { scope: "claim", key, status: "completed", createdAtMs: nowMs, response });
+      persistStore();
       return response;
     } catch (error) {
       store.idempotency.delete(recordKey);
@@ -809,6 +818,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
         });
       }
       store.idempotency.set(recordKey, { scope: "boost", key, status: "completed", createdAtMs: nowMs, response });
+      persistStore();
       return response;
     } catch (error) {
       store.idempotency.delete(recordKey);
@@ -842,6 +852,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
       total -= removed.events.length;
     }
     store.telemetry.set(profile.id, batches);
+    persistStore();
     return success(202, {
       ok: true,
       accepted: validation.value.events.length,
@@ -876,6 +887,7 @@ export function createApiHandler(options: ApiHandlerOptions = {}): ApiHandler {
     for (const bucketKey of Array.from(rateBuckets.keys())) {
       if (bucketKey.endsWith(`:${profileId}`)) rateBuckets.delete(bucketKey);
     }
+    persistStore();
     return success(200, {
       ok: true,
       profileId,

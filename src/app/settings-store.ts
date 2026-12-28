@@ -11,8 +11,8 @@ import type {
   TextScale,
 } from "../contracts/hud-bridge";
 import type { TierId } from "../game/budget/budgets";
-import { COMBAT_SEED, createCombatSimulation, type CombatSimulation } from "../game/combat/simulator";
-import { createSaveApiClient, type FetchLike } from "./save-api";
+import { COMBAT_SEED, createCombatSimulation, type CombatSimulation, type SavedCombatProgress } from "../game/combat/simulator";
+import { createSaveApiClient, type FetchLike, type SaveCommand } from "./save-api";
 
 const STORAGE_KEY = "towerrpg.settings.v1";
 const TEXT_SCALES: readonly TextScale[] = [100, 115, 125, 145];
@@ -273,6 +273,20 @@ export interface ShellController {
   readonly dispose: () => void;
 }
 
+export interface ShellInitialProgress {
+  readonly floorCleared?: number;
+  readonly floorCount?: number;
+  readonly resources?: { readonly gold?: number; readonly emberShards?: number; readonly gems?: number };
+  readonly playerName?: string;
+  readonly archetype?: string;
+}
+
+export interface ShellProgressSnapshot {
+  readonly floorCleared: number;
+  readonly floorCount: number;
+  readonly resources: { readonly gold: number; readonly emberShards: number; readonly gems: number };
+}
+
 export interface ShellControllerOptions {
   readonly settings: SettingsStore;
   readonly initialScene: HudSnapshot["scene"];
@@ -287,6 +301,14 @@ export interface ShellControllerOptions {
   readonly fetch?: FetchLike | null;
   readonly baseUrl?: string;
   readonly createIdempotencyKey?: () => string;
+  /** Restored server save progress used to seed the combat snapshot (floor/resources/player). */
+  readonly initialProgress?: ShellInitialProgress;
+  /** Bearer token getter for claim/boost requests (local guest session). */
+  readonly getAuthToken?: () => string | null;
+  /** Forwards claim/boost response bodies to the shell's save cache (never changes HUD events). */
+  readonly onSaveResponse?: (command: SaveCommand, response: { readonly status: number; readonly body: unknown }) => void;
+  /** Fires only when timer combat changes floor/resources, for debounced PUT /api/save. */
+  readonly onProgress?: (progress: ShellProgressSnapshot) => void;
 }
 
 /** Bridge state holder: revision guard, frame coalescing, command log, pause flags, combat loop. */
@@ -308,6 +330,14 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     for (const listener of [...eventListeners]) listener(event);
   };
 
+  const floorCount =
+    options.initialProgress?.floorCount !== undefined && Number.isFinite(options.initialProgress.floorCount) && options.initialProgress.floorCount > 0
+      ? Math.floor(options.initialProgress.floorCount)
+      : 10;
+  const initialFloor =
+    options.initialProgress?.floorCleared !== undefined && Number.isFinite(options.initialProgress.floorCleared)
+      ? Math.max(0, Math.floor(options.initialProgress.floorCleared)) + 1
+      : undefined;
   const simulation: CombatSimulation | null = fixtureMode
     ? null
     : createCombatSimulation({
@@ -315,6 +345,10 @@ export function createShellController(options: ShellControllerOptions): ShellCon
         autoBattle: options.settings.get().autoBattleDefault,
         now,
         emit,
+        initialFloor,
+        initialResources: options.initialProgress?.resources,
+        playerName: options.initialProgress?.playerName,
+        playerArchetype: options.initialProgress?.archetype,
       });
 
   let current: HudSnapshot = options.initialSnapshot
@@ -347,9 +381,53 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     current = { ...current, ...patch, revision: current.revision + 1, settings: options.settings.get() };
     scheduleFlush();
   };
+  const progressFor = (combat: HudSnapshot["combat"] | null | undefined): ShellProgressSnapshot | null => {
+    if (!combat) return null;
+    return {
+      floorCleared: Math.min(floorCount, Math.max(0, combat.floor.current - 1)),
+      floorCount,
+      resources: { gold: combat.resources.gold, emberShards: combat.resources.emberShards, gems: combat.resources.gems },
+    };
+  };
+  const fingerprintFor = (progress: ShellProgressSnapshot | null): string =>
+    progress ? `${progress.floorCleared}:${progress.resources.gold}:${progress.resources.emberShards}:${progress.resources.gems}` : "";
+  let lastProgressFingerprint = fingerprintFor(progressFor(current.combat));
+  const reportProgress = (combat: HudSnapshot["combat"] | null | undefined) => {
+    if (!options.onProgress) return;
+    const progress = progressFor(combat);
+    if (!progress) return;
+    const fingerprint = fingerprintFor(progress);
+    if (fingerprint === lastProgressFingerprint) return;
+    lastProgressFingerprint = fingerprint;
+    options.onProgress(progress);
+  };
   const syncCombat = () => {
     if (!simulation) return;
-    bump({ combat: simulation.getSnapshot() });
+    const combat = simulation.getSnapshot();
+    bump({ combat });
+    reportProgress(combat);
+  };
+  const applyClaimResponse = (body: unknown) => {
+    if (!simulation || typeof body !== "object" || body === null) return;
+    const record = body as Record<string, unknown>;
+    const claim = typeof record.claim === "object" && record.claim !== null ? (record.claim as Record<string, unknown>) : null;
+    const responseResources = typeof record.resources === "object" && record.resources !== null ? (record.resources as Record<string, unknown>) : null;
+    if (!claim && !responseResources) return;
+    const snapshot = simulation.getSnapshot();
+    const readAmount = (value: unknown, fallback: number): number =>
+      typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.max(fallback, Math.floor(value)) : fallback;
+    const progress: SavedCombatProgress = {
+      resources: {
+        gold: readAmount(responseResources?.gold, snapshot.resources.gold),
+        emberShards: readAmount(responseResources?.emberShards, snapshot.resources.emberShards),
+        gems: readAmount(responseResources?.gems, snapshot.resources.gems),
+      },
+      ...(claim && typeof claim.floorClearedAfter === "number" && Number.isFinite(claim.floorClearedAfter) && claim.floorClearedAfter >= 0
+        ? { floor: Math.max(snapshot.floor.current, Math.floor(claim.floorClearedAfter) + 1) }
+        : {}),
+    };
+    simulation.setSavedProgress(progress);
+    syncCombat();
   };
   const record = (command: string, detail?: unknown) => {
     log.push(detail === undefined ? { command, atMs: now() } : { command, detail, atMs: now() });
@@ -362,13 +440,20 @@ export function createShellController(options: ShellControllerOptions): ShellCon
   // Fixture mode keeps a static fake bridge (HUD 2.0 harness); live mode relays to the save API.
   const saveClient = createSaveApiClient(
     { now },
-    { emit, createKey: options.createIdempotencyKey },
+    {
+      emit,
+      createKey: options.createIdempotencyKey,
+      onResponse: (command, response) => {
+        options.onSaveResponse?.(command, response);
+        if (command === "claimIdle") applyClaimResponse(response.body);
+      },
+    },
     fixtureMode
       ? {
           baseUrl: options.baseUrl,
           fetch: options.fetch !== undefined ? options.fetch : () => new Promise<never>(() => {}),
         }
-      : { baseUrl: options.baseUrl, fetch: options.fetch },
+      : { baseUrl: options.baseUrl, fetch: options.fetch, getAuthToken: options.getAuthToken },
   );
 
   const commands: HudCommands = {
