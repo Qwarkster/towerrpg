@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
-const path = process.argv[2] ?? new URL("../public/assets/hero_fighter_textured.glb", import.meta.url).pathname;
+const path = process.argv[2] ?? new URL("../public/assets/hero_fighter.lod0.meshopt.glb", import.meta.url).pathname;
 const raw = readFileSync(path);
 let offset = 12;
 let jsonChunk = null;

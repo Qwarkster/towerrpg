@@ -1,0 +1,243 @@
+{
+  "schema": "towerrpg.assets/1",
+  "generatedBy": "scripts/build-assets.mjs",
+  "date": "2026-12-28",
+  "source": {
+    "path": "assets/source/hero_fighter_textured.glb",
+    "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+    "bytes": 33981712,
+    "runtimeShipped": false,
+    "note": "34 MB authoring source stays outside public/; provenance by sha256 (approved A5 plan)."
+  },
+  "decoder": {
+    "module": "MeshoptDecoder",
+    "threeVersion": "0.188.0",
+    "importPath": "three/examples/jsm/libs/meshopt_decoder.module.js",
+    "source": "node_modules/three/examples/jsm/libs/meshopt_decoder.module.js",
+    "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+    "bytes": 28989,
+    "gzipBytes": 7751,
+    "selfHosted": true,
+    "bundledByVite": true,
+    "note": "Imported by src/game/gltf/load-gltf.ts from the pinned three@0.188.0 package and bundled into the same-origin app renderer chunk (no CDN request); counted in the first-playable gzip payload."
+  },
+  "pipeline": {
+    "tool": "gltf-transform",
+    "toolVersion": "4.5.1",
+    "meshoptimizerVersion": "1.3.0",
+    "command": "node scripts/build-assets.mjs --date 2026-12-28",
+    "steps": [
+      "read source GLB",
+      "clear per-corner NORMAL; weld by identical POSITION+TEXCOORD_0",
+      "meshoptimizer simplify (ratio per LOD, error 0.001)",
+      "recompute area-weighted smooth normals grouped by exact position",
+      "meshopt(level=medium, position 14 bits / normal 8 bits / texcoord 10 bits): reorder + quantize (KHR_mesh_quantization) + EXT_meshopt_compression",
+      "write GLB + sha256 + gzip -9 size"
+    ],
+    "date": "2026-12-28",
+    "lodParameters": [
+      {
+        "id": "hero_fighter.lod0",
+        "lod": 0,
+        "ratio": 0.25,
+        "error": 0.001
+      },
+      {
+        "id": "hero_fighter.lod1",
+        "lod": 1,
+        "ratio": 0.08,
+        "error": 0.001
+      },
+      {
+        "id": "hero_fighter.lod2",
+        "lod": 2,
+        "ratio": 0.035,
+        "error": 0.001
+      }
+    ]
+  },
+  "budgetPolicy": {
+    "lod0": {
+      "maxTriangles": 80000,
+      "maxVertices": 50000,
+      "maxRawBytes": 1200000,
+      "maxGzipBytes": 1200000,
+      "targetGzipBytes": 900000
+    },
+    "lod1": {
+      "maxTriangles": 32000,
+      "maxVertices": 20000,
+      "maxRawBytes": 800000,
+      "maxGzipBytes": 650000
+    },
+    "lod2": {
+      "maxTriangles": 16000,
+      "maxVertices": 10000,
+      "maxRawBytes": 650000,
+      "maxGzipBytes": 550000
+    },
+    "totalHeroMaxRawBytes": 3000000,
+    "singleBinaryApproval": {
+      "maxRawBytesWithoutApproval": 2000000,
+      "maxGzipBytesWithoutApproval": 1500000
+    },
+    "publicAssetsMaxRawBytes": 3500000,
+    "firstPlayableTargetGzipBytes": 3000000,
+    "firstPlayableCeilingGzipBytes": 5000000
+  },
+  "assets": [
+    {
+      "id": "hero_fighter.lod0",
+      "path": "public/assets/hero_fighter.lod0.meshopt.glb",
+      "url": "./assets/hero_fighter.lod0.meshopt.glb",
+      "role": "hero",
+      "lod": 0,
+      "label": "Aurelian Vanguard (LOD0, first playable)",
+      "sha256": "9465d291e53c80bf8bf6e70183a68122097308ed8013bf0a91baf42036eb853d",
+      "bytes": 938788,
+      "gzipBytes": 801361,
+      "triangles": 77676,
+      "vertices": 47887,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "source": {
+        "path": "assets/source/hero_fighter_textured.glb",
+        "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3"
+      },
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "tool": "gltf-transform",
+      "toolVersion": "4.5.1",
+      "meshoptimizerVersion": "1.3.0",
+      "command": "node scripts/build-assets.mjs --date 2026-12-28",
+      "date": "2026-12-28",
+      "budget": {
+        "ceilings": {
+          "maxTriangles": 80000,
+          "maxVertices": 50000,
+          "maxRawBytes": 1200000,
+          "maxGzipBytes": 1200000,
+          "targetGzipBytes": 900000
+        },
+        "targetMet": true,
+        "verdict": "pass",
+        "violations": []
+      }
+    },
+    {
+      "id": "hero_fighter.lod1",
+      "path": "public/assets/hero_fighter.lod1.meshopt.glb",
+      "url": "./assets/hero_fighter.lod1.meshopt.glb",
+      "role": "hero",
+      "lod": 1,
+      "label": "Aurelian Vanguard (LOD1, mid)",
+      "sha256": "4addb6f3cfbfe6686bd86d28763df99dd0c1e55a6d5876dc710acc55661fa0be",
+      "bytes": 637496,
+      "gzipBytes": 585986,
+      "triangles": 24856,
+      "vertices": 18942,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "source": {
+        "path": "assets/source/hero_fighter_textured.glb",
+        "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3"
+      },
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "tool": "gltf-transform",
+      "toolVersion": "4.5.1",
+      "meshoptimizerVersion": "1.3.0",
+      "command": "node scripts/build-assets.mjs --date 2026-12-28",
+      "date": "2026-12-28",
+      "budget": {
+        "ceilings": {
+          "maxTriangles": 32000,
+          "maxVertices": 20000,
+          "maxRawBytes": 800000,
+          "maxGzipBytes": 650000
+        },
+        "targetMet": null,
+        "verdict": "pass",
+        "violations": []
+      }
+    },
+    {
+      "id": "hero_fighter.lod2",
+      "path": "public/assets/hero_fighter.lod2.meshopt.glb",
+      "url": "./assets/hero_fighter.lod2.meshopt.glb",
+      "role": "hero",
+      "lod": 2,
+      "label": "Aurelian Vanguard (LOD2, low)",
+      "sha256": "04812f34e06b94db3bf11705317fe8810b84995b78a2fdc368603dc4a79af3a7",
+      "bytes": 530064,
+      "gzipBytes": 507666,
+      "triangles": 10874,
+      "vertices": 8906,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "source": {
+        "path": "assets/source/hero_fighter_textured.glb",
+        "sha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3"
+      },
+      "sourceSha256": "7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3",
+      "tool": "gltf-transform",
+      "toolVersion": "4.5.1",
+      "meshoptimizerVersion": "1.3.0",
+      "command": "node scripts/build-assets.mjs --date 2026-12-28",
+      "date": "2026-12-28",
+      "budget": {
+        "ceilings": {
+          "maxTriangles": 16000,
+          "maxVertices": 10000,
+          "maxRawBytes": 650000,
+          "maxGzipBytes": 550000
+        },
+        "targetMet": null,
+        "verdict": "pass",
+        "violations": []
+      }
+    }
+  ],
+  "totals": {
+    "productionHeroBinariesRawBytes": 2106348,
+    "productionHeroBinariesGzipBytes": 1895013,
+    "heroLod0PlusDecoderRawBytes": 967777,
+    "heroLod0PlusDecoderGzipBytes": 809112,
+    "payloadBudgetChecked": {
+      "firstPlayableAssetPayloadGzipBytes": 809112,
+      "targetGzipBytes": 3000000,
+      "ceilingGzipBytes": 5000000,
+      "note": "Asset payload (LOD0 + decoder) only; app JS/CSS added at build time and measured by scripts/spike-browser.mjs."
+    }
+  },
+  "verdict": "pass",
+  "violations": []
+}

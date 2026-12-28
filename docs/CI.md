@@ -9,7 +9,7 @@ One `ci` job on `ubuntu-latest` with Node 20 and `permissions: contents: read`:
 1. `actions/checkout@v4`
 2. `actions/setup-node@v4` (`node-version: 20`, `cache: npm`)
 3. `npm ci`
-4. `npm test`
+4. `npm test` (includes `test/assets-gate.test.mjs`: offline manifest/hash/LOD/decoder gate)
 5. `npm run typecheck`
 6. `npm run build`
 

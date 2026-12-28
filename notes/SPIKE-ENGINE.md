@@ -101,6 +101,29 @@ profile is only a proxy and is marked unverified until measured on hardware.
 - Phase 2 should vendor optimised derivatives (not the 34 MB source) and an
   `assets/manifest` with sha256/tool/command per the proposal §2.7.
 
+## Update 2026-12-28 — A5 asset pipeline + headless WebGL2 harness (Steps 2-3)
+
+- Production derivatives are now built deterministically (`scripts/build-assets.mjs`,
+  `npm run assets:build`) into `public/assets/hero_fighter.lod{0,1,2}.meshopt.glb` with
+  `public/assets/manifest.json`; `test/assets-gate.test.mjs` validates hashes, LOD
+  triangle/vertex and raw/gzip ceilings, `EXT_meshopt_compression` +
+  `KHR_mesh_quantization`, the self-hosted `three@0.188.0` MeshoptDecoder match, and
+  payload totals. The 34 MB authoring source moved to `assets/source/` and is not
+  shipped from `public/`.
+- `src/game/gltf/load-gltf.ts` wires `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` and
+  the stage now loads `./assets/hero_fighter.lod0.meshopt.glb`.
+- The headless WebGL2 hang recorded above is **fixed** for the home host by launching
+  Chromium with `--ozone-platform=headless --use-gl=angle --use-angle=swiftshader
+  --enable-unsafe-swiftshader --ignore-gpu-blocklist` and stripping
+  `DISPLAY`/`WAYLAND_DISPLAY`; `scripts/spike-browser.mjs` now serves production
+  gzip/brotli, supports `--profile reference-4g` (canonical 9 Mbps/40 ms/4x CPU) and
+  `--throttle` (stress 1.6 Mbps/150 ms/4x CPU), cold + warm runs, WEBGL_lose_context
+  injection, JS heap capture and JSON+screenshot evidence.
+  See `docs/ASSET-PIPELINE.md` and `spike/three-test/results/*-three-r188.json`:
+  reference-4g cold first-playable median 1,676 ms, payload 1,089,921 B brotli;
+  stress-4g cold median 6,444 ms, warm 854 ms. Headless SwiftShader numbers remain
+  provisional until physical devices are available.
+
 ## Notes / limitations
 
 - `npm test` needs `tsx` (devDependency) to load `.ts` sources with `node:test`; Node 20+

@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.mjs",
     "sim:balance": "node --import tsx scripts/balance-sim.mjs",
+    "assets:build": "node scripts/build-assets.mjs",
     "spike:model": "node scripts/spike-model.mjs",
     "spike:browser": "node scripts/spike-browser.mjs",
     "spike:glb": "node scripts/spike-glb.mjs",
@@ -20,8 +21,12 @@
     "three": "0.188.0"
   },
   "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
     "@types/three": "0.188.0",
     "jsdom": "^24.1.3",
+    "meshoptimizer": "1.3.0",
     "playwright-core": "^1.49.1",
     "tsx": "^4.21.0",
     "typescript": "5.9.3",

@@ -8,6 +8,7 @@ import { createSettingsStore, createShellController, loadSettings, osDefaultSett
 import type { HudSettings, HudSnapshot } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
 import { readQualityFlags } from "./game/render/quality";
+import { probeWebGLContextLoss } from "./game/render/context-loss-probe";
 
 const app = document.getElementById("app");
 const canvas = document.getElementById("scene") as HTMLCanvasElement | null;
@@ -101,7 +102,9 @@ async function main(): Promise<void> {
     commands: controller.commands,
     clock,
   });
+  const hudMountStartedAt = performance.now();
   const hudHandle = await mountHudIfPresent(hudRoot, bridge);
+  const hudMountMs = performance.now() - hudMountStartedAt;
   if (hudHandle) {
     (window as unknown as { __towerrpgHud?: unknown }).__towerrpgHud = {
       // Closures keep the handle receiver and advance the shell's fake clock in fixture mode.
@@ -153,22 +156,74 @@ async function main(): Promise<void> {
     return;
   }
   overlay?.setAttribute("hidden", "");
-  (window as unknown as { __towerrpgBoot?: unknown }).__towerrpgBoot = {
+  const surface = result.surface;
+  const bootInfo: Record<string, unknown> = {
     renderer: result.renderer,
     tierId: result.quality.tierId,
     renderScale: result.quality.renderScale,
     firstPlayableMs: Math.round(result.firstPlayableMs),
+    bootFirstPlayableAtMs: Math.round(result.firstPlayableAtMs),
+    firstFrameAtMs: null,
+    firstPlayableAtMs: null,
+    firstFrameAfterAssetLoadMs: null,
     assetBytes: result.assetBytes,
     modelSummary: result.modelSummary,
     hudMounted: hudHandle !== null,
+    hudMountMs: Math.round(hudMountMs),
+    timings: result.timings,
+  };
+  (window as unknown as { __towerrpgBoot?: unknown }).__towerrpgBoot = bootInfo;
+  const readRenderFrame = (): number => {
+    const info = surface.renderer.info as { render?: { frame?: number } };
+    return typeof info.render?.frame === "number" ? info.render.frame : 0;
+  };
+  const getRendererInfo = () => {
+    const info = surface.renderer.info as {
+      render?: { calls?: number; triangles?: number; points?: number; lines?: number; frame?: number };
+      memory?: { geometries?: number; textures?: number };
+      programs?: unknown[];
+    };
+    return {
+      render: {
+        calls: info.render?.calls ?? 0,
+        triangles: info.render?.triangles ?? 0,
+        points: info.render?.points ?? 0,
+        lines: info.render?.lines ?? 0,
+        frame: info.render?.frame ?? 0,
+      },
+      memory: { geometries: info.memory?.geometries ?? 0, textures: info.memory?.textures ?? 0 },
+      programs: Array.isArray(info.programs) ? info.programs.length : null,
+    };
   };
   let previous = performance.now();
   let frames = 0;
+  let lastFrame = { frameMs: 0, drawCalls: 0, triangles: 0, atMs: 0 };
+  (window as unknown as { __towerrpgDiagnostics?: unknown }).__towerrpgDiagnostics = {
+    getBootInfo: () => bootInfo,
+    getRendererInfo,
+    getFrameStats: () => ({ frames, ...lastFrame }),
+    runContextLossTest: () =>
+      probeWebGLContextLoss({
+        canvas,
+        getRenderFrame: readRenderFrame,
+        readContextState: () => controller.snapshot().scene.context,
+        timeoutMs: 5000,
+      }),
+  };
   stopLoop = startRenderLoop(
     result,
-    () => {
+    (frameMs, drawCalls, triangles) => {
       frames += 1;
-      if (frames === 1) document.documentElement.dataset.ready = "true";
+      lastFrame = { frameMs, drawCalls, triangles, atMs: performance.now() };
+      if (frames === 1) {
+        document.documentElement.dataset.ready = "true";
+        const firstFrameAtMs = performance.now();
+        document.documentElement.dataset.firstFrameAt = String(Math.round(firstFrameAtMs));
+        const lastAsset = result.timings.assets[result.timings.assets.length - 1];
+        bootInfo.firstFrameAtMs = Math.round(firstFrameAtMs);
+        bootInfo.firstPlayableAtMs = Math.round(firstFrameAtMs);
+        bootInfo.firstFrameAfterAssetLoadMs = lastAsset ? Math.round(firstFrameAtMs - lastAsset.endedAt) : null;
+      }
     },
     () => {
       // Pause flags, a hidden tab, lost context and reduced motion stop the scene clock (obligations 3/5).
