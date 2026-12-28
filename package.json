@@ -18,7 +18,8 @@
     "spike:browser": "node scripts/spike-browser.mjs",
     "spike:glb": "node scripts/spike-glb.mjs",
     "test:hud": "node scripts/hud-check.mjs",
-    "verify:persistence": "node --import tsx scripts/check-save-persistence.mjs"
+    "verify:persistence": "node --import tsx scripts/check-save-persistence.mjs",
+    "test:a11y": "node scripts/a11y-audit.mjs"
   },
   "dependencies": {
     "three": "0.188.0"
@@ -29,6 +30,7 @@
     "@gltf-transform/functions": "4.5.1",
     "@types/node": "^20.19.43",
     "@types/three": "0.188.0",
+    "axe-core": "^4.14.1",
     "jsdom": "^24.1.3",
     "meshoptimizer": "1.3.0",
     "playwright-core": "^1.49.1",

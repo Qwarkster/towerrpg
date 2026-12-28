@@ -1,0 +1,1400 @@
+{
+  "generatedAt": "2026-12-28T23:37:50.877Z",
+  "axeVersion": "4.14.1",
+  "chromium": "131.0.6778.33",
+  "baseUrl": "http://127.0.0.1:5198",
+  "matrix": [
+    {
+      "label": "idle-combat@390x844",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": "scene-dark",
+      "forcedColors": false,
+      "reducedMotion": false,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    },
+    {
+      "label": "idle-combat@360x800",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "plate": "scene-dark",
+      "forcedColors": false,
+      "reducedMotion": false,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    },
+    {
+      "label": "idle-combat@320x568",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "plate": "scene-dark",
+      "forcedColors": false,
+      "reducedMotion": false,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    },
+    {
+      "label": "idle-combat@390x844 bright",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": "scene-bright",
+      "forcedColors": false,
+      "reducedMotion": false,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    },
+    {
+      "label": "idle-combat@390x844 forced-colors",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": "scene-dark",
+      "forcedColors": true,
+      "reducedMotion": false,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    },
+    {
+      "label": "idle-combat@390x844 reduced-motion",
+      "fixture": "idle-combat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "plate": "scene-dark",
+      "forcedColors": false,
+      "reducedMotion": true,
+      "violations": 1,
+      "seriousOrCritical": 4,
+      "documented": 0,
+      "other": 0,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": ".hud-floor-title",
+              "html": "<h1 class=\"hud-floor-title\" data-testid=\"hud-floor-title\">FLOOR 12 / 30</h1>"
+            },
+            {
+              "target": ".hud-direction-label",
+              "html": "<span class=\"hud-direction-label\">ASCENT</span>"
+            },
+            {
+              "target": ".hud-floor-sub",
+              "html": "<p class=\"hud-floor-sub\" data-testid=\"hud-floor-sub\">Ember Vault · Wave 3 of 5 · 68% to Floor 13</p>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">12,480</span>"
+            },
+            {
+              "target": ".hud-resource-gold > .hud-resource-copy > .hud-resource-sub",
+              "html": "<span class=\"hud-resource-sub\">+412/m</span>"
+            },
+            {
+              "target": ".hud-resource-embers > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">36</span>"
+            },
+            {
+              "target": ".hud-resource-gems > .hud-resource-copy > .hud-resource-value",
+              "html": "<span class=\"hud-resource-value\">85</span>"
+            },
+            {
+              "target": ".hud-enemy-name",
+              "html": "<span class=\"hud-enemy-name\" data-testid=\"hud-enemy-name\">Cinder Wraith</span>"
+            },
+            {
+              "target": ".hud-enemy-level",
+              "html": "<span class=\"hud-enemy-level\" data-testid=\"hud-enemy-level\">Lv 12</span>"
+            },
+            {
+              "target": ".hud-enemy-pct",
+              "html": "<span class=\"hud-enemy-pct\" data-testid=\"hud-enemy-pct\">42%</span>"
+            },
+            {
+              "target": ".hud-enemy-tags",
+              "html": "<p class=\"hud-enemy-tags\" data-testid=\"hud-enemy-tag\">Weak: Frost · Resists Ember</p>"
+            },
+            {
+              "target": "span[data-label=\"412\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">412</span>"
+            },
+            {
+              "target": "span[data-label=\"128\"] > .hud-floater-main",
+              "html": "<span class=\"hud-floater-main\">128</span>"
+            },
+            {
+              "target": ".hud-auto-label",
+              "html": "<span class=\"hud-auto-label\">AUTO-BATTLE ON</span>"
+            },
+            {
+              "target": ".hud-auto-yield",
+              "html": "<span class=\"hud-auto-yield\" data-testid=\"hud-auto-yield\">Idle yield: 412 gold/min</span>"
+            },
+            {
+              "target": ".hud-player-name",
+              "html": "<span class=\"hud-player-name\" data-testid=\"hud-player-name\">KAEL · EMBER WARDEN LV 14</span>"
+            },
+            {
+              "target": ".hud-shield-text",
+              "html": "<span class=\"hud-shield-text\">Shield 144</span>"
+            },
+            {
+              "target": ".hud-player-hp-text",
+              "html": "<span class=\"hud-player-hp-text\" data-testid=\"hud-player-hp-text\">1,840 / 2,400</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">1</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-cleave\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">CLEAVE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">2</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-ward\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">WARD</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">3</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-lance\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">LANCE</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-key[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-key\" aria-hidden=\"true\">ULT</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-copy[aria-hidden=\"true\"] > .hud-skill-name",
+              "html": "<span class=\"hud-skill-name\">INFERNO</span>"
+            },
+            {
+              "target": "button[data-testid=\"hud-skill-inferno\"] > .hud-skill-meta[aria-hidden=\"true\"]",
+              "html": "<span class=\"hud-skill-meta\" aria-hidden=\"true\">80%</span>"
+            },
+            {
+              "target": ".hud-strike-label",
+              "html": "<span class=\"hud-strike-label\">STRIKE</span>"
+            }
+          ]
+        }
+      ],
+      "classified": {
+        "serious": [
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-cleave\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-cleave\" data-skill=\"cleave\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"CLEAVE, key 1, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-ward\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-ward\" data-skill=\"ward\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"WARD, key 2, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-lance\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-lance\" data-skill=\"lance\" data-state=\"ready\" aria-disabled=\"false\" aria-label=\"LANCE, key 3, ready\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          },
+          {
+            "id": "label-content-name-mismatch",
+            "impact": "serious",
+            "help": "Elements must have their visible text as part of their accessible name",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+            "nodes": [
+              {
+                "target": "button[data-testid=\"hud-skill-inferno\"]",
+                "html": "<button type=\"button\" class=\"hud-skill\" data-testid=\"hud-skill-inferno\" data-skill=\"inferno\" data-state=\"charging\" aria-disabled=\"false\" aria-label=\"INFERNO ultimate, 80% charged, key ULT\">",
+                "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+              }
+            ]
+          }
+        ],
+        "documented": [],
+        "other": []
+      }
+    }
+  ],
+  "flows": [],
+  "findings": [
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@360x800",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@360x800",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@360x800",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@360x800",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@320x568",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@320x568",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@320x568",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@320x568",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 bright",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 bright",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 bright",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 bright",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 forced-colors",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 forced-colors",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 forced-colors",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 forced-colors",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 reduced-motion",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-cleave\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 reduced-motion",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-ward\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 reduced-motion",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-lance\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    },
+    {
+      "level": "serious/critical",
+      "scenario": "idle-combat@390x844 reduced-motion",
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "target": "button[data-testid=\"hud-skill-inferno\"]",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+    }
+  ],
+  "focusProbe": [],
+  "summary": {
+    "scans": 6,
+    "seriousOrCritical": 24,
+    "documented": 0,
+    "other": 0,
+    "incomplete": 6,
+    "allowlistHits": {}
+  }
+}
