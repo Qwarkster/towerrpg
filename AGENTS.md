@@ -21,7 +21,11 @@ npm run build
   sources (`node --import tsx --test test/*.test.mjs`). It is the PR gate.
 - `npm run build` runs `tsc --noEmit && vite build` and must produce `dist/`.
 - `npm run typecheck` runs `tsc --noEmit` alone.
-- Node 20+ is required by `engines`; `tsx`/`vite` are devDependencies.
+- `npm run test:hud` runs `scripts/hud-check.mjs`: headless Chromium (`playwright-core`)
+  against the Vite dev fixtures (`?fixture=<id>&plate=scene-dark|scene-bright`), writing
+  screenshots and `report.json` under `test/visual/latest/` (or `-- --out <dir>`). It needs
+  a local Chromium (`HUD_CHROMIUM` or the Playwright cache) and is not part of `npm test`.
+- Node 20+ is required by `engines`; `tsx`/`vite`/`jsdom`/`playwright-core` are devDependencies.
 
 ## Layout conventions
 
