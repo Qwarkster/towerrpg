@@ -1,0 +1,1431 @@
+{
+  "label": "desktop-meshopt",
+  "generatedAt": "2026-12-28T03:39:13.139Z",
+  "profile": {
+    "name": "desktop",
+    "description": "desktop viewport, DPR 1, no network or CPU throttling",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "deviceScaleFactor": 1,
+    "isMobile": false,
+    "hasTouch": false,
+    "network": null,
+    "cpuThrottle": 1
+  },
+  "asset": {
+    "key": "meshopt",
+    "file": "assets/hero_fighter_textured.meshopt.glb",
+    "description": "weld + meshopt (EXT_meshopt_compression, QUANTIZE) compressed copy built by scripts/optimize-asset.mjs",
+    "sizes": {
+      "path": "assets/hero_fighter_textured.meshopt.glb",
+      "bytes": 9094236,
+      "gzipBytes": 5631199,
+      "brotliBytes": 4220588
+    },
+    "glb": {
+      "bytes": 9094236,
+      "generator": "glTF-Transform v4.5.1",
+      "version": "2.0",
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "scenes": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "imageBytes": 423149,
+      "accessors": 4,
+      "vertices": 864594,
+      "triangles": 310710,
+      "animations": 0
+    }
+  },
+  "optionalOriginalAsset": {
+    "file": "assets/hero_fighter_textured.glb",
+    "sizes": {
+      "path": "assets/hero_fighter_textured.glb",
+      "bytes": 33981712,
+      "gzipBytes": 10476085,
+      "brotliBytes": 6959236
+    },
+    "glb": {
+      "bytes": 33981712,
+      "generator": "craft-mesh",
+      "version": "2.0",
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "scenes": 1,
+      "nodes": 2,
+      "meshes": 1,
+      "primitives": 1,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "imageBytes": 423149,
+      "accessors": 4,
+      "vertices": 932130,
+      "triangles": 310710,
+      "animations": 0
+    }
+  },
+  "bundle": {
+    "files": {
+      "engine": {
+        "path": "node_modules/playcanvas/build/playcanvas.min.mjs",
+        "bytes": 2982314,
+        "gzipBytes": 773183,
+        "brotliBytes": 602848
+      },
+      "app": {
+        "path": "public/main.js",
+        "bytes": 13382,
+        "gzipBytes": 4210,
+        "brotliBytes": 3708
+      },
+      "html": {
+        "path": "public/index.html",
+        "bytes": 1038,
+        "gzipBytes": 638,
+        "brotliBytes": 451
+      },
+      "meshoptDecoder": {
+        "path": "node_modules/meshoptimizer/meshopt_decoder.mjs",
+        "bytes": 29019,
+        "gzipBytes": 7675,
+        "brotliBytes": 6867
+      }
+    },
+    "initialJsWithoutDecoder": {
+      "bytes": 2995696,
+      "gzipBytes": 777393,
+      "brotliBytes": 606556
+    },
+    "initialJsWithMeshoptDecoder": {
+      "bytes": 3024715,
+      "gzipBytes": 785068,
+      "brotliBytes": 613423
+    }
+  },
+  "environment": {
+    "host": {
+      "platform": "linux",
+      "arch": "x64",
+      "release": "7.0.0-42-generic",
+      "cpuModel": "Intel(R) Core(TM) i5-4590 CPU @ 3.30GHz",
+      "cpuCount": 4,
+      "totalMemoryGb": 31.04,
+      "loadAverage": [
+        6.51,
+        6.82,
+        5.65
+      ],
+      "nodeVersion": "v18.19.1"
+    },
+    "browser": {
+      "name": "headless Chromium (Playwright chromium.launch headless)",
+      "executablePath": "/home/dave/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell",
+      "version": "131.0.6778.33"
+    },
+    "launchArgs": [
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "--ozone-platform=headless",
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader",
+      "--ignore-gpu-blocklist",
+      "--disable-background-timer-throttling",
+      "--disable-renderer-backgrounding",
+      "--disable-backgrounding-occluded-windows",
+      "--mute-audio"
+    ],
+    "note": "Headless Chromium uses ANGLE + SwiftShader software Vulkan rendering on this host; see webgl.renderer in each run and notes/SPIKE-ENGINE-PLAYCANVAS.md caveats.",
+    "framesRequested": 10
+  },
+  "runs": [
+    {
+      "asset": "meshopt",
+      "assetUrl": "/assets/hero_fighter_textured.meshopt.glb",
+      "framesMeasured": 10,
+      "warmupFrames": 10,
+      "warmupMs": 3000,
+      "timeline": {
+        "navigationToHtmlScriptMs": 21.3,
+        "navigationToModuleEvaluatedMs": 158.8,
+        "meshoptDecoderConfigured": true,
+        "appStartedAtMs": 223.2,
+        "appInitMs": 63.6,
+        "assetRequestStartAtMs": 223.2,
+        "assetLoadedAtMs": 578.4,
+        "instantiateAndFrameMs": 2.6,
+        "firstHeroFrameAtMs": 626.2,
+        "firstFrameAfterAssetLoadedMs": 47.8
+      },
+      "assetTiming": {
+        "requestStartAtMs": 223.2,
+        "loadedAtMs": 578.4,
+        "requestToLoadedMs": 355.2,
+        "resourceStartMs": 225.9,
+        "responseStartMs": 279,
+        "responseEndMs": 316.1,
+        "downloadMs": 90.2,
+        "firstByteMs": 53.1,
+        "parseInstantiateUploadMs": 262.3,
+        "transferSizeBytes": 9094536,
+        "encodedBodySizeBytes": 9094236,
+        "decodedBodySizeBytes": 9094236
+      },
+      "model": {
+        "instantiateMs": 2.6,
+        "renderComponents": 1,
+        "meshInstances": 1,
+        "bounds": {
+          "min": [
+            -61.003,
+            0,
+            -27.997
+          ],
+          "max": [
+            66.003,
+            209.104,
+            31.996
+          ],
+          "center": [
+            2.5,
+            104.552,
+            2
+          ],
+          "radius": 125.951,
+          "cameraPosition": [
+            193.758,
+            181.055,
+            349.742
+          ],
+          "cameraDistance": 404.174
+        },
+        "materials": [
+          "hero_fighter_textured.meshopt.glb/material/0"
+        ],
+        "textures": 3
+      },
+      "frameTime": {
+        "intervals": {
+          "samples": 10,
+          "meanMs": 316.3,
+          "medianMs": 279.1,
+          "p95Ms": 573.1,
+          "p99Ms": 573.1,
+          "minMs": 267.4,
+          "maxMs": 573.1,
+          "fpsFromMean": 3.16
+        },
+        "rawIntervalsMs": [
+          307.9,
+          334.7,
+          278.1,
+          270.9,
+          267.4,
+          280.1,
+          297.4,
+          276.9,
+          573.1,
+          276.5
+        ],
+        "renderTime": {
+          "samples": 10,
+          "meanMs": 0.64,
+          "medianMs": 0.6,
+          "p95Ms": 0.9,
+          "p99Ms": 0.9,
+          "minMs": 0.4,
+          "maxMs": 0.9,
+          "fpsFromMean": 1562.5
+        },
+        "frameMs": {
+          "samples": 10,
+          "meanMs": 316.65,
+          "medianMs": 283.3,
+          "p95Ms": 566.7,
+          "p99Ms": 566.7,
+          "minMs": 266.6,
+          "maxMs": 566.7,
+          "fpsFromMean": 3.16
+        },
+        "primitives": {
+          "samples": 10,
+          "meanMs": 0,
+          "medianMs": 0,
+          "p95Ms": 0,
+          "p99Ms": 0,
+          "minMs": 0,
+          "maxMs": 0,
+          "fpsFromMean": null
+        }
+      },
+      "firstFrameStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 0,
+          "ms": 183.3,
+          "renderTime": 1.3,
+          "updateTime": 0,
+          "cullTime": 0,
+          "sortTime": 0,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 1,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "finalStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 3,
+          "ms": 283.2,
+          "renderTime": 0.7,
+          "updateTime": 0,
+          "cullTime": 0,
+          "sortTime": 0,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 0,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "webgl": {
+        "context": "webgl2",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "maxTextureSize": 8192,
+        "maxRenderbufferSize": 8192,
+        "canvasBackingPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "canvasCssPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "window": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "devicePixelRatio": 1
+        },
+        "maxPixelRatio": 1
+      },
+      "resourceTiming": [
+        {
+          "path": "/main.js",
+          "initiatorType": "script",
+          "startTimeMs": 16.7,
+          "responseStartMs": 24.5,
+          "responseEndMs": 25.7,
+          "durationMs": 9,
+          "transferSizeBytes": 13682,
+          "encodedBodySizeBytes": 13382,
+          "decodedBodySizeBytes": 13382
+        },
+        {
+          "path": "/vendor/playcanvas.min.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 27.4,
+          "responseStartMs": 33,
+          "responseEndMs": 40,
+          "durationMs": 12.6,
+          "transferSizeBytes": 2982614,
+          "encodedBodySizeBytes": 2982314,
+          "decodedBodySizeBytes": 2982314
+        },
+        {
+          "path": "/assets/hero_fighter_textured.meshopt.glb",
+          "initiatorType": "xmlhttprequest",
+          "startTimeMs": 225.9,
+          "responseStartMs": 279,
+          "responseEndMs": 316.1,
+          "durationMs": 90.2,
+          "transferSizeBytes": 9094536,
+          "encodedBodySizeBytes": 9094236,
+          "decodedBodySizeBytes": 9094236
+        },
+        {
+          "path": "/vendor/meshopt_decoder.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 340.6,
+          "responseStartMs": 349.9,
+          "responseEndMs": 350.9,
+          "durationMs": 10.3,
+          "transferSizeBytes": 29319,
+          "encodedBodySizeBytes": 29019,
+          "decodedBodySizeBytes": 29019
+        }
+      ],
+      "engine": {
+        "version": "2.25.0"
+      },
+      "device": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+        "hardwareConcurrency": 4,
+        "deviceMemoryGb": 8,
+        "maxTouchPoints": 0
+      },
+      "runnerNavigationWallMs": 7326.06,
+      "browserVersion": "131.0.6778.33",
+      "consoleMessages": [],
+      "pageErrors": [],
+      "screenshot": {
+        "path": "results/desktop-meshopt-screenshot.png",
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "bytes": 116633,
+        "channelMeans": [
+          23.86,
+          25.74,
+          31.67
+        ],
+        "channelStdevs": [
+          50.19,
+          45.96,
+          31.88
+        ],
+        "backgroundRgb": [
+          10,
+          13,
+          23
+        ],
+        "foregroundFraction": 0.0814,
+        "nonBlank": true
+      },
+      "network": {
+        "serverRequests": [
+          {
+            "path": "/?asset=meshopt&frames=10",
+            "status": 200,
+            "bytes": 1038
+          },
+          {
+            "path": "/main.js",
+            "status": 200,
+            "bytes": 13382
+          },
+          {
+            "path": "/vendor/playcanvas.min.mjs",
+            "status": 200,
+            "bytes": 2982314
+          },
+          {
+            "path": "/assets/hero_fighter_textured.meshopt.glb",
+            "status": 200,
+            "bytes": 9094236
+          },
+          {
+            "path": "/vendor/meshopt_decoder.mjs",
+            "status": 200,
+            "bytes": 29019
+          }
+        ],
+        "serverTotalBytes": 12119989,
+        "resourceTransferBytes": 12120151,
+        "resourceDecodedBytes": 12118951
+      }
+    },
+    {
+      "asset": "meshopt",
+      "assetUrl": "/assets/hero_fighter_textured.meshopt.glb",
+      "framesMeasured": 10,
+      "warmupFrames": 10,
+      "warmupMs": 3000,
+      "timeline": {
+        "navigationToHtmlScriptMs": 11.9,
+        "navigationToModuleEvaluatedMs": 130.7,
+        "meshoptDecoderConfigured": true,
+        "appStartedAtMs": 190.1,
+        "appInitMs": 58.5,
+        "assetRequestStartAtMs": 190.2,
+        "assetLoadedAtMs": 450.3,
+        "instantiateAndFrameMs": 3.1,
+        "firstHeroFrameAtMs": 497.4,
+        "firstFrameAfterAssetLoadedMs": 47.1
+      },
+      "assetTiming": {
+        "requestStartAtMs": 190.2,
+        "loadedAtMs": 450.3,
+        "requestToLoadedMs": 260.1,
+        "resourceStartMs": 192.7,
+        "responseStartMs": 218,
+        "responseEndMs": 248.1,
+        "downloadMs": 55.4,
+        "firstByteMs": 25.3,
+        "parseInstantiateUploadMs": 202.2,
+        "transferSizeBytes": 9094536,
+        "encodedBodySizeBytes": 9094236,
+        "decodedBodySizeBytes": 9094236
+      },
+      "model": {
+        "instantiateMs": 3.1,
+        "renderComponents": 1,
+        "meshInstances": 1,
+        "bounds": {
+          "min": [
+            -61.003,
+            0,
+            -27.997
+          ],
+          "max": [
+            66.003,
+            209.104,
+            31.996
+          ],
+          "center": [
+            2.5,
+            104.552,
+            2
+          ],
+          "radius": 125.951,
+          "cameraPosition": [
+            193.758,
+            181.055,
+            349.742
+          ],
+          "cameraDistance": 404.174
+        },
+        "materials": [
+          "hero_fighter_textured.meshopt.glb/material/0"
+        ],
+        "textures": 3
+      },
+      "frameTime": {
+        "intervals": {
+          "samples": 10,
+          "meanMs": 404.21,
+          "medianMs": 354.25,
+          "p95Ms": 800.2,
+          "p99Ms": 800.2,
+          "minMs": 274.8,
+          "maxMs": 800.2,
+          "fpsFromMean": 2.47
+        },
+        "rawIntervalsMs": [
+          800.2,
+          524.3,
+          381.6,
+          398.4,
+          427.5,
+          312.4,
+          301.3,
+          294.7,
+          326.9,
+          274.8
+        ],
+        "renderTime": {
+          "samples": 10,
+          "meanMs": 1.68,
+          "medianMs": 1.2,
+          "p95Ms": 4.3,
+          "p99Ms": 4.3,
+          "minMs": 0.6,
+          "maxMs": 4.3,
+          "fpsFromMean": 595.24
+        },
+        "frameMs": {
+          "samples": 10,
+          "meanMs": 403.31,
+          "medianMs": 358.3,
+          "p95Ms": 799.9,
+          "p99Ms": 799.9,
+          "minMs": 266.6,
+          "maxMs": 799.9,
+          "fpsFromMean": 2.48
+        },
+        "primitives": {
+          "samples": 10,
+          "meanMs": 0,
+          "medianMs": 0,
+          "p95Ms": 0,
+          "p99Ms": 0,
+          "minMs": 0,
+          "maxMs": 0,
+          "fpsFromMean": null
+        }
+      },
+      "firstFrameStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 0,
+          "ms": 166.7,
+          "renderTime": 1,
+          "updateTime": 0,
+          "cullTime": 0.1,
+          "sortTime": 0,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 1,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "finalStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 3,
+          "ms": 266.6,
+          "renderTime": 4.3,
+          "updateTime": 0,
+          "cullTime": 0.2,
+          "sortTime": 0,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 0,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "webgl": {
+        "context": "webgl2",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "maxTextureSize": 8192,
+        "maxRenderbufferSize": 8192,
+        "canvasBackingPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "canvasCssPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "window": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "devicePixelRatio": 1
+        },
+        "maxPixelRatio": 1
+      },
+      "resourceTiming": [
+        {
+          "path": "/main.js",
+          "initiatorType": "script",
+          "startTimeMs": 7.2,
+          "responseStartMs": 11,
+          "responseEndMs": 12.5,
+          "durationMs": 5.3,
+          "transferSizeBytes": 13682,
+          "encodedBodySizeBytes": 13382,
+          "decodedBodySizeBytes": 13382
+        },
+        {
+          "path": "/vendor/playcanvas.min.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 14.6,
+          "responseStartMs": 18.3,
+          "responseEndMs": 26.6,
+          "durationMs": 12,
+          "transferSizeBytes": 2982614,
+          "encodedBodySizeBytes": 2982314,
+          "decodedBodySizeBytes": 2982314
+        },
+        {
+          "path": "/assets/hero_fighter_textured.meshopt.glb",
+          "initiatorType": "xmlhttprequest",
+          "startTimeMs": 192.7,
+          "responseStartMs": 218,
+          "responseEndMs": 248.1,
+          "durationMs": 55.4,
+          "transferSizeBytes": 9094536,
+          "encodedBodySizeBytes": 9094236,
+          "decodedBodySizeBytes": 9094236
+        },
+        {
+          "path": "/vendor/meshopt_decoder.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 264.3,
+          "responseStartMs": 271.1,
+          "responseEndMs": 275.7,
+          "durationMs": 11.4,
+          "transferSizeBytes": 29319,
+          "encodedBodySizeBytes": 29019,
+          "decodedBodySizeBytes": 29019
+        }
+      ],
+      "engine": {
+        "version": "2.25.0"
+      },
+      "device": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+        "hardwareConcurrency": 4,
+        "deviceMemoryGb": 8,
+        "maxTouchPoints": 0
+      },
+      "runnerNavigationWallMs": 7529.753,
+      "browserVersion": "131.0.6778.33",
+      "consoleMessages": [],
+      "pageErrors": [],
+      "screenshot": {
+        "path": "results/desktop-meshopt-screenshot.png",
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "bytes": 116645,
+        "channelMeans": [
+          23.87,
+          25.75,
+          31.68
+        ],
+        "channelStdevs": [
+          50.21,
+          45.99,
+          31.91
+        ],
+        "backgroundRgb": [
+          10,
+          13,
+          23
+        ],
+        "foregroundFraction": 0.0815,
+        "nonBlank": true
+      },
+      "network": {
+        "serverRequests": [
+          {
+            "path": "/?asset=meshopt&frames=10",
+            "status": 200,
+            "bytes": 1038
+          },
+          {
+            "path": "/main.js",
+            "status": 200,
+            "bytes": 13382
+          },
+          {
+            "path": "/vendor/playcanvas.min.mjs",
+            "status": 200,
+            "bytes": 2982314
+          },
+          {
+            "path": "/assets/hero_fighter_textured.meshopt.glb",
+            "status": 200,
+            "bytes": 9094236
+          },
+          {
+            "path": "/vendor/meshopt_decoder.mjs",
+            "status": 200,
+            "bytes": 29019
+          }
+        ],
+        "serverTotalBytes": 12119989,
+        "resourceTransferBytes": 12120151,
+        "resourceDecodedBytes": 12118951
+      }
+    },
+    {
+      "asset": "meshopt",
+      "assetUrl": "/assets/hero_fighter_textured.meshopt.glb",
+      "framesMeasured": 10,
+      "warmupFrames": 10,
+      "warmupMs": 3000,
+      "timeline": {
+        "navigationToHtmlScriptMs": 11.3,
+        "navigationToModuleEvaluatedMs": 159,
+        "meshoptDecoderConfigured": true,
+        "appStartedAtMs": 225,
+        "appInitMs": 65.1,
+        "assetRequestStartAtMs": 225,
+        "assetLoadedAtMs": 537,
+        "instantiateAndFrameMs": 2.5,
+        "firstHeroFrameAtMs": 581.1,
+        "firstFrameAfterAssetLoadedMs": 44.1
+      },
+      "assetTiming": {
+        "requestStartAtMs": 225,
+        "loadedAtMs": 537,
+        "requestToLoadedMs": 312,
+        "resourceStartMs": 227.3,
+        "responseStartMs": 251.2,
+        "responseEndMs": 310.8,
+        "downloadMs": 83.5,
+        "firstByteMs": 23.9,
+        "parseInstantiateUploadMs": 226.2,
+        "transferSizeBytes": 9094536,
+        "encodedBodySizeBytes": 9094236,
+        "decodedBodySizeBytes": 9094236
+      },
+      "model": {
+        "instantiateMs": 2.5,
+        "renderComponents": 1,
+        "meshInstances": 1,
+        "bounds": {
+          "min": [
+            -61.003,
+            0,
+            -27.997
+          ],
+          "max": [
+            66.003,
+            209.104,
+            31.996
+          ],
+          "center": [
+            2.5,
+            104.552,
+            2
+          ],
+          "radius": 125.951,
+          "cameraPosition": [
+            193.758,
+            181.055,
+            349.742
+          ],
+          "cameraDistance": 404.174
+        },
+        "materials": [
+          "hero_fighter_textured.meshopt.glb/material/0"
+        ],
+        "textures": 3
+      },
+      "frameTime": {
+        "intervals": {
+          "samples": 10,
+          "meanMs": 273.37,
+          "medianMs": 270.35,
+          "p95Ms": 533.7,
+          "p99Ms": 533.7,
+          "minMs": 17.6,
+          "maxMs": 533.7,
+          "fpsFromMean": 3.66
+        },
+        "rawIntervalsMs": [
+          270.1,
+          291.3,
+          267.7,
+          271,
+          270.1,
+          270.3,
+          270.4,
+          271.5,
+          533.7,
+          17.6
+        ],
+        "renderTime": {
+          "samples": 10,
+          "meanMs": 1.17,
+          "medianMs": 1.2,
+          "p95Ms": 1.7,
+          "p99Ms": 1.7,
+          "minMs": 0.6,
+          "maxMs": 1.7,
+          "fpsFromMean": 854.7
+        },
+        "frameMs": {
+          "samples": 10,
+          "meanMs": 273.33,
+          "medianMs": 266.7,
+          "p95Ms": 550,
+          "p99Ms": 550,
+          "minMs": 16.7,
+          "maxMs": 550,
+          "fpsFromMean": 3.66
+        },
+        "primitives": {
+          "samples": 10,
+          "meanMs": 0,
+          "medianMs": 0,
+          "p95Ms": 0,
+          "p99Ms": 0,
+          "minMs": 0,
+          "maxMs": 0,
+          "fpsFromMean": null
+        }
+      },
+      "firstFrameStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 0,
+          "ms": 166.6,
+          "renderTime": 1,
+          "updateTime": 0.1,
+          "cullTime": 0.1,
+          "sortTime": 0.1,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 1,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "finalStats": {
+        "drawCallCount": 1,
+        "drawCalls": {
+          "total": 1,
+          "forward": 1,
+          "depth": 0,
+          "shadow": 0,
+          "immediate": 0,
+          "misc": 0,
+          "skinned": 0,
+          "instanced": 0
+        },
+        "frame": {
+          "fps": 3,
+          "ms": 16.7,
+          "renderTime": 1.2,
+          "updateTime": 0,
+          "cullTime": 0.1,
+          "sortTime": 0,
+          "primitives": 0,
+          "materials": 1,
+          "shaders": 0,
+          "cameras": 1,
+          "shadowMapUpdates": 0
+        },
+        "vram": {
+          "totalUsed": 25256924,
+          "geom": 21020444,
+          "buffers": 1168,
+          "tex": 4235312,
+          "texAsset": 4194300
+        }
+      },
+      "webgl": {
+        "context": "webgl2",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguageVersion": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "maxTextureSize": 8192,
+        "maxRenderbufferSize": 8192,
+        "canvasBackingPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "canvasCssPixels": {
+          "width": 1280,
+          "height": 720
+        },
+        "window": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "devicePixelRatio": 1
+        },
+        "maxPixelRatio": 1
+      },
+      "resourceTiming": [
+        {
+          "path": "/main.js",
+          "initiatorType": "script",
+          "startTimeMs": 7.6,
+          "responseStartMs": 11.5,
+          "responseEndMs": 12.7,
+          "durationMs": 5.1,
+          "transferSizeBytes": 13682,
+          "encodedBodySizeBytes": 13382,
+          "decodedBodySizeBytes": 13382
+        },
+        {
+          "path": "/vendor/playcanvas.min.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 14.6,
+          "responseStartMs": 20,
+          "responseEndMs": 39,
+          "durationMs": 24.4,
+          "transferSizeBytes": 2982614,
+          "encodedBodySizeBytes": 2982314,
+          "decodedBodySizeBytes": 2982314
+        },
+        {
+          "path": "/assets/hero_fighter_textured.meshopt.glb",
+          "initiatorType": "xmlhttprequest",
+          "startTimeMs": 227.3,
+          "responseStartMs": 251.2,
+          "responseEndMs": 310.8,
+          "durationMs": 83.5,
+          "transferSizeBytes": 9094536,
+          "encodedBodySizeBytes": 9094236,
+          "decodedBodySizeBytes": 9094236
+        },
+        {
+          "path": "/vendor/meshopt_decoder.mjs",
+          "initiatorType": "script",
+          "startTimeMs": 333,
+          "responseStartMs": 341.9,
+          "responseEndMs": 345.4,
+          "durationMs": 12.4,
+          "transferSizeBytes": 29319,
+          "encodedBodySizeBytes": 29019,
+          "decodedBodySizeBytes": 29019
+        }
+      ],
+      "engine": {
+        "version": "2.25.0"
+      },
+      "device": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36",
+        "hardwareConcurrency": 4,
+        "deviceMemoryGb": 8,
+        "maxTouchPoints": 0
+      },
+      "runnerNavigationWallMs": 7081.568,
+      "browserVersion": "131.0.6778.33",
+      "consoleMessages": [],
+      "pageErrors": [],
+      "screenshot": {
+        "path": "results/desktop-meshopt-screenshot.png",
+        "width": 1280,
+        "height": 720,
+        "format": "png",
+        "bytes": 116747,
+        "channelMeans": [
+          23.87,
+          25.75,
+          31.67
+        ],
+        "channelStdevs": [
+          50.2,
+          45.98,
+          31.9
+        ],
+        "backgroundRgb": [
+          10,
+          13,
+          23
+        ],
+        "foregroundFraction": 0.0815,
+        "nonBlank": true
+      },
+      "network": {
+        "serverRequests": [
+          {
+            "path": "/?asset=meshopt&frames=10",
+            "status": 200,
+            "bytes": 1038
+          },
+          {
+            "path": "/main.js",
+            "status": 200,
+            "bytes": 13382
+          },
+          {
+            "path": "/vendor/playcanvas.min.mjs",
+            "status": 200,
+            "bytes": 2982314
+          },
+          {
+            "path": "/assets/hero_fighter_textured.meshopt.glb",
+            "status": 200,
+            "bytes": 9094236
+          },
+          {
+            "path": "/vendor/meshopt_decoder.mjs",
+            "status": 200,
+            "bytes": 29019
+          }
+        ],
+        "serverTotalBytes": 12119989,
+        "resourceTransferBytes": 12120151,
+        "resourceDecodedBytes": 12118951
+      }
+    }
+  ],
+  "summary": {
+    "timeline.navigationToHtmlScriptMs": {
+      "median": 11.9,
+      "min": 11.3,
+      "max": 21.3,
+      "values": [
+        21.3,
+        11.9,
+        11.3
+      ]
+    },
+    "timeline.navigationToModuleEvaluatedMs": {
+      "median": 158.8,
+      "min": 130.7,
+      "max": 159,
+      "values": [
+        158.8,
+        130.7,
+        159
+      ]
+    },
+    "timeline.appInitMs": {
+      "median": 63.6,
+      "min": 58.5,
+      "max": 65.1,
+      "values": [
+        63.6,
+        58.5,
+        65.1
+      ]
+    },
+    "timeline.appStartedAtMs": {
+      "median": 223.2,
+      "min": 190.1,
+      "max": 225,
+      "values": [
+        223.2,
+        190.1,
+        225
+      ]
+    },
+    "timeline.assetRequestStartAtMs": {
+      "median": 223.2,
+      "min": 190.2,
+      "max": 225,
+      "values": [
+        223.2,
+        190.2,
+        225
+      ]
+    },
+    "timeline.assetLoadedAtMs": {
+      "median": 537,
+      "min": 450.3,
+      "max": 578.4,
+      "values": [
+        578.4,
+        450.3,
+        537
+      ]
+    },
+    "timeline.firstHeroFrameAtMs": {
+      "median": 581.1,
+      "min": 497.4,
+      "max": 626.2,
+      "values": [
+        626.2,
+        497.4,
+        581.1
+      ]
+    },
+    "timeline.firstFrameAfterAssetLoadedMs": {
+      "median": 47.1,
+      "min": 44.1,
+      "max": 47.8,
+      "values": [
+        47.8,
+        47.1,
+        44.1
+      ]
+    },
+    "timeline.instantiateAndFrameMs": {
+      "median": 2.6,
+      "min": 2.5,
+      "max": 3.1,
+      "values": [
+        2.6,
+        3.1,
+        2.5
+      ]
+    },
+    "assetTiming.firstByteMs": {
+      "median": 25.3,
+      "min": 23.9,
+      "max": 53.1,
+      "values": [
+        53.1,
+        25.3,
+        23.9
+      ]
+    },
+    "assetTiming.responseEndMs": {
+      "median": 310.8,
+      "min": 248.1,
+      "max": 316.1,
+      "values": [
+        316.1,
+        248.1,
+        310.8
+      ]
+    },
+    "assetTiming.downloadMs": {
+      "median": 83.5,
+      "min": 55.4,
+      "max": 90.2,
+      "values": [
+        90.2,
+        55.4,
+        83.5
+      ]
+    },
+    "assetTiming.parseInstantiateUploadMs": {
+      "median": 226.2,
+      "min": 202.2,
+      "max": 262.3,
+      "values": [
+        262.3,
+        202.2,
+        226.2
+      ]
+    },
+    "assetTiming.requestToLoadedMs": {
+      "median": 312,
+      "min": 260.1,
+      "max": 355.2,
+      "values": [
+        355.2,
+        260.1,
+        312
+      ]
+    },
+    "frameTime.intervals.meanMs": {
+      "median": 316.3,
+      "min": 273.37,
+      "max": 404.21,
+      "values": [
+        316.3,
+        404.21,
+        273.37
+      ]
+    },
+    "frameTime.intervals.medianMs": {
+      "median": 279.1,
+      "min": 270.35,
+      "max": 354.25,
+      "values": [
+        279.1,
+        354.25,
+        270.35
+      ]
+    },
+    "frameTime.intervals.p95Ms": {
+      "median": 573.1,
+      "min": 533.7,
+      "max": 800.2,
+      "values": [
+        573.1,
+        800.2,
+        533.7
+      ]
+    },
+    "frameTime.intervals.minMs": {
+      "median": 267.4,
+      "min": 17.6,
+      "max": 274.8,
+      "values": [
+        267.4,
+        274.8,
+        17.6
+      ]
+    },
+    "frameTime.intervals.maxMs": {
+      "median": 573.1,
+      "min": 533.7,
+      "max": 800.2,
+      "values": [
+        573.1,
+        800.2,
+        533.7
+      ]
+    },
+    "frameTime.intervals.fpsFromMean": {
+      "median": 3.16,
+      "min": 2.47,
+      "max": 3.66,
+      "values": [
+        3.16,
+        2.47,
+        3.66
+      ]
+    },
+    "frameTime.renderTime.medianMs": {
+      "median": 1.2,
+      "min": 0.6,
+      "max": 1.2,
+      "values": [
+        0.6,
+        1.2,
+        1.2
+      ]
+    },
+    "frameTime.renderTime.p95Ms": {
+      "median": 1.7,
+      "min": 0.9,
+      "max": 4.3,
+      "values": [
+        0.9,
+        4.3,
+        1.7
+      ]
+    },
+    "frameTime.renderTime.meanMs": {
+      "median": 1.17,
+      "min": 0.64,
+      "max": 1.68,
+      "values": [
+        0.64,
+        1.68,
+        1.17
+      ]
+    },
+    "frameTime.frameMs.medianMs": {
+      "median": 283.3,
+      "min": 266.7,
+      "max": 358.3,
+      "values": [
+        283.3,
+        358.3,
+        266.7
+      ]
+    },
+    "finalStats.drawCallCount": {
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    "finalStats.drawCalls.total": {
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    "finalStats.drawCalls.forward": {
+      "median": 1,
+      "min": 1,
+      "max": 1,
+      "values": [
+        1,
+        1,
+        1
+      ]
+    },
+    "finalStats.frame.primitives": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "finalStats.vram.geom": {
+      "median": 21020444,
+      "min": 21020444,
+      "max": 21020444,
+      "values": [
+        21020444,
+        21020444,
+        21020444
+      ]
+    },
+    "finalStats.vram.buffers": {
+      "median": 1168,
+      "min": 1168,
+      "max": 1168,
+      "values": [
+        1168,
+        1168,
+        1168
+      ]
+    }
+  }
+}

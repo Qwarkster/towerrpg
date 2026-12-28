@@ -1,0 +1,29 @@
+{
+  "name": "towerrpg-playcanvas-spike",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated PlayCanvas engine spike for TowerRPG Phase 1 (own dependencies; excluded from the root app and tests).",
+  "license": "UNLICENSED",
+  "scripts": {
+    "serve": "node scripts/server.mjs",
+    "prepare-asset": "node scripts/prepare-asset.mjs",
+    "optimize-asset": "node scripts/optimize-asset.mjs",
+    "spike": "node scripts/run-spike.mjs",
+    "spike:desktop": "node scripts/run-spike.mjs --profile desktop --asset meshopt",
+    "spike:mobile-4g": "node scripts/run-spike.mjs --profile mobile-4g --asset meshopt"
+  },
+  "dependencies": {
+    "playcanvas": "2.25.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.3.0",
+    "playwright-core": "1.49.0",
+    "sharp": "0.33.5"
+  },
+  "overrides": {
+    "sharp": "0.33.5"
+  }
+}
