@@ -2,6 +2,7 @@ import { BUDGETS, checkDownloadBudget, checkDrawCallBudget, checkFrameBudget, ch
 import { loadGltf, summarizeGltf } from "../game/gltf/load-gltf";
 import { createRenderSurface } from "../game/render/renderer";
 import { readQualityFlags } from "../game/render/quality";
+import { probeWebGLContextLoss } from "../game/render/context-loss-probe";
 import { createStage } from "../game/render/scene";
 import { summarizeFrames, type FrameSample } from "../game/spike/metrics";
 import * as THREE from "three";
@@ -15,7 +16,7 @@ const write = (text: string) => {
 
 async function run(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
-  const assetUrl = params.get("asset") ?? "./assets/hero_fighter_textured.glb";
+  const assetUrl = params.get("asset") ?? "/assets/hero_fighter.lod0.meshopt.glb";
   const durationMs = Number(params.get("durationMs") ?? "4000");
   const flags = readQualityFlags(window.location.search, window.devicePixelRatio || 1);
   const surface = await createRenderSurface(canvas, flags, window.innerWidth, window.innerHeight);
@@ -26,12 +27,27 @@ async function run(): Promise<void> {
   const modelSummary = summarizeGltf(loaded.gltf);
   stage.addModel(loaded.gltf);
   const assetBytes = loaded.bytes;
+  const readRenderFrame = (): number => {
+    const info = surface.renderer.info as { render?: { frame?: number } };
+    return typeof info.render?.frame === "number" ? info.render.frame : 0;
+  };
+  (window as unknown as { __spikeDiagnostics?: unknown }).__spikeDiagnostics = {
+    runContextLossTest: () =>
+      probeWebGLContextLoss({
+        canvas,
+        getRenderFrame: readRenderFrame,
+        triggerRender: () => surface.render(stage.scene, stage.camera),
+        timeoutMs: 5000,
+      }),
+  };
 
   const samples: FrameSample[] = [];
   const windowStart = performance.now();
   let previous = windowStart;
+  const firstFrameMark: { at: number | null } = { at: null };
   await new Promise<void>((resolve) => {
     const tick = (now: number) => {
+      if (firstFrameMark.at === null) firstFrameMark.at = performance.now();
       const frameMs = now - previous;
       previous = now;
       stage.update(now);
@@ -58,9 +74,24 @@ async function run(): Promise<void> {
     assetMiB: Number((assetBytes / 1024 / 1024).toFixed(2)),
     loadMs: Number(loaded.loadMs.toFixed(1)),
     firstPlayableMs: Number(firstPlayableMs.toFixed(1)),
+    firstPlayableAtMs: (() => { const at = firstFrameMark.at; return at === null ? null : Number(at.toFixed(1)); })(),
+    assetLoad: { startedAt: Number(loaded.startedAt.toFixed(1)), endedAt: Number(loaded.endedAt.toFixed(1)), loadMs: Number(loaded.loadMs.toFixed(1)) },
     firstPlayableBudget: checkLoadBudget(firstPlayableMs),
     downloadBudget: checkDownloadBudget(assetBytes, "before-first-combat"),
     model: modelSummary,
+    rendererInfo: {
+      render: {
+        calls: surface.renderer.info.render.calls ?? 0,
+        triangles: surface.renderer.info.render.triangles ?? 0,
+        points: surface.renderer.info.render.points ?? 0,
+        lines: surface.renderer.info.render.lines ?? 0,
+        frame: readRenderFrame(),
+      },
+      memory: {
+        geometries: surface.renderer.info.memory.geometries ?? 0,
+        textures: surface.renderer.info.memory.textures ?? 0,
+      },
+    },
     frames: {
       samples: frames.samples,
       p50Ms: Number(frames.p50.toFixed(2)),

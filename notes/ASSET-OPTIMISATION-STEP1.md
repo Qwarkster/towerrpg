@@ -26,7 +26,8 @@ first-playable measurement, still unverified).
   per-view metrics: `agents/generalist/artifacts/towerrpg-a5-step1/qa/`; per-asset build
   reports: `agents/generalist/artifacts/towerrpg-a5-step1/reports/`.
 
-Source: `public/assets/hero_fighter_textured.glb`, sha256
+Source: `assets/source/hero_fighter_textured.glb` (moved out of `public/` by Step 2; not
+shipped at runtime), sha256
 `7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3` (33,981,712 B;
 310,710 triangles; 932,130 unindexed vertices; 3×512×512 PNG = 423,149 B).
 
@@ -107,15 +108,15 @@ headless SwiftShader visual proxy, not physical-device/performance evidence.
 
 ```bash
 # Tooling (Node 20.20.2 required; host /usr/bin/node is 18.19.1)
-npx --yes node@20 --version   # v20.20.2
-npm install --no-save --package-lock=false \
-  @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 \
-  @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0
-node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb \
+# With Node 20 on PATH, the Step 2 wrapper rebuilds all three LODs from assets/source
+# and verifies the manifest byte-for-byte:
+npm run assets:build
+# Equivalent direct invocations:
+node scripts/assets/build-hero-lods.mjs assets/source/hero_fighter_textured.glb \
   public/assets/hero_fighter.lod0.meshopt.glb 78000 --normal=crease --angle=60 --uvweight=0.05 --level=high
-node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb \
+node scripts/assets/build-hero-lods.mjs assets/source/hero_fighter_textured.glb \
   public/assets/hero_fighter.lod1.meshopt.glb 31500 --normal=crease --angle=60 --uvweight=0.05 --level=high
-node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb \
+node scripts/assets/build-hero-lods.mjs assets/source/hero_fighter_textured.glb \
   public/assets/hero_fighter.lod2.meshopt.glb 15000 --normal=crease --angle=60 --uvweight=0.05 --level=high
 gzip -9 -c public/assets/hero_fighter.lod0.meshopt.glb | wc -c   # 774220
 node scripts/assets/verify-manifest.mjs   # A5 manifest verified: 3 LODs, 2048476 B raw total, all ceilings pass
@@ -127,10 +128,10 @@ outputs live at `agents/generalist/work/towerrpg-a5/tools/qa-render.mjs` and
 
 ## Notes and caveats
 
-- `notes/ASSET-OPTIMISATION.md` and the 34 MB `public/assets/hero_fighter_textured.glb`
-  are left untouched: runtime should point at the LOD0 derivative when implementer wires
-  Step 2, and removing the 34 MB copy (and the 9.09 MB PlayCanvas copy) remains an
-  optional separate cleanup PR per the approved binary policy.
+- `notes/ASSET-OPTIMISATION.md` is left untouched as the approved plan. Step 2 moved the
+  34 MB authoring source to `assets/source/hero_fighter_textured.glb` (manifest
+  `source.path` updated; not shipped from `public/`) and wired runtime to the LOD0
+  derivative. The 9.09 MB PlayCanvas spike copy remains untouched (optional cleanup).
 - `gltf-transform` 4.5.1 CLI/wasm requires Node ≥20; the host `/usr/bin/node` v18.19.1
   fails on `import ... with { type: 'json' }` in sharp. Use Node 20.20.2 for authoring.
 - `prune()` defaults to `keepSolidTextures: false` and silently drops the near-constant

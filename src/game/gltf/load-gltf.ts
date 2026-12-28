@@ -1,11 +1,14 @@
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 
 export interface LoadedGltf {
   readonly gltf: GLTF;
   readonly bytes: number;
   readonly loadMs: number;
   readonly url: string;
+  readonly startedAt: number;
+  readonly endedAt: number;
 }
 
 export interface LoadGltfOptions {
@@ -17,11 +20,14 @@ export interface LoadGltfOptions {
 export async function loadGltf(url: string, options: LoadGltfOptions = {}): Promise<LoadedGltf> {
   const started = performance.now();
   const loader = new GLTFLoader();
+  // Self-hosted r188 decoder bundled by Vite; required for EXT_meshopt_compression + KHR_mesh_quantization assets.
+  loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url, options.onProgress ? (event) => options.onProgress?.(event.loaded, event.total) : undefined);
-  const loadMs = performance.now() - started;
+  const endedAt = performance.now();
+  const loadMs = endedAt - started;
   const bytes = responseBytes(url);
   if (options.maxTextureSize) clampTextureSize(gltf.scene, options.maxTextureSize);
-  return { gltf, bytes, loadMs, url };
+  return { gltf, bytes, loadMs, url, startedAt: started, endedAt };
 }
 
 function responseBytes(url: string): number {

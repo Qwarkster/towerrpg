@@ -5,5 +5,5 @@ export interface StageAsset {
 }
 
 export const STAGE_ASSETS: readonly StageAsset[] = [
-  { url: "./assets/hero_fighter_textured.glb", role: "hero", label: "Aurelian Vanguard (textured hero)" },
+  { url: "./assets/hero_fighter.lod0.meshopt.glb", role: "hero", label: "Aurelian Vanguard (LOD0 meshopt hero)" },
 ];

@@ -7,12 +7,33 @@ import { STAGE_ASSETS, type StageAsset } from "./assets";
 import { stagePose, type StagePose } from "./stage-pose";
 import * as THREE from "three";
 
+export interface AssetLoadTiming {
+  readonly url: string;
+  readonly bytes: number;
+  readonly loadMs: number;
+  readonly startedAt: number;
+  readonly endedAt: number;
+}
+
+export interface BootTimings {
+  readonly bootStartedAt: number;
+  readonly surfaceReadyAt: number | null;
+  readonly assetsLoadStartedAt: number | null;
+  readonly assetsLoadEndedAt: number | null;
+  readonly assetsLoadMs: number | null;
+  readonly bootCompletedAt: number;
+  readonly bootDurationMs: number;
+  readonly assets: readonly AssetLoadTiming[];
+}
+
 export interface BootResult {
   readonly quality: QualityFlags;
   readonly renderer: "webgl2" | "webgpu" | "fallback";
   readonly assetsLoaded: string[];
   readonly assetBytes: number;
   readonly firstPlayableMs: number;
+  readonly firstPlayableAtMs: number;
+  readonly timings: BootTimings;
   readonly modelSummary: ReturnType<typeof summarizeGltf> | null;
   readonly surface: RenderSurface | null;
   readonly stage: ReturnType<typeof createStage> | null;
@@ -90,17 +111,39 @@ export async function bootApp(options: BootOptions): Promise<BootResult> {
   const quality = readQualityFlags(options.search ?? window.location.search, options.dpr ?? window.devicePixelRatio ?? 1);
   const assets = options.assets ?? STAGE_ASSETS;
   if (!hasWebGL2Support()) {
-    return { quality, renderer: "fallback", assetsLoaded: [], assetBytes: 0, firstPlayableMs: performance.now() - started, modelSummary: null, surface: null, stage: null, pose, fallbackReason: "WebGL2 is unavailable in this browser", contextLostHandlers: null };
+    const completedAt = performance.now();
+    return {
+      quality,
+      renderer: "fallback",
+      assetsLoaded: [],
+      assetBytes: 0,
+      firstPlayableMs: completedAt - started,
+      firstPlayableAtMs: completedAt,
+      timings: { bootStartedAt: started, surfaceReadyAt: null, assetsLoadStartedAt: null, assetsLoadEndedAt: null, assetsLoadMs: null, bootCompletedAt: completedAt, bootDurationMs: completedAt - started, assets: [] },
+      modelSummary: null,
+      surface: null,
+      stage: null,
+      pose,
+      fallbackReason: "WebGL2 is unavailable in this browser",
+      contextLostHandlers: null,
+    };
   }
   const surface = await createRenderSurface(options.canvas, quality, options.canvas.clientWidth || window.innerWidth, options.canvas.clientHeight || window.innerHeight);
+  const surfaceReadyAt = performance.now();
   const contextLostHandlers = options.onContextChange ? watchContextLoss(options.canvas, options.onContextChange) : null;
   const stage = createStage(new THREE.Scene());
   stage.applyPose(pose);
   const loaded: string[] = [];
+  const assetTimings: AssetLoadTiming[] = [];
+  let assetsLoadStartedAt: number | null = null;
+  let assetsLoadEndedAt: number | null = null;
   let assetBytes = 0;
   let modelSummary: ReturnType<typeof summarizeGltf> | null = null;
   for (const asset of assets) {
     const result = await loadGltf(asset.url, { onProgress: (loadedBytes, total) => options.onAssetProgress?.(loadedBytes, total, asset.url) });
+    if (assetsLoadStartedAt === null) assetsLoadStartedAt = result.startedAt;
+    assetsLoadEndedAt = result.endedAt;
+    assetTimings.push({ url: result.url, bytes: result.bytes, loadMs: result.loadMs, startedAt: result.startedAt, endedAt: result.endedAt });
     assetBytes += result.bytes;
     loaded.push(asset.url);
     if (asset.role === "hero" && !modelSummary) {
@@ -111,8 +154,20 @@ export async function bootApp(options: BootOptions): Promise<BootResult> {
     }
   }
   surface.resize(window.innerWidth, window.innerHeight);
-  const firstPlayableMs = performance.now() - started;
-  return { quality, renderer: surface.kind, assetsLoaded: loaded, assetBytes, firstPlayableMs, modelSummary, surface, stage, pose, fallbackReason: null, contextLostHandlers };
+  const bootCompletedAt = performance.now();
+  const firstPlayableMs = bootCompletedAt - started;
+  const assetsLoadMs = assetsLoadStartedAt !== null && assetsLoadEndedAt !== null ? assetsLoadEndedAt - assetsLoadStartedAt : null;
+  const timings: BootTimings = {
+    bootStartedAt: started,
+    surfaceReadyAt,
+    assetsLoadStartedAt,
+    assetsLoadEndedAt,
+    assetsLoadMs,
+    bootCompletedAt,
+    bootDurationMs: firstPlayableMs,
+    assets: assetTimings,
+  };
+  return { quality, renderer: surface.kind, assetsLoaded: loaded, assetBytes, firstPlayableMs, firstPlayableAtMs: bootCompletedAt, timings, modelSummary, surface, stage, pose, fallbackReason: null, contextLostHandlers };
 }
 
 export function startRenderLoop(

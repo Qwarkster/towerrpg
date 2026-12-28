@@ -101,6 +101,39 @@ profile is only a proxy and is marked unverified until measured on hardware.
 - Phase 2 should vendor optimised derivatives (not the 34 MB source) and an
   `assets/manifest` with sha256/tool/command per the proposal §2.7.
 
+## Update 2026-12-28 — A5 asset pipeline + headless WebGL2 harness (Steps 2-3)
+
+- Production derivatives are the landed Step 1 meshopt LODs
+  (`public/assets/hero_fighter.lod{0,1,2}.meshopt.glb`; LOD0 78,000 tris / 46,073 verts /
+  886,476 B raw / 774,220 B gzip -9, LOD1 31,500 / 19,380 / 629,040 / 585,027, LOD2
+  15,000 / 9,728 / 532,960 / 510,835; total 2,048,476 B raw / 1,870,082 B gzip -9) with
+  `public/assets/manifest.json` (`towerrpg.asset-manifest/v1`). The authoritative
+  deterministic builder is `scripts/assets/build-hero-lods.mjs`; `npm run assets:build`
+  (`scripts/build-assets.mjs`) rebuilds byte-identically and verifies the manifest via
+  `scripts/assets/verify-manifest.mjs`. `test/assets-gate.test.mjs` validates the landed
+  schema/provenance, hashes, LOD triangle/vertex and raw/gzip ceilings,
+  `EXT_meshopt_compression` + `KHR_mesh_quantization`, 3 source PNGs byte-identical,
+  the self-hosted `three@0.188.0` MeshoptDecoder match, public/assets isolation and
+  payload totals. The 34 MB authoring source moved to
+  `assets/source/hero_fighter_textured.glb` and is not shipped from `public/`.
+- `src/game/gltf/load-gltf.ts` wires `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` and
+  the stage now loads `./assets/hero_fighter.lod0.meshopt.glb`.
+- The headless WebGL2 hang recorded above is **fixed** for the home host by launching
+  Chromium with `--ozone-platform=headless --use-gl=angle --use-angle=swiftshader
+  --enable-unsafe-swiftshader --ignore-gpu-blocklist` and stripping
+  `DISPLAY`/`WAYLAND_DISPLAY`; `scripts/spike-browser.mjs` now serves production
+  gzip/brotli, supports `--profile reference-4g` (canonical 9 Mbps/40 ms/4x CPU) and
+  `--throttle` (stress 1.6 Mbps/150 ms/4x CPU), cold + warm runs, WEBGL_lose_context
+  injection, JS heap capture and JSON+screenshot evidence.
+  See `docs/ASSET-PIPELINE.md` and `spike/three-test/results/*-three-r188.json`
+  (refreshed against the landed Step 1 LODs, commit `02afe42`): reference-4g cold
+  first-playable median 2,013 ms (min 1,855 / max 2,046), first-playable payload
+  1,064,534 B brotli (LOD0 asset 742,144 B brotli / 886,476 B raw); stress-4g cold
+  median 6,380 ms, warm 1,183 ms. `renderer.info` records 13–19 calls /
+  78,518–78,654 tris / 4 textures depending on enemy-placeholder visibility at capture
+  (hero 78,000 tris + crypt environment 518 tris + enemy 136 tris). Headless SwiftShader
+  numbers remain provisional until physical devices are available.
+
 ## Notes / limitations
 
 - `npm test` needs `tsx` (devDependency) to load `.ts` sources with `node:test`; Node 20+

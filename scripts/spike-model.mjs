@@ -2,7 +2,7 @@ import { readFileSync, statSync, existsSync } from "node:fs";
 import { gzipSync, constants as zlibConstants } from "node:zlib";
 import { execFileSync } from "node:child_process";
 
-const defaultUrl = new URL("../public/assets/hero_fighter_textured.glb", import.meta.url);
+const defaultUrl = new URL("../public/assets/hero_fighter.lod0.meshopt.glb", import.meta.url);
 const canonical =
   "/home/dave/projects/agents/agents/generalist/artifacts/towerrpg-visuals-3d/models/hero_fighter_textured.glb";
 const path = process.argv[2] ?? defaultUrl;
@@ -59,7 +59,7 @@ const summary = {
   binaryBytes: raw.length - (jsonChunk.length + 8) - 12,
   canonicalPath: canonical,
   canonicalBytes: existsSync(canonical) ? statSync(canonical).size : null,
-  vendoredBytes: statSync(defaultUrl).size,
+  defaultAssetBytes: statSync(defaultUrl).size,
   node: process.version,
 };
 
