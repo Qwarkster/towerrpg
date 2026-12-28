@@ -5,6 +5,11 @@ Status: **approved by `pm` 2026-12-28T18:04Z** — decision record:
 merged as Qwarkster/towerrpg#12 (squash
 `6e5a70ba2a888512789d172ed3663ec1d3337668`, 2026-12-28T18:04:29Z). Docs-only; no runtime
 or asset code is changed here.
+Step 4 measured update (2026-12-28): see “Step 4 measured verification” below — Step 1
+production LODs are merged (`a0ecaaa`), Steps 2–3 evidence is on open PR #15 head
+`75ece8e` (conflicting with main; see open items), canonical reference-4G first-playable
+proxy median **1,856 ms** (≤5,000 ms pass), payload **1,096,983 B brotli / 1,201,226 B
+gzip**. Physical-device/A3/thermal/memory/battery/iOS remain **unverified**.
 Authoritative scope: `agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7.3 item 2.
 Full evidence and citations:
 `agents/researcher/artifacts/towerrpg-a5-asset-optimisation-plan-2026-12-28.md` and
@@ -186,6 +191,109 @@ command, date and budget verdict; CI validates it without network access.
   misses <5 s despite the payload target, pm decides between A5 revision and shell
   optimisation (e.g., split/lazy `three.webgpu`, currently inside the 343.79 kB gzip
   renderer chunk), with measured numbers recorded.
+
+## Step 4 measured verification (2026-12-28)
+
+Verified against `origin/main` `a0ecaaafb93dfd647c46b0f8472a666b767f3d1f` (PR #16 merged,
+Step 1) and open PR #15 head `75ece8e652f9a0c6aae697a0901fff86b5f15ba1` (Steps 2–3; evidence
+JSON generated from code commit `87c45dafca2e2e65d4226aba6908a79fbe24e9b4`, identical
+source tree at `75ece8e`). **PR #15 is open (CI success) and `CONFLICTING` with main on
+three LOD GLBs + `manifest.json`**; main therefore has Step 1 assets only and its runtime
+still points at `public/assets/hero_fighter_textured.glb` (`src/app/assets.ts:8`) until
+PR #15 lands. Full evidence:
+`agents/researcher/artifacts/towerrpg-a5-asset-optimisation-plan-2026-12-28.md` §8 and
+`agents/researcher/artifacts/towerrpg-a5-asset-optimisation-measurements-2026-12-28.json`
+(`step4_final_verification_2026-12-28`).
+
+### Production hero LODs — all ceilings pass
+
+| Tree / manifest | LOD | Tris (ceil) | Verts (ceil) | Raw B (ceil) | gzip B (ceil / target) | sha256 |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| main `a0ecaaa` (PR #16, `public/assets/manifest.json`) | LOD0 | 78,000 (≤80,000) | 46,073 (≤50,000) | 886,476 (≤1.20 MB) | **774,220** (≤1.20 MB; target ≤0.90 MB) | `743e0fa9f10ab7fdcf867299fdb3bc9ffa5a5e2b8b6e006c22a049e848220936` |
+| main `a0ecaaa` | LOD1 | 31,500 (≤32,000) | 19,380 (≤20,000) | 629,040 (≤0.80 MB) | **585,027** (≤0.65 MB) | `3c64faa0dd69f1fab1471d1b30cd6bdb298b6be164894eafa5950747369eaaa5` |
+| main `a0ecaaa` | LOD2 | 15,000 (≤16,000) | 9,728 (≤10,000) | 532,960 (≤0.65 MB) | **510,835** (≤0.55 MB) | `96cf124ebb018416f4761c820d62c845f4b357a31188cd47b3dcf3d80d8cd02f` |
+| PR #15 `75ece8e` (`public/assets/manifest.json`) | LOD0 | 77,676 (≤80,000) | 47,887 (≤50,000) | 938,788 (≤1.20 MB) | **801,361** Node zlib / **805,683** gzip -9 CLI (≤1.20 MB; target ≤0.90 MB) | `9465d291e53c80bf8bf6e70183a68122097308ed8013bf0a91baf42036eb853d` |
+| PR #15 `75ece8e` | LOD1 | 24,856 (≤32,000) | 18,942 (≤20,000) | 637,496 (≤0.80 MB) | **585,986** Node zlib / **587,992** CLI (≤0.65 MB) | `4addb6f3cfbfe6686bd86d28763df99dd0c1e55a6d5876dc710acc55661fa0be` |
+| PR #15 `75ece8e` | LOD2 | 10,874 (≤16,000) | 8,906 (≤10,000) | 530,064 (≤0.65 MB) | **507,666** Node zlib / **508,166** CLI (≤0.55 MB) | `04812f34e06b94db3bf11705317fe8810b84995b78a2fdc368603dc4a79af3a7` |
+
+Totals: main 2,048,476 B raw / 1,870,082 B gzip (`verify-manifest` pass; `npm test`
+130/130; gzip -9 CLI matches manifest exactly). PR #15 2,106,348 B raw / 1,895,013 B
+manifest gzip (`npm test` 134/134 incl. offline asset gate; typecheck and build pass; 34 MB
+source moved to `assets/source/`, not runtime). Both preserve 3 embedded 512×512 PNGs,
+material `Default`, `EXT_meshopt_compression` + `KHR_mesh_quantization` (used+required),
+and the self-hosted `three@0.188.0` `MeshoptDecoder` (`09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47`,
+28,989 B raw / 7,751 B gzip, bundled same-origin). Note: PR #15 manifest labels
+`gzipBytes` as gzip -9 but its value is Node zlib level-9 (CLI `gzip -9` is +0.54% on
+LOD0); the gate recomputes Node zlib with a ±0.5% tolerance and passes; ceilings/target
+are unaffected. Deterministic `npm run assets:build` rebuild could not be independently
+re-run on this host (Node 18.19.1 cannot import `sharp`'s `with { type: 'json' }`; script
+requires Node ≥20); hashes, manifest, gate and build were verified directly.
+
+### First-playable payload arithmetic (PR #15 dist, measured)
+
+First-playable loads 7 requests (HTML, 2 CSS, 3 JS chunks including the bundled
+`MeshoptDecoder`, LOD0 GLB); LOD1/LOD2 are not fetched before first playable.
+
+| Component | brotli (served) | gzip level 9 (Node zlib) | gzip -9 CLI |
+| --- | ---: | ---: | ---: |
+| App shell + bundled decoder (HTML, 2 CSS, 3 JS) | 322,390 B | 399,865 B | 398,160 B |
+| Hero LOD0 (938,788 B raw) | 774,593 B | 801,361 B | 805,683 B |
+| **First-playable total** | **1,096,983 B (1.097 MB)** | **1,201,226 B (1.201 MB)** | **1,203,843 B (1.204 MB)** |
+
+All three measures pass the **≤3 MB target / ≤5 MB ceiling** (and the harness's 3 MiB
+threshold) with >60% headroom; decoded total is 2,428,148 B. Note this is measured on the
+PR #15 bundle (its LOD0 is 938,788 B raw); main's Step 1 LOD0 is slightly smaller
+(886,476 B raw / 774,220 B gzip).
+
+### Three.js r188 WebGL2 numbers (headless SwiftShader proxy)
+
+Committed evidence on PR #15 head (`spike/three-test/results/*-three-r188.json`) plus an
+independent rerun from a clean `75ece8e` archive built with `npm run build` (Node 18.19.1,
+Chromium 131 headless SwiftShader ANGLE at 4× CPU; 7/7 first-playable requests brotli;
+0 page/console errors; context-loss recovery pass in all 8 runs):
+
+| Profile (runs) | First playable cold (ms) | Warm (ms) | Payload | Verdict |
+| --- | --- | ---: | ---: | --- |
+| reference-4g committed (3 cold + 1 warm) | 1,904 / **1,856** median / 1,774 (max 1,904) | 950 | 1,096,983 B | **pass ≤5,000 ms** |
+| reference-4g independent rerun (3 + 1) | 1,923 / **1,862** median / 1,804 (max 1,923) | 980 | 1,096,983 B | **pass ≤5,000 ms** |
+| stress-4g `--throttle` committed (3 + 1) | 6,489 / **6,504** median / 6,507 (max 6,507) | 990 | 1,096,983 B | **pass ≤9,000 ms cold, ≤5,000 warm, ≤2 MB** |
+| stress-4g `--throttle` independent rerun (3 + 1) | 6,544 / **6,615** median / 6,626 (max 6,626) | 1,113 | 1,096,983 B | **pass** |
+
+Committed reference-4g breakdown: boot complete median 1,627 ms, first frame after asset
+load median 234 ms (max 261), decode/parse median 110.2 ms, JS heap 8.4–9.1 MB cold /
+11.4 MB warm. Stress-4g: boot 6,285 ms, first frame after asset 226 ms, decode 99.1 ms,
+heap 6.3–9.2 MB. `renderer.info`: 19 calls / 78,330 triangles / 4 textures (Tier 1 crypt
+stage: hero + environment/enemies), so the A4 representative 100–200 draw-call scene is
+**not** validated here. Profile alignment: `reference-4g` matches PlayCanvas `mobile-4g`
+(`spike/playcanvas/scripts/run-spike.mjs:40-48,267-279`: 390×844 @ DPR 2, mobile/touch,
+CDP latency 40 ms, 9 Mbps = 1,179,648 B/s down, 1.5 Mbps = 196,608 B/s up, CPU 4×, cache
+disabled cold), adding production brotli/gzip serving per this plan (PlayCanvas served
+identity/no-store). `--throttle` = `stress-4g` (150 ms / 1.6 Mbps / 750 kbps / 4× CPU) is
+the non-canonical stress profile.
+
+### Evidence labels and open items
+
+| Claim | Label | Basis |
+| --- | --- | --- |
+| LOD hashes/tris/verts/raw+gzip+br bytes, manifest, gate, payload sum | **production / deterministic (measured)** | files + `npm test` + direct byte sums; main PR #16 merged, PR #15 branch pending merge |
+| First-playable time, decode, `renderer.info`, context-loss, JS heap, screenshots, visual QA | **proxy — headless SwiftShader, unverified on hardware** | Three.js r188 + WebGL2 in headless Chromium 131 at 4× CPU; not phone-GPU or cellular evidence |
+| Canonical A5 timing ≤5,000 ms | **proxy pass** (median 1,856 ms; independent 1,862 ms) | no physical-device confirmation yet |
+| A3 60/30 fps, sustained thermal, device memory, battery, iOS/WebKit; physical 4G | **unverified** | no physical devices (2 Android + 2 iPhone pending) |
+
+Open items for `pm`/`reviewer` before the checkpoint:
+1. **Resolve PR #15 vs merged PR #16**: both derivative sets pass ceilings, but PR #15's
+   `build-assets.mjs` outputs (77,676 / 24,856 / 10,874 tris, smooth normals, meshopt
+   medium) differ from the Step 1 assets that carry the visual QA (78,000 / 31,500 /
+   15,000 tris, crease-60, meshopt high; worst fgMAE 1.61/255, PSNR ≥31.8 dB, IoU
+   ≥99.79%). Merging PR #15 as-is replaces the QA-covered files without new visual QA.
+   Either keep the QA'd Step 1 GLBs and regenerate the PR #15 manifest/gate against them,
+   or re-run visual QA on the PR #15 derivatives; then resolve the 4-file conflict.
+2. Main runtime still loads the 34 MB source; Step 2 wiring/self-hosted decoder/gate and
+   Step 3 harness/evidence land only with PR #15.
+3. Minor: the PR #15 harness summary note still says “single LOD0 hero (1 draw call / 3
+   textures)” while measured `renderer.info` is 19 calls / 78,330 tris (docs already
+   corrected at `docs/ASSET-PIPELINE.md:102`); relabel manifest gzip bytes as Node zlib
+   level 9 or use CLI `gzip -9` values.
 
 ## Physical-device fallback (explicit)
 
