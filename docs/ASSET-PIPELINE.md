@@ -96,9 +96,10 @@ node scripts/spike-browser.mjs --target spike --runs 1   # legacy asset/frame ha
   CDP `Runtime.getHeapUsage` + performance metrics, screenshot PNG, page/console errors,
   and A5 verdicts.
 - Screenshots default to `spike/three-test/out/`; `--out <path>` writes the JSON report.
-- Representation caveat: this harness renders one LOD0 hero = 1 draw call / 77,676
-  triangles / 3 textures. The A4 representative-scene 100–200 draw-call budget is NOT
-  validated here and is recorded separately (`summary.representativeSceneDrawCalls`).
+- Representation caveat: after main #13 merged, the measured app stage is the Tier 1
+  crypt scene (hero + crypt environment/enemies; 19 draw calls / 78,330 triangles / 4
+  textures), not the A4 representative 100–200 draw-call scene. A4 draw calls are
+  recorded separately (`summary.representativeSceneDrawCalls`) and NOT validated here.
 
 ### Headless WebGL2 on the home host
 
@@ -122,19 +123,19 @@ Committed evidence JSON + screenshots:
 
 | Profile | Runs | First playable (nav -> first frame) | Boot complete | First frame after asset | Payload (br) | LOD0 br asset | Decode/parse | Context loss | Heap (post-load) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference-4g cold | 3 | median **1,720 ms** (min 1,656 / max 1,733) | median 1,595 ms | median 124 ms (max 143) | **1,089,921 B** | 774,593 B | median 121.5 ms | 3/3 pass | 4.8–6.8 MB |
-| reference-4g warm | 1 | **647 ms** | 590 ms | 58 ms | 1,089,921 B logical (HTML 565 B served, assets cache-hit) | cache hit | 93.2 ms | pass | 6.8 MB |
-| stress-4g cold (`--throttle`) | 3 | median **6,347 ms** (min 6,337 / max 6,348) | median 6,225 ms | median 122 ms (max 127) | 1,089,921 B | 774,593 B | median 104.0 ms | 3/3 pass | 4.5–4.9 MB |
-| stress-4g warm (`--throttle`) | 1 | **816 ms** | 760 ms | 58 ms | HTML served, assets cache-hit | cache hit | 102.7 ms | pass | 6.9 MB |
+| reference-4g cold | 3 | median **1,856 ms** (min 1,774 / max 1,904) | median 1,627 ms | median 234 ms (max 261) | **1,096,983 B** | 774,593 B | median 110.2 ms | 3/3 pass | 8.4–9.1 MB |
+| reference-4g warm | 1 | **950 ms** | 759 ms | 193 ms | 1,096,983 B logical (HTML 565 B served, assets cache-hit) | cache hit | 96.1 ms | pass | 11.4 MB |
+| stress-4g cold (`--throttle`) | 3 | median **6,504 ms** (min 6,489 / max 6,507) | median 6,285 ms | median 226 ms (max 227) | 1,096,983 B | 774,593 B | median 99.1 ms | 3/3 pass | 6.3–9.2 MB |
+| stress-4g warm (`--throttle`) | 1 | **990 ms** | 805 ms | 189 ms | HTML served, assets cache-hit | cache hit | 96.5 ms | pass | 8.5 MB |
 
-- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 1,720 ms;
-  all 3 cold runs <=1,733 ms); first-playable gzip payload <=3 MB target / <=5 MB
-  ceiling **pass** (1,089,921 B brotli; 1,042.4 KiB); context-loss recovery **pass**.
+- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 1,856 ms;
+  all 3 cold runs <=1,904 ms); first-playable gzip payload <=3 MB target / <=5 MB
+  ceiling **pass** (1,096,983 B brotli; 1,071.3 KiB); context-loss recovery **pass**.
 - Stress-4g revised A5: cold <=9,000 ms **pass**; warm <=5,000 ms **pass**; payload
-  <=2 MB gzip **pass** (1,089,921 B; also under 1.5 MB target).
-- `renderer.info`: 1 render call, 77,676 triangles, 1 geometry, 4 textures (3 hero
-  textures + internal), 1 program in all runs; representative-scene draw calls are not
-  measured here and must be recorded separately for A4.
+  <=2 MB gzip **pass** (1,096,983 B; also under 1.5 MB target).
+- `renderer.info`: 19 render calls, 78,330 triangles, 4 textures in all runs (Tier 1
+  crypt stage: hero + environment/enemies after main #13); representative-scene A4
+  draw calls are not measured here and are recorded separately.
 - Serving used brotli quality 11 for all 7 cold requests (HTML, 2 CSS, 3 JS chunks,
   LOD0 GLB); gzip -9 is the fallback. All payload/budget byte observations are from
   `performance` resource entries and the server request log; screenshots are 780x1688
