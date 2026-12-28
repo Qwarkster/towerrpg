@@ -149,6 +149,8 @@ export async function bootApp(options: BootOptions): Promise<BootResult> {
     if (asset.role === "hero" && !modelSummary) {
       modelSummary = summarizeGltf(result.gltf);
       stage.addModel(result.gltf);
+    } else if (asset.role === "enemy" || asset.role === "guardian") {
+      stage.addEnemyModel(asset.role === "enemy" ? "crypt" : "guardian", result.gltf);
     } else {
       disposeScene(result.gltf.scene);
     }

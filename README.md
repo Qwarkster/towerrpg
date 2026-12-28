@@ -21,7 +21,7 @@ npm run dev       # Vite dev server (proxies /api and /healthz to TOWER_RPG_API_
 npm start         # local service: durable store + API + built dist/ (run npm run build first)
 npm run verify:persistence # scripted check: state survives reload + service restart
 npm run preview   # serve the built bundle
-npm run assets:build  # deterministic Step 1 LOD0/LOD1/LOD2 rebuild + manifest verification (Node 20+)
+npm run assets:build  # deterministic hero + crypt archetype LOD rebuild + manifest verification (Node 20+)
 npm run assets:verify # verify public/assets/manifest.json and LOD artifacts offline
 npm run spike:browser -- --profile reference-4g --target app --runs 3 --warm 1  # A5 harness
 npm run spike:model   # inspect the production LOD0 GLB: size, gzip/brotli, chunks
@@ -50,8 +50,8 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `src/game/gltf/load-gltf.ts` — GLTF loading, scene stats and cleanup.
 - `src/game/spike/metrics.ts` — frame-time percentiles, transfer/budget summaries.
 - `spike/three-test/` — standalone Three.js spike harness page (`spike` entry in `vite.config.ts`).
-- `scripts/assets/build-hero-lods.mjs` — authoritative Step 1 deterministic hero LOD pipeline; `scripts/assets/verify-manifest.mjs` — offline manifest verifier; `scripts/build-assets.mjs` — `npm run assets:build` wrapper; `scripts/spike-*.mjs` — reproducible measurement scripts (`scripts/spike-browser.mjs` supports `--profile reference-4g` and `--throttle` stress profiles; see `docs/ASSET-PIPELINE.md`).
-- `public/assets/` — production meshopt LOD hero GLBs (LOD0 78,000 tris / 886,476 B raw / 774,220 B gzip -9) and `towerrpg.asset-manifest/v1` `manifest.json` (`assets/source/` keeps the 34 MB authoring source out of runtime).
+- `scripts/assets/build-hero-lods.mjs` — authoritative Step 1 deterministic hero LOD pipeline; `scripts/assets/build-model-lods.mjs` — multi-body archetype LOD pipeline (enemy `enemy_bonewalker`, guardian `boss_spire_warden`); `scripts/assets/qa-render-models.mjs` — headless Three.js QA renders/metrics for archetype derivatives; `scripts/assets/verify-manifest.mjs` — offline manifest verifier; `scripts/build-assets.mjs` — `npm run assets:build` wrapper; `scripts/spike-*.mjs` — reproducible measurement scripts (`scripts/spike-browser.mjs` supports `--profile reference-4g` and `--throttle` stress profiles; see `docs/ASSET-PIPELINE.md`).
+- `public/assets/` — production meshopt LOD GLBs (hero LOD0/1/2 plus crypt enemy `enemy_bonewalker` and guardian `boss_spire_warden` LOD0/1; all 7 = 2,945,292 B raw) and `towerrpg.asset-manifest/v1` `manifest.json` (`assets/source/` keeps the 51.5 MB authoring sources out of runtime).
 - `test/` — `node:test` suite; `test/fixtures/hud/` — vendored HUD fixtures (dev/test only).
 - `public/manifest.webmanifest`, `public/icons/`, `public/sw.js`, `src/pwa/`, `scripts/pwa/` — PWA shell (manifest/icons, secure-context-gated app-shell service worker, LAN-HTTP degraded banner, install/update affordances); verification guide in `docs/PWA.md`.
 - `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).

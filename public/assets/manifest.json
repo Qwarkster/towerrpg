@@ -1,7 +1,7 @@
 {
   "schema": "towerrpg.asset-manifest/v1",
   "generated": "2026-12-28",
-  "description": "Production decimated hero LOD derivatives (A5 Step 1) with meshopt compression. All 3 embedded 512x512 PNG textures are byte-identical to the source; material Default preserves baseColor, normal and occlusion maps.",
+  "description": "Production decimated LOD derivatives (A5) with meshopt compression: hero LOD0/1/2 (Step 1, 3 embedded 512x512 PNGs) and Tier 1 crypt enemy/guardian archetype LOD0/LOD1 (enemy_bonewalker, boss_spire_warden; per-primitive PBR materials, no textures).",
   "source": {
     "path": "assets/source/hero_fighter_textured.glb",
     "runtimeShipped": false,
@@ -46,7 +46,21 @@
     "units": "decimal bytes/MB as in notes/ASSET-OPTIMISATION.md (1 MB = 1,000,000 bytes); gzipBytes measured with gzip -9 -c",
     "totalNewProductionHeroRawBytesMax": 3000000,
     "singleAssetPmApprovalThresholdRawBytes": 2000000,
-    "singleAssetPmApprovalThresholdGzipBytes": 1500000
+    "singleAssetPmApprovalThresholdGzipBytes": 1500000,
+    "archetypeLod0Ceilings": {
+      "triangles": 80000,
+      "vertices": 50000,
+      "rawBytes": 600000,
+      "gzipBytes": 450000
+    },
+    "archetypeLod1Ceilings": {
+      "triangles": 32000,
+      "vertices": 20000,
+      "rawBytes": 350000,
+      "gzipBytes": 250000
+    },
+    "totalNewProductionArchetypeRawBytesMax": 1000000,
+    "totalNewRuntimeRawBytesMax": 3000000
   },
   "assets": [
     {
@@ -252,16 +266,313 @@
         "diffHeatmap": "docs/assets-qa/hero_fighter-lod-diff-heatmap.png",
         "metricsJson": "agents/generalist/artifacts/towerrpg-a5-step1/qa/metrics.json"
       }
+    },
+    {
+      "id": "enemy_bonewalker.lod0",
+      "path": "public/assets/enemy_bonewalker.lod0.meshopt.glb",
+      "url": "./assets/enemy_bonewalker.lod0.meshopt.glb",
+      "role": "enemy",
+      "archetype": "crypt",
+      "model": "enemy_bonewalker",
+      "lod": "LOD0",
+      "label": "Crypt Bonewalker enemy LOD0 (high / runtime)",
+      "sourceSha256": "32cc36e3f52ead82c42b36df9bff716ee250144d4d0270027bc102290c539fa0",
+      "sha256": "d53166127647e09a7f52b113bff522e2f3ec064c17ba2537c13d4ac800209a41",
+      "bytes": 305888,
+      "gzipBytes": 222371,
+      "triangles": 59990,
+      "vertices": 31628,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.0012831208296120167,
+      "simplificationErrorAbs": 0.051317177846279094,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-model-lods.mjs assets/source/enemy_bonewalker.glb public/assets/enemy_bonewalker.lod0.meshopt.glb 60000 --normal=crease --angle=60 --level=high",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 80000,
+          "vertices": 50000,
+          "rawBytes": 600000,
+          "gzipBytes": 450000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 59990,
+          "vertices": 31628,
+          "rawBytes": 305888,
+          "gzipBytes": 222371
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9883,
+        "worstPsnrDb": 42.26,
+        "worstFgMae": 0.461,
+        "sideBySide": "docs/assets-qa/enemy_bonewalker-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/enemy_bonewalker-lod-diff-heatmap.png",
+        "metricsJson": "docs/assets-qa/archetype-lods-metrics.json"
+      }
+    },
+    {
+      "id": "enemy_bonewalker.lod1",
+      "path": "public/assets/enemy_bonewalker.lod1.meshopt.glb",
+      "url": "./assets/enemy_bonewalker.lod1.meshopt.glb",
+      "role": "enemy",
+      "archetype": "crypt",
+      "model": "enemy_bonewalker",
+      "lod": "LOD1",
+      "label": "Crypt Bonewalker enemy LOD1 (mid / future adaptive LOD)",
+      "sourceSha256": "32cc36e3f52ead82c42b36df9bff716ee250144d4d0270027bc102290c539fa0",
+      "sha256": "4de861cb89a386423eddea71d9aba061c94129ce06aabc0866556b2a3e571a07",
+      "bytes": 117800,
+      "gzipBytes": 73794,
+      "triangles": 15998,
+      "vertices": 8978,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.012450641952455044,
+      "simplificationErrorAbs": 0.49795139524597687,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-model-lods.mjs assets/source/enemy_bonewalker.glb public/assets/enemy_bonewalker.lod1.meshopt.glb 16000 --normal=crease --angle=60 --level=high",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 32000,
+          "vertices": 20000,
+          "rawBytes": 350000,
+          "gzipBytes": 250000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 15998,
+          "vertices": 8978,
+          "rawBytes": 117800,
+          "gzipBytes": 73794
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9739,
+        "worstPsnrDb": 32.99,
+        "worstFgMae": 1.269,
+        "sideBySide": "docs/assets-qa/enemy_bonewalker-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/enemy_bonewalker-lod-diff-heatmap.png",
+        "metricsJson": "docs/assets-qa/archetype-lods-metrics.json"
+      }
+    },
+    {
+      "id": "boss_spire_warden.lod0",
+      "path": "public/assets/boss_spire_warden.lod0.meshopt.glb",
+      "url": "./assets/boss_spire_warden.lod0.meshopt.glb",
+      "role": "guardian",
+      "archetype": "guardian",
+      "model": "boss_spire_warden",
+      "lod": "LOD0",
+      "label": "Warden of the Spire guardian LOD0 (high / runtime)",
+      "sourceSha256": "eb37079f3cb49db673e3a156a7463ad94e803153714a114f9de81c4f376d5b72",
+      "sha256": "47d7a41d141569f5ff1d72fc3faf476db630c9f147787ed3d3c863bdee399684",
+      "bytes": 330024,
+      "gzipBytes": 240430,
+      "triangles": 63988,
+      "vertices": 33889,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_ior",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.001331776613369584,
+      "simplificationErrorAbs": 0.21574781136587262,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-model-lods.mjs assets/source/boss_spire_warden.glb public/assets/boss_spire_warden.lod0.meshopt.glb 64000 --normal=crease --angle=60 --level=high",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 80000,
+          "vertices": 50000,
+          "rawBytes": 600000,
+          "gzipBytes": 450000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 63988,
+          "vertices": 33889,
+          "rawBytes": 330024,
+          "gzipBytes": 240430
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9879,
+        "worstPsnrDb": 36.6,
+        "worstFgMae": 0.83,
+        "sideBySide": "docs/assets-qa/boss_spire_warden-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/boss_spire_warden-lod-diff-heatmap.png",
+        "metricsJson": "docs/assets-qa/archetype-lods-metrics.json"
+      }
+    },
+    {
+      "id": "boss_spire_warden.lod1",
+      "path": "public/assets/boss_spire_warden.lod1.meshopt.glb",
+      "url": "./assets/boss_spire_warden.lod1.meshopt.glb",
+      "role": "guardian",
+      "archetype": "guardian",
+      "model": "boss_spire_warden",
+      "lod": "LOD1",
+      "label": "Warden of the Spire guardian LOD1 (mid / future adaptive LOD)",
+      "sourceSha256": "eb37079f3cb49db673e3a156a7463ad94e803153714a114f9de81c4f376d5b72",
+      "sha256": "d3c2467a022252bc69347490842f49836b5025b1f93b8a4248fe2df5a9de9428",
+      "bytes": 143104,
+      "gzipBytes": 92232,
+      "triangles": 19988,
+      "vertices": 11392,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0,
+      "extensionsUsed": [
+        "EXT_meshopt_compression",
+        "KHR_materials_ior",
+        "KHR_mesh_quantization"
+      ],
+      "extensionsRequired": [
+        "EXT_meshopt_compression",
+        "KHR_mesh_quantization"
+      ],
+      "normalMode": "crease-60",
+      "simplificationErrorRel": 0.004168184474110603,
+      "simplificationErrorAbs": 0.6752458848059177,
+      "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+      "toolVersions": {
+        "node": "v20.20.2",
+        "@gltf-transform/core": "4.5.1",
+        "@gltf-transform/extensions": "4.5.1",
+        "@gltf-transform/functions": "4.5.1",
+        "meshoptimizer": "1.3.0"
+      },
+      "command": "node scripts/assets/build-model-lods.mjs assets/source/boss_spire_warden.glb public/assets/boss_spire_warden.lod1.meshopt.glb 20000 --normal=crease --angle=60 --level=high",
+      "date": "2026-12-28",
+      "budget": {
+        "verdict": "pass",
+        "ceilings": {
+          "triangles": 32000,
+          "vertices": 20000,
+          "rawBytes": 350000,
+          "gzipBytes": 250000
+        },
+        "targets": {},
+        "measured": {
+          "triangles": 19988,
+          "vertices": 11392,
+          "rawBytes": 143104,
+          "gzipBytes": 92232
+        },
+        "checks": {
+          "triangles": true,
+          "vertices": true,
+          "rawBytes": true,
+          "gzipBytes": true
+        }
+      },
+      "qa": {
+        "worstSilhouetteIoU": 0.9827,
+        "worstPsnrDb": 29.96,
+        "worstFgMae": 1.751,
+        "sideBySide": "docs/assets-qa/boss_spire_warden-lod-side-by-side.png",
+        "diffHeatmap": "docs/assets-qa/boss_spire_warden-lod-diff-heatmap.png",
+        "metricsJson": "docs/assets-qa/archetype-lods-metrics.json"
+      }
     }
   ],
   "totals": {
-    "assets": 3,
-    "rawBytes": 2048476,
-    "gzipBytes": 1870082,
-    "triangles": 124500,
-    "vertices": 75181,
+    "assets": 7,
+    "rawBytes": 2945292,
+    "gzipBytes": 2498909,
+    "triangles": 284464,
+    "vertices": 161068,
+    "hero": {
+      "assets": 3,
+      "rawBytes": 2048476,
+      "gzipBytes": 1870082,
+      "triangles": 124500,
+      "vertices": 75181
+    },
+    "archetypes": {
+      "assets": 4,
+      "rawBytes": 896816,
+      "gzipBytes": 628827,
+      "triangles": 159964,
+      "vertices": 85887
+    },
     "allWithinBudgets": true,
     "within3MBRawBudget": true,
+    "archetypesWithin1MBRawBudget": true,
     "anySingleAssetNeedsPmApproval": false
   },
   "qa": {
@@ -301,8 +612,96 @@
       "minSilhouetteIoU": 0.9979,
       "maxFgMae": 1.609,
       "minPsnrDb": 31.83,
-      "p95FgDiffMax": 4.0
+      "p95FgDiffMax": 4
     },
     "caveat": "Headless SwiftShader WebGL2 proxy; A5 timing/first-playable was measured on the canonical reference-4G profile (Steps 3-4: cold median 2,013 ms, payload 1,064,534 B brotli / 1,172,380 B gzip -9; evidence in docs/ASSET-PIPELINE.md section 3 and spike/three-test/results/*-three-r188.json). Physical-device evidence (A3 60/30 fps, sustained thermal, device memory, battery, iOS/WebKit, physical mid-range Android over 4G timing, A4 representative draw calls) remains unverified."
+  },
+  "archetypeSources": {
+    "enemy_bonewalker": {
+      "path": "assets/source/enemy_bonewalker.glb",
+      "runtimeShipped": false,
+      "canonicalPackagePath": "agents/generalist/artifacts/towerrpg-visuals-3d/models/enemy_bonewalker.glb",
+      "sha256": "32cc36e3f52ead82c42b36df9bff716ee250144d4d0270027bc102290c539fa0",
+      "bytes": 8013416,
+      "triangles": 330116,
+      "vertices": 168063,
+      "meshes": 29,
+      "materials": 5,
+      "textures": 0
+    },
+    "boss_spire_warden": {
+      "path": "assets/source/boss_spire_warden.glb",
+      "runtimeShipped": false,
+      "canonicalPackagePath": "agents/generalist/artifacts/towerrpg-visuals-3d/models/boss_spire_warden.glb",
+      "sha256": "eb37079f3cb49db673e3a156a7463ad94e803153714a114f9de81c4f376d5b72",
+      "bytes": 9492640,
+      "triangles": 391204,
+      "vertices": 199073,
+      "meshes": 31,
+      "materials": 8,
+      "textures": 0
+    }
+  },
+  "archetypePipeline": {
+    "name": "proportional per-primitive meshoptimizer decimation + small-primitive preservation + crease-60 normals + quantize + EXT_meshopt_compression (FILTER/high)",
+    "script": "scripts/assets/build-model-lods.mjs",
+    "commandTemplate": "node scripts/assets/build-model-lods.mjs assets/source/<model>.glb public/assets/<model>.<lod>.meshopt.glb <targetTris> --normal=crease --angle=60 --level=high",
+    "tool": "Node.js v20.20.2; @gltf-transform/core 4.5.1; @gltf-transform/extensions 4.5.1; @gltf-transform/functions 4.5.1; meshoptimizer 1.3.0",
+    "toolVersions": {
+      "node": "v20.20.2",
+      "@gltf-transform/core": "4.5.1",
+      "@gltf-transform/extensions": "4.5.1",
+      "@gltf-transform/functions": "4.5.1",
+      "meshoptimizer": "1.3.0"
+    },
+    "gzipMeasure": "gzip -9 -c <file> | wc -c",
+    "date": "2026-12-28",
+    "notes": [
+      "Package B enemy_bonewalker.glb and boss_spire_warden.glb (multi-body SolidCraft CAD assemblies: 29/31 single-primitive meshes, 5/8 PBR materials, no UVs/textures) are copied to assets/source/ and sha256-verified against the canonical Package B artifacts; sources are not runtime-shipped (runtimeShipped:false).",
+      "Each mesh primitive is decimated independently with a triangle budget proportional to its source triangle share. Small primitives (<=64 source tris, e.g. 12-tri boxes/slabs such as the cleaver blade or hammer head) are kept intact so slabs are not collapsed into tetrahedra.",
+      "Crease-60 normals are recomputed per primitive; original node hierarchy names, mesh names, per-primitive material slots and PBR material values are preserved (boss KHR_materials_ior retained). Quantization re-expresses mesh node translation/scale so world-space bounds match source within 0.08 mm.",
+      "Targets: enemy_bonewalker LOD0 60,000 tris / LOD1 16,000; boss_spire_warden LOD0 64,000 / LOD1 20,000. All are inside the approved LOD0 <=80,000 tris / <=50,000 verts and LOD1 <=32,000 / <=20,000 ceilings.",
+      "Runtime loads LOD0 for the crypt enemy and guardian slots; LOD1 ships for future adaptive LOD and is validated by the same offline gate."
+    ]
+  },
+  "archetypeQa": {
+    "method": "Three.js r188 GLTFLoader + meshopt_decoder.module.js (three@0.188.0), WebGL2 in headless Chromium (SwiftShader), identical camera/lights/material across source and LOD0/LOD1; 5 views (front, three-quarter, side, back, close-up) at 640x800.",
+    "renderer": "188",
+    "metricsJson": "docs/assets-qa/archetype-lods-metrics.json",
+    "sideBySide": {
+      "enemy_bonewalker": "docs/assets-qa/enemy_bonewalker-lod-side-by-side.png",
+      "boss_spire_warden": "docs/assets-qa/boss_spire_warden-lod-side-by-side.png"
+    },
+    "diffHeatmap": {
+      "enemy_bonewalker": "docs/assets-qa/enemy_bonewalker-lod-diff-heatmap.png",
+      "boss_spire_warden": "docs/assets-qa/boss_spire_warden-lod-diff-heatmap.png"
+    },
+    "metricsSummary": {
+      "enemy_bonewalker": {
+        "lod0": {
+          "worstSilhouetteIoU": 0.9883,
+          "worstPsnrDb": 42.26,
+          "worstFgMae": 0.461
+        },
+        "lod1": {
+          "worstSilhouetteIoU": 0.9739,
+          "worstPsnrDb": 32.99,
+          "worstFgMae": 1.269
+        }
+      },
+      "boss_spire_warden": {
+        "lod0": {
+          "worstSilhouetteIoU": 0.9879,
+          "worstPsnrDb": 36.6,
+          "worstFgMae": 0.83
+        },
+        "lod1": {
+          "worstSilhouetteIoU": 0.9827,
+          "worstPsnrDb": 29.96,
+          "worstFgMae": 1.751
+        }
+      }
+    },
+    "caveat": "Headless SwiftShader WebGL2 numeric proxy; visual inspection of the committed side-by-side/heatmap composites is required by reviewer/pm. Physical-device A3/thermal/memory/battery/iOS-WebKit remain unverified (same as hero QA)."
   }
 }

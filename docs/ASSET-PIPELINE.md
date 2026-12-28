@@ -60,6 +60,47 @@ All three LODs pass the Step 1 visual QA against the original
 The LOD0 gzip value is under the 0.90 MB target; the 3 PNG textures are preserved
 byte-identical.
 
+### Tier 1 crypt enemy/guardian archetype LODs (Phase 2 slice 5, 2026-12-28)
+
+Extends the same A5 pipeline to the Package B enemy/guardian archetypes so the crypt stage
+can replace its procedural placeholders:
+
+- Sources (sha256-verified, copied to `assets/source/` with `runtimeShipped:false`; Package B
+  canonical paths recorded in `manifest.archetypeSources`):
+  - `enemy_bonewalker.glb`: 8,013,416 B, 330,116 tris, 29 meshes / 5 PBR materials, sha256
+    `32cc36e3f52ead82c42b36df9bff716ee250144d4d0270027bc102290c539fa0`.
+  - `boss_spire_warden.glb`: 9,492,640 B, 391,204 tris, 31 meshes / 8 PBR materials, sha256
+    `eb37079f3cb49db673e3a156a7463ad94e803153714a114f9de81c4f376d5b72`.
+- Pipeline: `scripts/assets/build-model-lods.mjs` — multi-body proportional per-primitive
+  meshoptimizer decimation, small `<=64`-tri primitives kept intact (preserves boxes/slabs
+  such as the cleaver blade and hammer head), crease-60 normals, per-primitive materials and
+  node hierarchy preserved, quantize + `EXT_meshopt_compression` + `KHR_mesh_quantization`
+  (meshopt high). `scripts/build-assets.mjs` (`npm run assets:build`) rebuilds hero + all
+  four archetype LODs deterministically (byte-identical) and runs the verifier.
+- Targets/ceilings: enemy LOD0 60,000 tris target / LOD1 16,000; guardian LOD0 64,000 /
+  LOD1 20,000. Manifest ceilings: LOD0 80,000 tris / 50,000 verts / 600,000 B raw /
+  450,000 B gzip; LOD1 32,000 / 20,000 / 350,000 / 250,000.
+- Manifest entries (`towerrpg.asset-manifest/v1`, `archetypePipeline` + `archetypeSources`
+  + `archetypeQa`) record per-LOD sha256, raw/gzip -9 bytes, triangles/vertices, meshes,
+  materials, extensions, normal mode, simplification error, command, date, budget checks and
+  QA pointers. Runtime loads LOD0 only (`src/app/assets.ts` -> `bootApp` ->
+  `Stage.addEnemyModel` -> `CryptRig.attachEnemyModel`); LOD1 ships for future adaptive LOD.
+
+| Derivative | Triangles | Vertices | Raw bytes | gzip -9 bytes | sha256 | QA worst IoU / PSNR / fgMAE |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| `enemy_bonewalker.lod0` | 59,990 | 31,628 | 305,888 | 222,371 | `d53166127647e09a7f52b113bff522e2f3ec064c17ba2537c13d4ac800209a41` | 0.9883 / 42.26 dB / 0.461 |
+| `enemy_bonewalker.lod1` | 15,998 | 8,978 | 117,800 | 73,794 | `4de861cb89a386423eddea71d9aba061c94129ce06aabc0866556b2a3e571a07` | 0.9739 / 32.99 dB / 1.269 |
+| `boss_spire_warden.lod0` | 63,988 | 33,889 | 330,024 | 240,430 | `47d7a41d141569f5ff1d72fc3faf476db630c9f147787ed3d3c863bdee399684` | 0.9879 / 36.60 dB / 0.830 |
+| `boss_spire_warden.lod1` | 19,988 | 11,392 | 143,104 | 92,232 | `d3c2467a022252bc69347490842f49836b5025b1f93b8a4248fe2df5a9de9428` | 0.9827 / 29.96 dB / 1.751 |
+
+Total new archetype binaries 896,816 B raw / 628,827 B gzip -9 (limit 1,000,000 B raw); all
+7 production derivatives total 2,945,292 B raw / 2,498,909 B gzip -9 (<=3 MB new runtime
+budget); no single asset >2 MB raw or >1.5 MB gzip. Visual/numeric QA evidence:
+`docs/assets-qa/archetype-lods-metrics.json`, `<model>-lod-side-by-side.png` and
+`<model>-lod-diff-heatmap.png`, reproducible with
+`node scripts/assets/qa-render-models.mjs --out <dir>` (Three.js r188 + SwiftShader headless
+Chromium, same method as hero QA). Details/trade-off: `notes/CRYPT-STAGE.md`.
+
 ### Three.js r188 meshopt wiring
 
 `src/game/gltf/load-gltf.ts` imports `MeshoptDecoder` from
@@ -106,13 +147,14 @@ node scripts/spike-browser.mjs --target spike --runs 1   # legacy asset/frame ha
   CDP `Runtime.getHeapUsage` + performance metrics, screenshot PNG, page/console errors,
   and A5 verdicts.
 - Screenshots default to `spike/three-test/out/`; `--out <path>` writes the JSON report.
-- Representation caveat: after main #13 merged, the measured app stage is the Tier 1
-  crypt scene (hero + crypt environment/enemies; 4 textures). `renderer.info` shows
-  13–19 render calls / 78,518–78,654 triangles depending on whether the capture lands
-  on frame 2 (enemy placeholder not yet visible: 13 calls / 78,518 tris) or frame 3
-  (enemy visible: 19 calls / 78,654 tris); the hero LOD0 is 78,000 triangles in every
-  run and the crypt environment is 518 triangles. A4 representative-scene draw calls
-  are recorded separately (`summary.representativeSceneDrawCalls`) and NOT validated here.
+- Representation caveat: the measured app stage is the Tier 1 crypt scene. After slice 5
+  the app loads hero LOD0 + enemy LOD0 + guardian LOD0, so a headless reference-4G smoke
+  run records ~42 render calls / 138,502 triangles / 4 textures at frame 3 (hero 78,000 +
+  enemy LOD0 59,990 + environment; guardian LOD0 is loaded but hidden for the crypt
+  enemy). The historical Step 3 hero-only numbers were 13–19 calls / 78,518–78,654 tris
+  (enemy placeholder). A4 representative-scene draw calls are recorded separately
+  (`summary.representativeSceneDrawCalls`, and `notes/CRYPT-STAGE.md`) and NOT validated
+  here.
 
 ### Headless WebGL2 on the home host
 

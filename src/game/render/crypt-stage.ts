@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import {
   CRYPT_PALETTE,
   clamp01,
@@ -10,12 +11,12 @@ import {
 /**
  * Tier 1 crypt 3D stage visuals (Phase 2 vertical slice 1, Three.js r188).
  *
- * Hero uses the vendored Package B `hero_fighter_textured.glb` (loaded by the app shell via
- * `Stage.addModel`). The crypt environment, enemy and telegraph visuals are documented
- * procedural placeholders in the Package B crypt palette so no extra large binaries are
- * added: Package B `enemy_bonewalker.glb` (8,013,416 B) / `boss_spire_warden.glb` (9,492,640 B)
- * / `tower_floor_stair.glb` (4,161,248 B) / `tower_portal_arch.glb` (2,987,688 B) are the
- * drop-in candidates once the Phase 2 asset optimisation plan lands (see notes/CRYPT-STAGE.md).
+ * Hero uses the vendored Package B hero LOD (`hero_fighter.lod0.meshopt.glb`, loaded by the
+ * app shell via `Stage.addModel`). Tier 1 enemy/guardian slots use the optimised Package B
+ * archetype LOD0 derivatives (`enemy_bonewalker.lod0.meshopt.glb`,
+ * `boss_spire_warden.lod0.meshopt.glb`, attached via `Stage.addEnemyModel`): the procedural
+ * placeholder body for that archetype stays as the fallback when no model is attached.
+ * The crypt environment and telegraph visuals remain procedural (see notes/CRYPT-STAGE.md).
  */
 
 const ENEMY_POSITION = new THREE.Vector3(-0.5, 0.16, -1.35);
@@ -26,9 +27,12 @@ const EMBER_COUNT = 32;
 
 export type EnemyArchetype = "crypt" | "guardian";
 
+const ENEMY_MODEL_HEIGHT: Record<EnemyArchetype, number> = { crypt: 1.28, guardian: 1.62 };
+
 export interface CryptRigInspect {
   readonly enemyVisible: boolean;
   readonly enemyArchetype: EnemyArchetype | null;
+  readonly enemyModel: "placeholder" | "asset" | null;
   readonly enemyHpRatio: number;
   readonly telegraphVisible: boolean;
   readonly telegraphShape: TelegraphShape | null;
@@ -56,6 +60,7 @@ export interface CryptRigInspect {
 
 export interface CryptRig {
   readonly root: THREE.Group;
+  readonly attachEnemyModel: (archetype: EnemyArchetype, gltf: GLTF) => THREE.Object3D;
   readonly applyFrame: (elapsedMs: number, activity: CryptCueActivity) => void;
   readonly inspect: () => CryptRigInspect;
   readonly dispose: () => void;
@@ -94,6 +99,56 @@ function disposeTree(root: THREE.Object3D): void {
     if (renderable.material) {
       const materials = Array.isArray(renderable.material) ? renderable.material : [renderable.material];
       for (const material of materials) material.dispose();
+    }
+  });
+}
+
+function prepareEnemyModel(archetype: EnemyArchetype, gltf: GLTF, baseEmissive: Map<THREE.MeshStandardMaterial, { readonly emissive: number; readonly intensity: number }>): THREE.Group {
+  const model = gltf.scene;
+  model.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const height = Math.max(size.y, 1e-6);
+  // Normalise the derivative to a stage-unit height with feet on the enemy group's ground plane.
+  model.position.sub(center);
+  model.position.y += height / 2;
+  model.updateMatrixWorld(true);
+  const holder = new THREE.Group();
+  holder.name = `crypt-enemy-model-${archetype}`;
+  holder.add(model);
+  holder.scale.setScalar(ENEMY_MODEL_HEIGHT[archetype] / height);
+  holder.visible = false;
+  model.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) {
+      const standard = material as THREE.MeshStandardMaterial;
+      if (standard?.isMeshStandardMaterial && !baseEmissive.has(standard)) {
+        baseEmissive.set(standard, { emissive: standard.emissive.getHex(), intensity: standard.emissiveIntensity });
+      }
+    }
+  });
+  return holder;
+}
+
+function applyEnemyModelHit(holder: THREE.Object3D, baseEmissive: Map<THREE.MeshStandardMaterial, { readonly emissive: number; readonly intensity: number }>, hitIntensity: number): void {
+  holder.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const material of materials) {
+      const standard = material as THREE.MeshStandardMaterial;
+      const base = standard?.isMeshStandardMaterial ? baseEmissive.get(standard) : undefined;
+      if (!base) continue;
+      if (hitIntensity > 0) {
+        standard.emissive.setHex(CRYPT_PALETTE.bone);
+        standard.emissiveIntensity = hitIntensity * 0.6;
+      } else {
+        standard.emissive.setHex(base.emissive);
+        standard.emissiveIntensity = base.intensity;
+      }
     }
   });
 }
@@ -218,6 +273,11 @@ export function createCryptStageRig(): CryptRig {
   enemy.name = "crypt-enemy";
   enemy.visible = false;
   root.add(enemy);
+  const enemyPlaceholder = new THREE.Group();
+  enemyPlaceholder.name = "crypt-enemy-placeholder";
+  enemy.add(enemyPlaceholder);
+  const enemyModels: Partial<Record<EnemyArchetype, THREE.Object3D>> = {};
+  const enemyModelBaseEmissive = new Map<THREE.MeshStandardMaterial, { readonly emissive: number; readonly intensity: number }>();
 
   const enemyBodyMat = standardMaterial(CRYPT_PALETTE.slateDeep, { roughness: 0.8, metalness: 0.2 });
   const enemyBoneMat = standardMaterial(CRYPT_PALETTE.bone, { roughness: 0.68, metalness: 0.05 });
@@ -233,28 +293,28 @@ export function createCryptStageRig(): CryptRig {
 
   const enemyCloak = mesh(new THREE.ConeGeometry(0.32, 0.95, 7), enemyBodyMat, "crypt-enemy-cloak");
   enemyCloak.position.y = 0.55;
-  enemy.add(enemyCloak);
+  enemyPlaceholder.add(enemyCloak);
   const enemyTorso = mesh(new THREE.BoxGeometry(0.34, 0.16, 0.2), enemyBoneMat, "crypt-enemy-torso");
   enemyTorso.position.y = 0.78;
-  enemy.add(enemyTorso);
+  enemyPlaceholder.add(enemyTorso);
   const enemySkull = mesh(new THREE.SphereGeometry(0.16, 8, 6), enemyBoneMat, "crypt-enemy-skull");
   enemySkull.position.y = 1.12;
-  enemy.add(enemySkull);
+  enemyPlaceholder.add(enemySkull);
   const eyeGeometry = new THREE.BoxGeometry(0.045, 0.03, 0.02);
   const enemyEyeLeft = mesh(eyeGeometry, enemyEyeMat, "crypt-enemy-eye-left");
   enemyEyeLeft.position.set(-0.055, 1.14, 0.145);
-  enemy.add(enemyEyeLeft);
+  enemyPlaceholder.add(enemyEyeLeft);
   const enemyEyeRight = mesh(eyeGeometry, enemyEyeMat, "crypt-enemy-eye-right");
   enemyEyeRight.position.set(0.055, 1.14, 0.145);
-  enemy.add(enemyEyeRight);
+  enemyPlaceholder.add(enemyEyeRight);
   const enemyBlade = mesh(new THREE.BoxGeometry(0.07, 0.5, 0.03), enemyBladeMat, "crypt-enemy-cleaver");
   enemyBlade.position.set(0.36, 0.62, 0.04);
   enemyBlade.rotation.z = -0.32;
-  enemy.add(enemyBlade);
+  enemyPlaceholder.add(enemyBlade);
   const enemyHalo = mesh(new THREE.TorusGeometry(0.2, 0.03, 5, 12), enemyHaloMat, "crypt-enemy-halo");
   enemyHalo.position.y = 1.38;
   enemyHalo.visible = false;
-  enemy.add(enemyHalo);
+  enemyPlaceholder.add(enemyHalo);
 
   // --- Telegraph visuals (shape + colour; never colour-only) --------------------------------
   const telegraph = new THREE.Group();
@@ -335,6 +395,7 @@ export function createCryptStageRig(): CryptRig {
   let inspect: CryptRigInspect = {
     enemyVisible: false,
     enemyArchetype: null,
+    enemyModel: null,
     enemyHpRatio: 0,
     telegraphVisible: false,
     telegraphShape: null,
@@ -423,8 +484,17 @@ export function createCryptStageRig(): CryptRig {
     if (activity.enemyVisible && enemyCue) {
       const archetype: EnemyArchetype = enemyCue.guardian ? "guardian" : "crypt";
       const baseScale = enemyCue.guardian ? ENEMY_GUARDIAN_SCALE : ENEMY_BASE_SCALE;
+      const activeModel = enemyModels[archetype] ?? null;
+      const hitIntensity = activity.enemyHit * 1.8;
       enemy.visible = true;
-      enemyHalo.visible = enemyCue.guardian;
+      enemyPlaceholder.visible = activeModel === null;
+      enemyHalo.visible = activeModel === null && enemyCue.guardian;
+      for (const [kind, holder] of Object.entries(enemyModels)) {
+        if (!holder) continue;
+        const isActive = kind === archetype;
+        holder.visible = isActive;
+        applyEnemyModelHit(holder, enemyModelBaseEmissive, isActive ? hitIntensity : 0);
+      }
       enemyBodyMat.color.setHex(enemyCue.guardian ? CRYPT_PALETTE.slateMid : CRYPT_PALETTE.slateDeep);
       if (activity.enemyDefeat) {
         const progress = activity.enemyDefeat.progress;
@@ -438,7 +508,6 @@ export function createCryptStageRig(): CryptRig {
         enemy.scale.setScalar(baseScale * hitBump);
         enemy.rotation.y = reduced ? 0 : Math.sin(seconds * 1.3) * 0.12;
       }
-      const hitIntensity = activity.enemyHit * 1.8;
       enemyBodyMat.emissive.setHex(CRYPT_PALETTE.bone);
       enemyBodyMat.emissiveIntensity = hitIntensity;
       enemyBoneMat.emissive.setHex(CRYPT_PALETTE.bone);
@@ -450,6 +519,7 @@ export function createCryptStageRig(): CryptRig {
         ...inspect,
         enemyVisible: true,
         enemyArchetype: archetype,
+        enemyModel: activeModel ? "asset" : "placeholder",
         enemyHpRatio: enemyCue.hpRatio,
         enemyHit: activity.enemyHit,
       };
@@ -457,7 +527,12 @@ export function createCryptStageRig(): CryptRig {
       enemy.visible = false;
       enemyBodyMat.emissiveIntensity = 0;
       enemyBoneMat.emissiveIntensity = 0;
-      inspect = { ...inspect, enemyVisible: false, enemyArchetype: null, enemyHpRatio: 0, enemyHit: 0 };
+      for (const holder of Object.values(enemyModels)) {
+        if (!holder) continue;
+        holder.visible = false;
+        applyEnemyModelHit(holder, enemyModelBaseEmissive, 0);
+      }
+      inspect = { ...inspect, enemyVisible: false, enemyArchetype: null, enemyModel: null, enemyHpRatio: 0, enemyHit: 0 };
     }
 
     // Telegraph: distinct shape per kind, colour adapted to the shared colour-blind setting.
@@ -583,9 +658,25 @@ export function createCryptStageRig(): CryptRig {
 
   return {
     root,
+    attachEnemyModel: (archetype, gltf) => {
+      const previous = enemyModels[archetype];
+      if (previous) {
+        enemy.remove(previous);
+        disposeTree(previous);
+      }
+      const holder = prepareEnemyModel(archetype, gltf, enemyModelBaseEmissive);
+      enemyModels[archetype] = holder;
+      enemy.add(holder);
+      return holder;
+    },
     applyFrame,
     inspect: () => ({ ...inspect }),
     dispose: () => {
+      for (const holder of Object.values(enemyModels)) {
+        if (!holder) continue;
+        applyEnemyModelHit(holder, enemyModelBaseEmissive, 0);
+      }
+      enemyModelBaseEmissive.clear();
       disposeTree(disposeRoot);
       root.clear();
     },
