@@ -4,22 +4,41 @@ TowerRPG: a browser-served, mobile-first 3D idle/semi-interactive RPG set in a t
 
 ## Stack
 
-Node.js 20+ with the built-in `node:test` runner. No dependencies, so a fresh
-checkout needs no install step.
+- TypeScript + Vite 6, `three@0.188.0` (MIT), Node.js 20+ for tooling.
+- `node:test` (via `tsx` for TypeScript sources) as the unit-test runner.
+- WebGL2 is the default renderer for v1. `WebGPURenderer` is opt-in behind
+  `?quality=high&webgpu=1` (or `?renderer=webgpu`); `?forceWebGL=1` forces the
+  WebGL2 backend for QA.
 
 ## Commands
 
 ```bash
-npm test          # tests (what CI runs)
-npm start         # run the program
+npm install       # install dependencies (node_modules/)
+npm test          # unit tests (what CI/PR evidence runs)
+npm run typecheck # tsc --noEmit
+npm run build     # tsc --noEmit && vite build -> dist/
+npm run dev       # Vite dev server
+npm run preview   # serve the built bundle
+npm run spike:model   # inspect the hero GLB: size, gzip/brotli, chunks
+npm run spike:glb     # inspect the hero GLB: triangles, vertices, textures
+npm run spike:browser # headless Chromium CDP spike run against dist/ (requires Chrome/Chromium)
 ```
 
 ## Layout
 
-- `src/` — source.
+- `index.html`, `src/main.ts`, `src/app/boot.ts` — portrait-first app shell entry and boot.
+- `src/styles/app.css` — mobile HUD/app-shell styles (48 px touch targets, safe-area insets, reduced motion).
+- `src/game/budget/budgets.ts` — A3–A5 performance budgets and validators.
+- `src/game/render/` — quality flags (`quality.ts`), renderer creation (`renderer.ts`), scene stage.
+- `src/game/gltf/load-gltf.ts` — GLTF loading, scene stats and cleanup.
+- `src/game/spike/metrics.ts` — frame-time percentiles, transfer/budget summaries.
+- `spike/three-test/` — standalone Three.js spike harness page (`spike` entry in `vite.config.ts`).
+- `scripts/spike-*.mjs` — reproducible spike measurement scripts.
+- `public/assets/` — vendored stage assets (`hero_fighter_textured.glb`).
 - `test/` — `node:test` suite.
-- No GitHub Actions: the org bans all workflows. The test command above is the local gate.
-- `notes/INTAKE.md` — what this project is, why it exists and its policy.
+- `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).
+- No GitHub Actions workflow yet: the towerrpg Actions policy exception is being
+  landed separately; local `npm test` / `npm run build` evidence is the gate.
 
 ## Conventions
 
