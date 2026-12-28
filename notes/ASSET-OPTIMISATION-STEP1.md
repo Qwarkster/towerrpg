@@ -3,9 +3,10 @@
 Status: **delivered 2026-12-28** (step 1 of the pm-approved A5 asset optimisation plan,
 `notes/ASSET-OPTIMISATION.md`; approval record
 `agents/pm/artifacts/towerrpg/towerrpg-a5-asset-optimisation-approval-2026-12-28.md`).
-Owner: `generalist`; due 2027-01-04. Follow-ups: Step 2 (implementer: build script/gate +
-Three.js r188 loader wiring) and Step 3 (implementer/researcher: aligned reference-4G
-first-playable measurement, still unverified).
+Owner: `generalist`; due 2027-01-04. Follow-ups landed on `main` `58ea0be`: Step 2
+(implementer: build script/gate + Three.js r188 loader wiring) and Step 3
+(implementer/researcher: aligned reference-4G first-playable proxy measurement; physical
+devices remain UNVERIFIED).
 
 ## Deliverables
 
@@ -138,5 +139,7 @@ outputs live at `agents/generalist/work/towerrpg-a5/tools/qa-render.mjs` and
   normal map; the script passes `keepSolidTextures: true`.
 - The three meshopt GLBs reference no external URIs (all textures embedded); the decoder
   remains the self-hosted Three.js r188 `meshopt_decoder.module.js` (Step 2).
-- A5 first-playable timing and payload measurement are **not** claimed here; Step 3 must
-  record Three.js r188 WebGL2 numbers on the canonical reference-4G profile.
+- A5 first-playable timing and payload measurement are recorded in
+  `docs/ASSET-PIPELINE.md` §3 and `spike/three-test/results/*-three-r188.json` (headless
+  SwiftShader proxy: reference-4G cold median 2,013 ms, payload 1,064,534 B brotli /
+  1,172,380 B gzip -9); physical-device evidence remains UNVERIFIED.

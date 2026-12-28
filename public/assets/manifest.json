@@ -303,6 +303,6 @@
       "minPsnrDb": 31.83,
       "p95FgDiffMax": 4.0
     },
-    "caveat": "Headless SwiftShader WebGL2 proxy; A5 timing/first-playable measurement is Step 3 (implementer/researcher) and remains unverified until measured on the canonical reference-4G profile."
+    "caveat": "Headless SwiftShader WebGL2 proxy; A5 timing/first-playable was measured on the canonical reference-4G profile (Steps 3-4: cold median 2,013 ms, payload 1,064,534 B brotli / 1,172,380 B gzip -9; evidence in docs/ASSET-PIPELINE.md section 3 and spike/three-test/results/*-three-r188.json). Physical-device evidence (A3 60/30 fps, sustained thermal, device memory, battery, iOS/WebKit, physical mid-range Android over 4G timing, A4 representative draw calls) remains unverified."
   }
 }
