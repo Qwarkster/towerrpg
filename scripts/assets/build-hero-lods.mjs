@@ -8,7 +8,7 @@
 //   npm install --no-save --package-lock=false @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 @gltf-transform/functions@4.5.1 meshoptimizer@1.3.0
 //
 // Usage:
-//   node scripts/assets/build-hero-lods.mjs public/assets/hero_fighter_textured.glb \
+//   node scripts/assets/build-hero-lods.mjs assets/source/hero_fighter_textured.glb \
 //     public/assets/hero_fighter.lod0.meshopt.glb 78000 --normal=crease --angle=60 --uvweight=0.05 --level=high
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';

@@ -12,6 +12,7 @@
     "test": "node --import tsx --test test/*.test.mjs",
     "sim:balance": "node --import tsx scripts/balance-sim.mjs",
     "assets:build": "node scripts/build-assets.mjs",
+    "assets:verify": "node scripts/assets/verify-manifest.mjs",
     "spike:model": "node scripts/spike-model.mjs",
     "spike:browser": "node scripts/spike-browser.mjs",
     "spike:glb": "node scripts/spike-glb.mjs",
