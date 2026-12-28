@@ -288,8 +288,10 @@ npm test   # node --test test/ -> 2 pass / 0 fail
   override for `@gltf-transform/functions`’ `ndarray-pixels`) so `npm ci` and the
   runner work on this host and on Node 20+. No root dependency or root config was
   changed.
-- **No Actions workflow** was added; the towerrpg-only Actions exception has not
-  landed yet. Local `npm test` remains the gate.
+- **No Actions workflow** was added at PR #2 time; the towerrpg-only Actions exception
+  had not landed yet then. CI now exists (`.github/workflows/ci.yml`, `docs/CI.md`);
+  local `npm test` / `npm run build` evidence remains the merge gate (`require_ci:
+  false`).
 
 ## 8. Comparison input for the Three.js vs PlayCanvas decision
 

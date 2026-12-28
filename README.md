@@ -44,8 +44,9 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `public/assets/` — vendored stage assets (`hero_fighter_textured.glb`).
 - `test/` — `node:test` suite; `test/fixtures/hud/` — vendored HUD fixtures (dev/test only).
 - `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).
-- No GitHub Actions workflow yet: the towerrpg Actions policy exception is being
-  landed separately; local `npm test` / `npm run build` evidence is the gate.
+- CI runs from `.github/workflows/ci.yml` (towerrpg-only Actions exception,
+  `Qwarkster/agents#1748`); see `docs/CI.md`. Local `npm test` / `npm run build`
+  evidence in the PR body remains the merge gate (`require_ci: false`).
 
 ## Conventions
 

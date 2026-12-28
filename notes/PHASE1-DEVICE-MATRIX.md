@@ -1,7 +1,12 @@
 # TowerRPG Phase 1 device and performance matrix
 
-Status: plan — no physical-device measurements recorded yet. Owner: `pm`; drafted by
-`generalist`. Date: 2026-12-28.
+Status: plan — no physical-device measurements recorded yet. Phase 1 exit gate checked
+2026-12-28: **GO-with-conditions**
+(`agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7;
+independent review:
+`agents/reviewer/artifacts/towerrpg-phase1-exit-gate-review-2026-12-28.md`).
+Physical devices remain pending; A3/thermal/memory stay **unverified** if absent.
+Owner: `pm`; drafted by `generalist`. Date: 2026-12-28.
 
 ## Summary
 
@@ -9,9 +14,11 @@ The Phase 1 exit gate requires A3-A5 evidence on two Android phones and two iPho
 exact models and OS versions are pending human availability (scope amendment §5 item 2,
 `:145-147`). Until devices are provided, headless profile runs from PR #1 (Three.js) and
 PR #2 (PlayCanvas) are recorded as fallback evidence and the affected budgets stay
-**unverified**. This page defines the target matrix, what to measure, the run steps and
-the recording template mapped to proposal A3-A5 (`towerrpg-proposal.md:34-36`,
-`:257-276`) and the Phase 1 gate (`amendment:128-138`). It records no numbers itself.
+**unverified** (the 2026-12-28 exit-gate verdict is GO-with-conditions, `amendment` §7;
+A3/thermal/memory stay unverified if physical devices are absent). This page defines the
+target matrix, what to measure, the run steps and the recording template mapped to
+proposal A3-A5 (`towerrpg-proposal.md:34-36`, `:257-276`) and the Phase 1 gate
+(`amendment:128-138`). It records no numbers itself.
 
 ## 1. Target device matrix
 
@@ -53,14 +60,14 @@ Existing proxy runs (record these as fallback only):
   390x844 @ DPR 2 with SwiftShader. `--throttle` applies CDP cellular4g 1.6 Mbps down /
   750 kbps up / 150 ms RTT + 4x CPU; loopback HTTP, uncompressed, cache disabled. On the
   current shared host WebGL2 context creation failed (no display/X; SwiftShader
-  `xcb_connect`), so no browser numbers were obtained (PR #1 `notes/SPIKE-ENGINE.md:70-80`).
+  `xcb_connect`), so no browser numbers were obtained (PR #1 `notes/SPIKE-ENGINE.md:69-81`).
 - PlayCanvas (PR #2): `spike/playcanvas/scripts/run-spike.mjs` drives headless Chromium
   131 with ANGLE Vulkan SwiftShader. Profiles: `desktop` (1280x720, DPR 1), `mobile`
   (390x844, DPR 2), `mobile-4g` (390x844, DPR 2, CDP 9 Mbps down / 1.5 Mbps up / 40 ms
   RTT + 4x CPU); loopback HTTP, uncompressed, `no-store`. Measured 4G first hero frame
   median **11,828.8 ms** (meshopt 9.09 MB asset) and **33,058.6 ms** (original 34 MB),
   1 forward draw call, rAF medians 279-643 ms on software rendering
-  (`notes/SPIKE-ENGINE-PLAYCANVAS.md:135-205`, `:248-292`).
+  (`notes/SPIKE-ENGINE-PLAYCANVAS.md:135-205`, `:248-294`).
 
 Explicit limits:
 
@@ -82,7 +89,7 @@ Explicit limits:
 
 ## 4. Run steps
 
-Applies once PR #1 and PR #2 land; on their branches, check out the branch first. Node
+PR #1 and PR #2 are merged on `main` (`b35c557`); run these on `main`. Node
 20+ is required (`engines`), though this host may be Node 18.19.1 (warning only).
 
 A. Build and unit gate (before any device pass):
@@ -153,23 +160,30 @@ Budget map for verdicts (proposal A3-A5 `:34-36`; table 6 `:267-275`):
 | Budget | Target | Gated by |
 | --- | --- | --- |
 | A3 | High 60 fps (render scale 0.75-1.0, DPR cap 2); mid 30-60 adaptive (0.5-0.85); low 30, reduced effects, shadows off | Physical device frame time; proxy only as relative signal |
-| A4 | Draw calls 100-200 mobile (working 150-200; low tier 100); textures <=2048 chars/props, <=4096 atlas | Representative scene stats; single-hero spike gives 1 draw call and does not test the budget (`notes/SPIKE-ENGINE-PLAYCANVAS.md:306-307`) |
+| A4 | Draw calls 100-200 mobile (working 150-200; low tier 100); textures <=2048 chars/props, <=4096 atlas | Representative scene stats; single-hero spike gives 1 draw call and does not test the budget (`notes/SPIKE-ENGINE-PLAYCANVAS.md:308-309`) |
 | A5 | <=3-5 MB gzip first playable; <=20 MB gzip before first combat; first playable <5 s on mid-range Android over 4G | Bundle/asset bytes + load timing on the 4G profile |
 | Context loss | Recover from `webglcontextlost` with state intact on the server | Injection test |
 
-Phase 1 exit gate (`amendment:128-138`) — status at 2026-12-28:
+Phase 1 exit gate (`amendment:128-138`) — verdict **GO-with-conditions** recorded
+2026-12-28 (`amendment` §7; independent review
+`agents/reviewer/artifacts/towerrpg-phase1-exit-gate-review-2026-12-28.md`):
 
 - Spike report on the device matrix (2 Android + 2 iPhone, or documented fallback with
-  limits): **pending** human device availability; PlayCanvas headless proxy measured
-  (above), Three.js browser numbers **pending** (host WebGL2 limitation).
+  limits): **PARTIAL** — physical devices remain **pending** human device availability
+  (A3/thermal/memory stay **unverified** if devices are absent); PlayCanvas headless
+  proxy measured (above), Three.js browser numbers **pending** (host WebGL2 limitation).
 - `hero_fighter_textured.glb` loads in harness; first playable <5 s mid Android/4G or
   documented adjusted plan: **not met** on emulated 4G so far — 11.83 s meshopt /
   33.06 s original on the 9 Mbps profile; asset decimation/LOD or adjusted plan needed
-  regardless of engine (`notes/SPIKE-ENGINE-PLAYCANVAS.md:312-319`).
-- 60/30 fps targets (A3) met or plan adjusted: **pending** physical devices.
+  regardless of engine (`notes/SPIKE-ENGINE-PLAYCANVAS.md:314-321`; `amendment` §7.3
+  item 2).
+- 60/30 fps targets (A3) met or plan adjusted: **pending** physical devices (unverified
+  if absent).
 - Draw-call/texture budgets recorded: partially (single hero: 1 draw call, 3 embedded
-  PNG textures; not representative).
-- Engine lock after spike: **pending** `pm` decision; advised default Three.js r188.
+  512×512 PNG textures; not representative).
+- Engine lock after spike: **Three.js r188 (`three@0.188.0`, pinned)** recorded in
+  `amendment` §7.2, pending web/human confirmation; PlayCanvas 2.25 remains the
+  credible fallback.
 
 ## Limits and follow-ups
 
@@ -177,4 +191,5 @@ Phase 1 exit gate (`amendment:128-138`) — status at 2026-12-28:
 - Harness gaps to close before the gate: context-loss injection, JS heap/process
   memory capture, a LAN-bind option for the PlayCanvas static server, and aligned
   throttle profiles between the two engines.
-- Device access and the engine lock are human/`pm` decisions (amendment §5).
+- Device access is a human decision (amendment §5); the engine lock is recorded as
+  Three.js r188 pending web/human confirmation (`amendment` §7.2).

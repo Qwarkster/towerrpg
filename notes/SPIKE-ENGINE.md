@@ -31,7 +31,7 @@ this PR; it does not replace `notes/SPIKE-ENGINE-PLAYCANVAS.md` (P1-D).
 
 ```bash
 npm ci                                   # or npm install; Node 20+ required (this host has 18.19.1)
-npm test                                 # 16 node:test cases, TypeScript loaded with tsx
+npm test                                 # 124 node:test cases (16 at PR #1 time), TypeScript loaded with tsx
 npm run build                            # tsc --noEmit && vite build -> dist/
 node scripts/spike-model.mjs             # GLB size/compression/chunk counts
 node scripts/spike-glb.mjs               # triangles/vertices/textures/extensions
@@ -58,8 +58,9 @@ Budget findings from those numbers:
   gzip). `before_first_combat` 20 MiB gzip passes for one hero + bundle (10.5 MiB + 0.34
   MiB). The GLB needs the Phase 2 optimisation pass (meshopt/Draco + KTX2) or a
   compressed copy before the first-playable gate.
-- Texture maps are 1K PNGs inside the GLB (no authored sizes >2048), so the 2048/4096
-  texture budget is currently satisfied; KTX2 would cut the 10 MB gzip further.
+- Texture maps are 3× 512×512 embedded PNGs inside the GLB (no authored sizes >2048),
+  so the 2048/4096 texture budget is currently satisfied; KTX2 would cut the 10 MB gzip
+  further.
 - 310k triangles for one hero mesh is heavy for low tier; meshopt/Draco reconstruction
   plus LOD/simplification (meshoptimizer is present transitively) is the Phase 2 lever.
 - Repo size: the vendored copy is 34 MB; a compressed hero copy is tracked as a
