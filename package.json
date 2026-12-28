@@ -1,0 +1,15 @@
+{
+  "name": "towerrpg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TowerRPG: a browser-served, mobile-first 3D idle/semi-interactive RPG set in a tower, dungeon, cave or mountain (Three.js + TypeScript + Vite).",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
