@@ -2,53 +2,63 @@
 
 Status: implemented 2026-12-28 (pm-approved A5 plan, `notes/ASSET-OPTIMISATION.md`,
 approval record `agents/pm/artifacts/towerrpg/towerrpg-a5-asset-optimisation-approval-2026-12-28.md`).
-Owners: implementer (Steps 2–3), generalist (Step 1 visual QA).
+Owners: implementer (Steps 2–3), generalist (Step 1 visual QA). Landed Step 1
+artifacts and visual QA: `notes/ASSET-OPTIMISATION-STEP1.md` (manifest schema
+`towerrpg.asset-manifest/v1`).
 
 ## 1. Deterministic build and manifest (Step 2)
 
 - Authoring source: `assets/source/hero_fighter_textured.glb` (33,981,712 B, sha256
   `7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3`). It was moved out
-  of `public/` so the 34 MB source is not shipped at runtime.
-- Build command (Node 20+; tooling is devDependency-only, no runtime dependency):
-  `npm run assets:build -- --date 2026-12-28` (or `node scripts/build-assets.mjs`).
-- Pipeline: read source GLB; clear per-corner `NORMAL`; `weld` by identical
-  position/UV; meshoptimizer `simplify` (`ratio` 0.25 / 0.08 / 0.035, `error` 0.001);
-  recompute area-weighted smooth normals grouped by exact position; `meshopt`
-  (`level: medium`, position 14 bits / normal 8 bits / texcoord 10 bits) which writes
-  `EXT_meshopt_compression` + `KHR_mesh_quantization`; retain the material and all 3
-  PNG textures.
-- Outputs under `public/assets/`: `hero_fighter.lod0.meshopt.glb`,
-  `hero_fighter.lod1.meshopt.glb`, `hero_fighter.lod2.meshopt.glb`, and
-  `manifest.json`. Re-running with a fixed `--date` produces byte-identical GLBs and
-  manifest (verified by comparing two builds).
-- Manifest records: schema, date, source path/sha256/bytes, decoder (three@0.188.0
-  module import path/sha256/bytes/gzip), pipeline tool versions + command + parameters,
-  approved budget policy, per-LOD path/role/lod/sha256/raw bytes/gzip -9 bytes/
-  triangles/vertices/extensions/tool+version+command/date/budget ceilings + verdict,
-  and totals including LOD0 + decoder payload.
+  of `public/` so the 34 MB source is not shipped at runtime; the manifest records
+  `source.runtimeShipped: false`.
+- Authoritative pipeline: `scripts/assets/build-hero-lods.mjs` (Step 1; deterministic
+  merge-by-position + UV-seam-preserving permissive meshoptimizer `simplifyWithAttributes`
+  decimation to 78,000 / 31,500 / 15,000 target triangles + area-weighted crease-60
+  normals + `meshopt({ level: 'high' })`, writing `EXT_meshopt_compression` +
+  `KHR_mesh_quantization` while retaining material `Default` and all 3 source PNGs
+  byte-identical). Manifest: `public/assets/manifest.json`
+  (`towerrpg.asset-manifest/v1`).
+- Rebuild (Node 20+; tooling is devDependency-only, no runtime dependency):
+  `npm run assets:build` (`scripts/build-assets.mjs`) invokes the Step 1 script for
+  LOD0/1/2 from `assets/source/hero_fighter_textured.glb` into `public/assets/`, then
+  runs `scripts/assets/verify-manifest.mjs`. Re-running reproduces byte-identical GLBs
+  (LOD0 `743e0fa9…0936`, LOD1 `3c64faa0…aaa5`, LOD2 `96cf124e…d02f`) and leaves the
+  manifest unchanged.
+- Verifier: `npm run assets:verify` or `node scripts/assets/verify-manifest.mjs`
+  (local, no network).
+- Manifest records: schema, date, source path/sha256/bytes/texture PNG sha256s, pipeline
+  script/tool versions/command template and per-asset commands, approved budget policy,
+  per-LOD path/role/LOD/sha256/raw bytes/gzip -9 bytes/triangles/vertices/extensions/
+  tool+version+command/date/budget ceilings+checks+verdict, QA metric pointers and
+  totals.
 - `node:test` gate: `test/assets-gate.test.mjs` (runs as part of `npm test`, entirely
-  local/no network) validates manifest hashes, exact sha256 against files, triangle/
-  vertex ceilings, raw/gzip ceilings, `EXT_meshopt_compression` +
-  `KHR_mesh_quantization` in `extensionsUsed` and `extensionsRequired`, 3 preserved
-  textures, total production hero raw <=3,000,000 B, single binary <=2 MB raw /
-  <=1.5 MB gzip unless pm-approved, total `public/assets` <=3,500,000 B, no 34 MB
-  source under `public/`, no Git LFS, self-hosted decoder match to `three@0.188.0`,
-  and loader/asset wiring. gzip sizes are recomputed with a small tolerance because
-  Node 18 vs Node 20 zlib patches differ by a few bytes; sha256 is exact.
+  local/no network) validates the landed manifest schema/provenance, exact sha256/bytes
+  and `gzip -9 -c` bytes against files, triangle/vertex ceilings, raw/gzip ceilings,
+  `EXT_meshopt_compression` + `KHR_mesh_quantization` in `extensionsUsed` and
+  `extensionsRequired`, 3 embedded source PNGs byte-identical (`material Default`),
+  total production hero raw <=3,000,000 B, no single asset >2 MB raw / >1.5 MB gzip
+  without pm approval, `public/assets/` contains exactly `manifest.json` + 3 LODs
+  (<=3,500,000 B total; no 34 MB source under `public/`), no Git LFS, self-hosted
+  decoder match to `three@0.188.0` (sha256, module export), and loader/asset wiring;
+  LOD0 + decoder gzip <=3 MB first-playable target / <=5 MB ceiling. gzip sizes are
+  recomputed with the system `gzip -9 -c` so they match the manifest exactly.
 
-### Built asset measurements (2026-12-28)
+### Built asset measurements (landed Step 1 artifacts, 2026-12-28)
 
 | LOD | Triangles | Vertices | Raw bytes | gzip -9 bytes | ceils (tris/verts/raw/gzip) | verdict |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
-| LOD0 | 77,676 | 47,887 | 938,788 | 801,361 | <=80k / <=50k / <=1.20 MB / <=1.20 MB (target <=0.90 MB) | pass |
-| LOD1 | 24,856 | 18,942 | 637,496 | 585,986 | <=32k / <=20k / <=0.80 MB / <=0.65 MB | pass |
-| LOD2 | 10,874 | 8,906 | 530,064 | 507,666 | <=16k / <=10k / <=0.65 MB / <=0.55 MB | pass |
+| LOD0 | 78,000 | 46,073 | 886,476 | 774,220 | <=80k / <=50k / <=1.20 MB / <=1.20 MB (target <=0.90 MB) | pass |
+| LOD1 | 31,500 | 19,380 | 629,040 | 585,027 | <=32k / <=20k / <=0.80 MB / <=0.65 MB | pass |
+| LOD2 | 15,000 | 9,728 | 532,960 | 510,835 | <=16k / <=10k / <=0.65 MB / <=0.55 MB | pass |
 
-Total production hero binaries: 2,106,348 B raw / 1,895,013 B gzip -9 (limit 3 MB raw).
-LOD0 + decoder: 967,777 B raw / 809,112 B gzip (first-playable asset payload accounting;
+Total production hero binaries: 2,048,476 B raw / 1,870,082 B gzip -9 (limit 3 MB raw).
+LOD0 + decoder: 915,465 B raw / 781,882 B gzip -9 (first-playable asset payload accounting;
   app JS/CSS measured separately in the harness below).
-The LOD0 gzip value is under the 0.90 MB target; the 3 PNG textures are preserved.
-The 50% LOD fallback remains pre-approved if visual QA of Step 1 rejects these derivatives.
+All three LODs pass the Step 1 visual QA against the original
+(`notes/ASSET-OPTIMISATION-STEP1.md`); the pre-approved 50% LOD fallback was not needed.
+The LOD0 gzip value is under the 0.90 MB target; the 3 PNG textures are preserved
+byte-identical.
 
 ### Three.js r188 meshopt wiring
 
@@ -59,7 +69,7 @@ package, bundled same-origin by Vite; no CDN/network request) and calls
 is `./assets/hero_fighter.lod0.meshopt.glb` (`src/app/assets.ts`); the spike page
 defaults to the same URL. The vendored decoder sha256 is
 `09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47`, 28,989 B raw /
-7,751 B gzip on Node 20.
+7,662 B gzip -9.
 
 ## 2. Aligned browser harness (Step 3)
 
@@ -97,9 +107,12 @@ node scripts/spike-browser.mjs --target spike --runs 1   # legacy asset/frame ha
   and A5 verdicts.
 - Screenshots default to `spike/three-test/out/`; `--out <path>` writes the JSON report.
 - Representation caveat: after main #13 merged, the measured app stage is the Tier 1
-  crypt scene (hero + crypt environment/enemies; 19 draw calls / 78,330 triangles / 4
-  textures), not the A4 representative 100–200 draw-call scene. A4 draw calls are
-  recorded separately (`summary.representativeSceneDrawCalls`) and NOT validated here.
+  crypt scene (hero + crypt environment/enemies; 4 textures). `renderer.info` shows
+  13–19 render calls / 78,518–78,654 triangles depending on whether the capture lands
+  on frame 2 (enemy placeholder not yet visible: 13 calls / 78,518 tris) or frame 3
+  (enemy visible: 19 calls / 78,654 tris); the hero LOD0 is 78,000 triangles in every
+  run and the crypt environment is 518 triangles. A4 representative-scene draw calls
+  are recorded separately (`summary.representativeSceneDrawCalls`) and NOT validated here.
 
 ### Headless WebGL2 on the home host
 
@@ -114,28 +127,31 @@ Verified WebGL2 renderer string: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Devic
 sustained thermal, real cellular/Wi-Fi, device memory and iOS/WebKit remain unverified
 until physical devices are provided.
 
-## 3. Recorded evidence (2026-12-28, Three.js r188 / WebGL2 headless proxy)
+## 3. Recorded evidence (2026-12-28, Three.js r188 / WebGL2 headless proxy, landed Step 1 LODs)
 
 Committed evidence JSON + screenshots:
 `spike/three-test/results/reference-4g-three-r188.json` (+ `reference-4g/` PNGs) and
 `spike/three-test/results/stress-4g-three-r188.json` (+ `stress-4g/` PNGs). The JSON
-`commit` field names the code commit the dist was built from.
+`commit` field names the code commit the dist was built from (`02afe42`).
 
 | Profile | Runs | First playable (nav -> first frame) | Boot complete | First frame after asset | Payload (br) | LOD0 br asset | Decode/parse | Context loss | Heap (post-load) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference-4g cold | 3 | median **1,856 ms** (min 1,774 / max 1,904) | median 1,627 ms | median 234 ms (max 261) | **1,096,983 B** | 774,593 B | median 110.2 ms | 3/3 pass | 8.4–9.1 MB |
-| reference-4g warm | 1 | **950 ms** | 759 ms | 193 ms | 1,096,983 B logical (HTML 565 B served, assets cache-hit) | cache hit | 96.1 ms | pass | 11.4 MB |
-| stress-4g cold (`--throttle`) | 3 | median **6,504 ms** (min 6,489 / max 6,507) | median 6,285 ms | median 226 ms (max 227) | 1,096,983 B | 774,593 B | median 99.1 ms | 3/3 pass | 6.3–9.2 MB |
-| stress-4g warm (`--throttle`) | 1 | **990 ms** | 805 ms | 189 ms | HTML served, assets cache-hit | cache hit | 96.5 ms | pass | 8.5 MB |
+| reference-4g cold | 3 | median **2,013 ms** (min 1,855 / max 2,046) | median 1,722 ms | median 281 ms (max 330) | **1,064,534 B** | 742,144 B | median 118.6 ms | 3/3 pass | 8.1–8.4 MB |
+| reference-4g warm | 1 | **1,116 ms** | 866 ms | 252 ms | 1,064,534 B logical (HTML 563 B served, assets cache-hit) | cache hit | 151 ms | pass | 10.4 MB |
+| stress-4g cold (`--throttle`) | 3 | median **6,380 ms** (min 6,344 / max 6,524) | median 6,157 ms | median 228 ms (max 251) | 1,064,534 B | 742,144 B | median 106.4 ms | 3/3 pass | 7.7–8.2 MB |
+| stress-4g warm (`--throttle`) | 1 | **1,183 ms** | 992 ms | 196 ms | HTML served, assets cache-hit | cache hit | 77.3 ms | pass | 8.7 MB |
 
-- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 1,856 ms;
-  all 3 cold runs <=1,904 ms); first-playable gzip payload <=3 MB target / <=5 MB
-  ceiling **pass** (1,096,983 B brotli; 1,071.3 KiB); context-loss recovery **pass**.
-- Stress-4g revised A5: cold <=9,000 ms **pass**; warm <=5,000 ms **pass**; payload
-  <=2 MB gzip **pass** (1,096,983 B; also under 1.5 MB target).
-- `renderer.info`: 19 render calls, 78,330 triangles, 4 textures in all runs (Tier 1
-  crypt stage: hero + environment/enemies after main #13); representative-scene A4
-  draw calls are not measured here and are recorded separately.
+- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 2,013 ms;
+  all 3 cold runs <=2,046 ms); first-playable gzip payload <=3 MB target / <=5 MB
+  ceiling **pass** (1,064,534 B brotli; 1,039.6 KiB); context-loss recovery **pass**.
+- Stress-4g revised A5: cold <=9,000 ms **pass** (median 6,380 ms); warm <=5,000 ms
+  **pass** (1,183 ms); payload <=2 MB gzip **pass** (1,064,534 B; also under 1.5 MB
+  target).
+- `renderer.info`: 13–19 render calls, 78,518–78,654 triangles, 4 textures (Tier 1
+  crypt stage: hero LOD0 78,000 tris + environment 518 tris + enemy placeholder 136
+  tris when visible); variance is the enemy placeholder's visibility at frame-2 vs
+  frame-3 capture, not asset payload. Representative-scene A4 draw calls are not
+  measured here and are recorded separately.
 - Serving used brotli quality 11 for all 7 cold requests (HTML, 2 CSS, 3 JS chunks,
   LOD0 GLB); gzip -9 is the fallback. All payload/budget byte observations are from
   `performance` resource entries and the server request log; screenshots are 780x1688
@@ -147,10 +163,11 @@ Committed evidence JSON + screenshots:
 
 ```bash
 npm ci
-npm test                                   # includes test/assets-gate.test.mjs
+npm test                                       # includes test/assets-gate.test.mjs
 npm run typecheck
 npm run build
-npm run assets:build -- --date 2026-12-28  # needs Node 20+; deterministic rebuild
+node scripts/assets/verify-manifest.mjs        # or: npm run assets:verify
+npm run assets:build                           # needs Node 20+; byte-identical deterministic rebuild
 node scripts/spike-browser.mjs --profile reference-4g --target app --runs 3 --warm 1 \
   --screenshot-dir spike/three-test/results/reference-4g \
   --out spike/three-test/results/reference-4g-three-r188.json
@@ -158,3 +175,7 @@ node scripts/spike-browser.mjs --throttle --target app --runs 3 --warm 1 \
   --screenshot-dir spike/three-test/results/stress-4g \
   --out spike/three-test/results/stress-4g-three-r188.json
 ```
+
+Build tooling (`gltf-transform` / meshoptimizer / Vite) needs Node >=20 (CI uses
+Node 20); the home host's default `/usr/bin/node` is v18.19.1, so run the build tooling
+with Node 20 (e.g. Node v20.20.2 on PATH).

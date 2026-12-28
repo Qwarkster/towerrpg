@@ -19,7 +19,8 @@ npm run typecheck # tsc --noEmit
 npm run build     # tsc --noEmit && vite build -> dist/
 npm run dev       # Vite dev server
 npm run preview   # serve the built bundle
-npm run assets:build  # deterministic LOD0/LOD1/LOD2 meshopt build + manifest (Node 20+)
+npm run assets:build  # deterministic Step 1 LOD0/LOD1/LOD2 rebuild + manifest verification (Node 20+)
+npm run assets:verify # verify public/assets/manifest.json and LOD artifacts offline
 npm run spike:browser -- --profile reference-4g --target app --runs 3 --warm 1  # A5 harness
 npm run spike:model   # inspect the production LOD0 GLB: size, gzip/brotli, chunks
 npm run spike:glb     # inspect the production LOD0 GLB: triangles, vertices, textures
@@ -42,8 +43,8 @@ npm run spike:browser # headless Chromium CDP spike run against dist/ (requires 
 - `src/game/gltf/load-gltf.ts` — GLTF loading, scene stats and cleanup.
 - `src/game/spike/metrics.ts` — frame-time percentiles, transfer/budget summaries.
 - `spike/three-test/` — standalone Three.js spike harness page (`spike` entry in `vite.config.ts`).
-- `scripts/build-assets.mjs` — deterministic LOD0/LOD1/LOD2 meshopt asset build + `public/assets/manifest.json`; `scripts/spike-*.mjs` — reproducible measurement scripts (`scripts/spike-browser.mjs` supports `--profile reference-4g` and `--throttle` stress profiles; see `docs/ASSET-PIPELINE.md`).
-- `public/assets/` — production meshopt LOD hero GLBs and `manifest.json` (`assets/source/` keeps the 34 MB authoring source out of runtime).
+- `scripts/assets/build-hero-lods.mjs` — authoritative Step 1 deterministic hero LOD pipeline; `scripts/assets/verify-manifest.mjs` — offline manifest verifier; `scripts/build-assets.mjs` — `npm run assets:build` wrapper; `scripts/spike-*.mjs` — reproducible measurement scripts (`scripts/spike-browser.mjs` supports `--profile reference-4g` and `--throttle` stress profiles; see `docs/ASSET-PIPELINE.md`).
+- `public/assets/` — production meshopt LOD hero GLBs (LOD0 78,000 tris / 886,476 B raw / 774,220 B gzip -9) and `towerrpg.asset-manifest/v1` `manifest.json` (`assets/source/` keeps the 34 MB authoring source out of runtime).
 - `test/` — `node:test` suite; `test/fixtures/hud/` — vendored HUD fixtures (dev/test only).
 - `notes/` — project docs (`INTAKE.md`, `SPIKE-ENGINE.md`, `OVERVIEW.md`, ...).
 - CI runs from `.github/workflows/ci.yml` (towerrpg-only Actions exception,
