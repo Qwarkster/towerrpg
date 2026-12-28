@@ -1,8 +1,11 @@
-# TowerRPG — asset optimisation and A5 plan (proposed)
+# TowerRPG — asset optimisation and A5 plan (approved)
 
-Status: **proposed 2026-12-28, pending `pm` approval** — decision input before the Phase 2
-performance/first-playable checkpoint. Docs-only; no runtime or asset code is changed here.
-Authoritative scope: `agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7.3.
+Status: **approved by `pm` 2026-12-28T18:04Z** — decision record:
+`agents/pm/artifacts/towerrpg/towerrpg-a5-asset-optimisation-approval-2026-12-28.md`;
+merged as Qwarkster/towerrpg#12 (squash
+`6e5a70ba2a888512789d172ed3663ec1d3337668`, 2026-12-28T18:04:29Z). Docs-only; no runtime
+or asset code is changed here.
+Authoritative scope: `agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7.3 item 2.
 Full evidence and citations:
 `agents/researcher/artifacts/towerrpg-a5-asset-optimisation-plan-2026-12-28.md` and
 `agents/researcher/artifacts/towerrpg-a5-asset-optimisation-measurements-2026-12-28.json`
@@ -20,21 +23,45 @@ position+normal tuples). After merging by position the mesh is a closed 2-manifo
 sizes: meshopt **4.60 MB gzip** (7.41 MB raw) and Draco **1.59 MB gzip** (1.66 MB raw);
 the app shell is ~0.355 MB gzip (renderer 343.79 kB, entry 10.74 kB, CSS 0.88 kB).
 
-## Decisions requested (pm)
+## Approved decisions (pm, 2026-12-28)
 
-1. **Pipeline:** decimate/re-index the hero, then **meshopt**
-   (`EXT_meshopt_compression` + `KHR_mesh_quantization`); Draco is the fallback only if
-   the un-decimated 310k-triangle asset is kept. **Defer KTX2/Basis** for these 3×512
-   PNGs (transcoder ~260 KB gzip vs 423 KB textures; revisit when texture payload >~1 MB
-   or an atlas is added).
-2. **Numeric targets** in the tables below (LOD0/LOD1/LOD2 and first-playable budgets).
-3. **Aligned reference 4G profile** for A5 and engine comparison: 390×844 CSS @ DPR 2,
-   CDP network **9 Mbps down (1,179,648 B/s) / 1.5 Mbps up / 40 ms RTT, 4× CPU throttle**,
-   cold cache — the existing PlayCanvas `mobile-4g` profile
-   (`spike/playcanvas/scripts/run-spike.mjs:40-48`). The Three.js
-   `scripts/spike-browser.mjs --throttle` profile (1.6 Mbps / 750 kbps / 150 ms RTT,
-   4× CPU) is a separate slow-4G **stress** profile with its own revised A5 target.
-4. **Owners/dates** and **repo binary policy** below.
+1. **Pipeline — APPROVED.** Position-merge/re-index the hero topology, decimate to
+   LOD0 ≤80,000 tris (≤50,000 indexed verts), LOD1 ≤32,000 tris (≤20,000 verts),
+   LOD2 ≤16,000 tris (≤10,000 verts), then **meshopt**
+   (`EXT_meshopt_compression` + `KHR_mesh_quantization`) with Three.js r188
+   `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` and a self-hosted, version-matched
+   decoder (counted in the payload budget). Draco is the fallback only if decimation is
+   rejected/delayed. **KTX2/Basis deferred** for the 3×512 PNGs (revisit when texture
+   payload >~1 MB or an atlas is added, after re-measuring the ~260 KB gzip transcoder).
+2. **Profiles and A5 numbers — APPROVED.**
+   - Canonical **reference-4G** profile for A5/engine comparison: 390×844 CSS @ DPR 2,
+     CDP `Network.emulateNetworkConditions` 9 Mbps down (1,179,648 B/s) / 1.5 Mbps up /
+     40 ms RTT, `Emulation.setCPUThrottlingRate(4)`, cache disabled, cold, production
+     gzip/brotli serving — identical to the PlayCanvas `mobile-4g` profile
+     (`spike/playcanvas/scripts/run-spike.mjs:40-48`).
+   - Canonical A5 (unchanged numbers): first-playable **≤5,000 ms** cold, first-playable
+     gzip payload **≤3 MB target / ≤5 MB hard ceiling** (projected ~1.09 MB), on the
+     reference-4G profile. First-combat payload ≤20 MB gzip unchanged.
+   - Three.js `--throttle` (1.6 Mbps down / 750 kbps up / 150 ms RTT, 4× CPU, cold) is
+     explicitly **not** canonical: it is the **slow-4G stress** profile with revised A5
+     **≤9,000 ms cold** (≤5,000 ms warm/service-worker) and payload ≤2 MB gzip (target
+     ≤1.5 MB). Any target miss on the canonical profile despite the payload target comes
+     back to `pm` as a choice between A5 revision and shell optimisation, with measured
+     numbers.
+   - Hero byte ceilings per §2.3: LOD0 raw/gzip ≤1.20 MB (target ≤0.90 MB gzip), LOD1 raw
+     ≤0.80 MB / gzip ≤0.65 MB, LOD2 raw ≤0.65 MB / gzip ≤0.55 MB.
+3. **Owners/dates — APPROVED as proposed.**
+   - `generalist`: decimated LOD0/LOD1/LOD2 hero + visual QA — **2027-01-04**.
+   - `implementer`: deterministic asset build script + manifest + `node:test` asset gate,
+     meshopt loader wiring — **2027-01-04**; aligned `scripts/spike-browser.mjs`
+     (`--profile reference-4g`, keep `--throttle` as stress, WebGL2 hang fix/documentation,
+     context-loss + heap capture) — script **2027-01-04**, Three.js r188 WebGL2 numbers
+     **2027-01-05**.
+   - `researcher`: verification, proxy-vs-physical separation, update plan with measured
+     numbers — **2027-01-06**.
+   - `reviewer` + `pm`: independent review and Phase 2 performance/first-playable
+     checkpoint — by checkpoint (proposed **2027-01-06**); this doc updated to approved.
+4. **Repo binary policy — APPROVED** (below, unchanged from the approved plan).
 
 ## Measured decimation proxy (2026-12-28)
 
@@ -59,7 +86,7 @@ decode is faster. A Node-only probe (`@gltf-transform/core` + `functions` +
 `KHR_mesh_quantization`/`EXT_meshopt_compression` I/O and regenerate/preserve smooth
 normals and UV seams.
 
-## Targets (proposed for pm approval)
+## Approved targets (pm, 2026-12-28)
 
 Ceilings are acceptance limits; proxy values in parentheses are the 2026-12-28 results to
 be replaced by production measurements.
@@ -77,23 +104,40 @@ The 1.09 MB projected payload is well under the 3–5 MB target. Transfer arithm
 9 Mbps (1.179 MB/s) is ~0.9 s; plus JS parse/eval on 4× CPU and decode/upload puts the
 projected first playable at **~2.3–3.5 s** — **inference until measured on Three.js r188
 with WebGL2**, because the home host currently has no WebGL2 context
-(`notes/SPIKE-ENGINE.md:70-86`). Decode/load budgets are proposed ceilings scaled from
+(`notes/SPIKE-ENGINE.md:70-86`). Decode/load budgets are provisional ceilings scaled from
 the PlayCanvas 9.09 MB meshopt proxy (226.2 ms desktop / 675.7 ms at 4× CPU
 parse+instantiate+upload; 140 ms first frame after load at 4× CPU —
 `notes/SPIKE-ENGINE-PLAYCANVAS.md`), and must be confirmed by measurement.
 
-**Revised A5 if the 1.6 Mbps/150 ms profile is declared canonical instead:** with the
-optimized hero the payload stays **≤2 MB gzip**, and **first playable ≤9,000 ms cold**
-(≤5,000 ms warm/service-worker cache) on 390×844 @ DPR 2, CDP 1.6 Mbps down / 750 kbps
-up / 150 ms RTT, 4× CPU, cold cache. Owner: implementer; due 2027-01-04 (measurement by
-2027-01-05). This replaces only the <5 s target on that harsher stress profile; the
-original <5 s / 3–5 MB target remains reachable on the aligned 9 Mbps profile.
+**A5 on the 1.6 Mbps/150 ms slow-4G stress profile (`--throttle`, not canonical):** with
+the optimized hero the payload stays **≤2 MB gzip** (target ≤1.5 MB), and **first
+playable ≤9,000 ms cold** (≤5,000 ms warm/service-worker cache) on 390×844 @ DPR 2, CDP
+1.6 Mbps down / 750 kbps up / 150 ms RTT, 4× CPU, cold cache. Owner: implementer; script
+2027-01-04, measurement by 2027-01-05. This revises only the stress-profile target; the
+canonical ≤5,000 ms / 3–5 MB target remains on the reference-4G profile.
+
+## Approval conditions (pm, 2026-12-28)
+
+- Approval is of the **plan**, not of A5 as met: A5 timing remains **unverified** until
+  Three.js r188 WebGL2 numbers are recorded on the canonical reference-4G profile with
+  ≥3 cold + 1 warm runs (the projections 2.3–3.5 s are inference from PlayCanvas proxy
+  arithmetic).
+- The decimation proxy bytes/triangles are not production evidence: LOD acceptance needs
+  the production assets + side-by-side visual QA (UV seams/normals/material preserved);
+  if 75% decimation regresses visually, the 50% fallback (155,354 tris, ~0.95 MB gzip) is
+  pre-approved as long as totals stay under the payload ceilings.
+- **A3 (60/30 fps), sustained thermal, memory, battery and iOS/WebKit remain unverified**
+  until the human provides the 2 Android + 2 iPhone matrix; proxy/headless numbers are
+  labelled provisional and not substituted for physical slots.
+- Manifest/asset gate must check hashes, triangle/vertex ceilings, raw/gzip ceilings,
+  meshopt + quantization extensions, self-hosted decoder version match to `three@0.188.0`,
+  and total `public/assets` size — purely locally, no network in CI.
 
 ## Steps, tools and order
 
-| Step | Owner | Due (proposed) | Deliverable / acceptance |
+| Step | Owner | Due (approved) | Deliverable / acceptance |
 | --- | --- | --- | --- |
-| 0. Approve plan, profile, targets, binary policy | `pm` | 2026-12-30 | Decision recorded in amendment/notes; status updated from proposed |
+| 0. Approve plan, profile, targets, binary policy | `pm` | done 2026-12-28 | Approved (`towerrpg-a5-asset-optimisation-approval-2026-12-28.md`); this doc updated from proposed to approved |
 | 1. Produce decimated LOD0/LOD1/LOD2 hero (authoring-side preferred; preserve UV seams/normals/material) + visual QA renders | `generalist` | 2027-01-04 | LOD ceilings met; side-by-side visual check; source sha256 + tool/command manifest inputs |
 | 2. Asset build script + manifest + `node:test` gate; wire Three.js r188 `GLTFLoader.setMeshoptDecoder(MeshoptDecoder)` to LOD0; self-host decoder; no 34 MB source shipped at runtime | `implementer` | 2027-01-04 | `npm test` checks manifest/hashes/triangles/bytes; build serves compressed derivative |
 | 3. Align `scripts/spike-browser.mjs`: add `--profile reference-4g` (9 Mbps/1.5 Mbps/40 ms/4× CPU, viewport 390×844 DPR 2, cache disabled) matching PlayCanvas; keep `--throttle` as slow-4G stress; fix/document headless WebGL2 hang; add `WEBGL_lose_context` injection + JS-heap capture; record Three.js numbers on a WebGL2-capable host/device | `implementer` | script 2027-01-04; numbers 2027-01-05 | JSON per run (≥3 cold + 1 warm): load/decode/first-playable breakdown, asset bytes, `renderer.info`, context-loss pass, heap, screenshot; exact profile stated |
@@ -160,10 +204,13 @@ the gate).
 ## Repo binary policy
 
 1. Commit production derivatives (LOD0/LOD1/LOD2 meshopt GLBs) under `public/assets/`;
-   keep the 34 MB source provenance by sha256 (`7a7022a3…`), not by adding more
-   uncompressed copies. The existing 34 MB `public/assets/hero_fighter_textured.glb` and
-   9.09 MB `spike/playcanvas/assets/hero_fighter_textured.meshopt.glb` may be removed in
-   a separate cleanup PR after the manifest references the source sha256 (optional).
+   keep the 34 MB source provenance by sha256
+   (`7a7022a35a32781648c63aed8c005a8fd99eec15591d75cc0aca9a8fb07638e3`), not by adding
+   more uncompressed copies; no 34 MB source shipped at runtime. The existing 34 MB
+   `public/assets/hero_fighter_textured.glb` and 9.09 MB
+   `spike/playcanvas/assets/hero_fighter_textured.meshopt.glb` may be removed in a
+   separate cleanup PR after the manifest references the source sha256 (optional, not
+   gating).
 2. Manifest (`assets/manifest.json` or `public/assets/manifest.json`) with path, LOD,
    source sha256, derivative sha256, raw/gzip bytes, triangles, vertices, tool+version,
    exact command, date, budget verdict; validated in `npm test`/CI without network.
@@ -175,14 +222,15 @@ the gate).
 
 ## Risks / what would change the recommendation
 
-- **Visual/UV quality of decimation:** if the 75% proxy regresses, use 50% LOD (155,354
-  tris; meshopt 1.21 MB raw / 0.95 MB gzip; total first-playable ≈1.33 MB gzip, still
-  under 5 MB).
+- **Visual/UV quality of decimation:** if the 75% proxy regresses, use the pre-approved
+  50% fallback LOD (155,354 tris; meshopt 1.21 MB raw / 0.95 MB gzip; total
+  first-playable ≈1.31 MB gzip, still under 5 MB).
 - **Decimation rejected/delayed:** keep 310,710 tris and choose Draco (1.59 MB gzip vs
   meshopt 4.60 MB; total ≈1.95 MB gzip), but 310k triangles remains a low-tier GPU risk
   and A3 device validation becomes more important.
-- **Profile choice:** if 1.6 Mbps/150 ms is made canonical, use the revised A5 target
-  above (≤9,000 ms cold, ≤5,000 ms warm, ≤2 MB gzip); owner implementer, due 2027-01-04.
+- **Profile choice:** reference-4G is canonical; `--throttle` (1.6 Mbps/150 ms) is the
+  slow-4G stress profile with the revised A5 target above (≤9,000 ms cold, ≤5,000 ms
+  warm, ≤2 MB gzip); owner implementer, due 2027-01-04.
 - **Measurement uncertainty:** all timing projections are inference from the PlayCanvas
   proxy + payload arithmetic; do not declare A5 timing met until Three.js r188 WebGL2
   numbers are recorded on the aligned profile.
