@@ -46,6 +46,34 @@ export interface ContextLossHandlers {
   readonly dispose: () => void;
 }
 
+export interface ContextLossInjection {
+  readonly supported: boolean;
+  readonly lose: () => boolean;
+  readonly restore: () => boolean;
+}
+
+/**
+ * QA hook for runtime context-loss coverage: drives the WEBGL_lose_context extension on
+ * the canvas' live WebGL2 context (proposal table 6 / Phase 2 condition 4). Returns null
+ * when the browser/context does not expose the extension.
+ */
+export function injectContextLoss(canvas: HTMLCanvasElement): ContextLossInjection | null {
+  const context = canvas.getContext("webgl2") as WebGL2RenderingContext | null;
+  const extension = context?.getExtension("WEBGL_lose_context") ?? null;
+  if (!context || !extension) return null;
+  return {
+    supported: true,
+    lose: () => {
+      extension.loseContext();
+      return true;
+    },
+    restore: () => {
+      extension.restoreContext();
+      return true;
+    },
+  };
+}
+
 export interface BootOptions {
   readonly canvas: HTMLCanvasElement;
   readonly search?: string;
@@ -147,6 +175,7 @@ export function startRenderLoop(
   onFrame: (frameMs: number, drawCalls: number, triangles: number) => void,
   shouldAnimate: () => boolean = () => true,
   reducedMotion: () => boolean = () => false,
+  gameNow: () => number = () => 0,
 ): () => void {
   const surface = result.surface;
   const stage = result.stage;
@@ -161,7 +190,9 @@ export function startRenderLoop(
     const animate = shouldAnimate() && !reducedMotion();
     // Advance by delta (not absolute rAF time) so pause/reduced-motion resume without a jump.
     if (animate) elapsedMs += delta;
-    stage.update(elapsedMs);
+    // The shell game clock (HudBridge.now) keeps cue timers honest while reduced motion
+    // freezes only the visual animation clock.
+    stage.update(elapsedMs, gameNow());
     surface.render(stage.scene, stage.camera);
     onFrame(delta, surface.drawCalls(), surface.renderer.info.render.triangles);
     raf = requestAnimationFrame(tick);

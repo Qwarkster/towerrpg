@@ -1,14 +1,15 @@
 import "./styles/app.css";
-import { bootApp, startRenderLoop } from "./app/boot";
+import { bootApp, injectContextLoss, startRenderLoop } from "./app/boot";
 import { createFrameCoalescer, createShellBridge, createShellClock, mountHudIfPresent } from "./app/hud-bridge";
 import { applyDocumentState } from "./app/dom-document";
 import { loadHudFixture, parseFixtureQuery, resolveFixtureMode } from "./app/hud-fixtures";
 import type { HudFixture } from "./app/hud-fixtures";
-import { createSettingsStore, createShellController, loadSettings, osDefaultSettings } from "./app/settings-store";
+import { createSettingsStore, createShellController, loadSettings, osDefaultSettings, projectSceneSettings } from "./app/settings-store";
 import type { HudSettings, HudSnapshot } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
 import { readQualityFlags } from "./game/render/quality";
 import { probeWebGLContextLoss } from "./game/render/context-loss-probe";
+import type { Stage } from "./game/render/scene";
 
 const app = document.getElementById("app");
 const canvas = document.getElementById("scene") as HTMLCanvasElement | null;
@@ -55,8 +56,10 @@ async function main(): Promise<void> {
     storage: fixture ? null : storage,
   });
   let sceneMotion = osReducedMotion ? 0 : 1;
+  let stage: Stage | null = null;
   const applyProjection = (next: HudSettings) => {
     sceneMotion = osReducedMotion || next.reduceMotion ? 0 : 1;
+    stage?.applyProjection(projectSceneSettings(next, quality.tierId, osReducedMotion));
   };
   const controller = createShellController({
     settings,
@@ -119,8 +122,10 @@ async function main(): Promise<void> {
   }
 
   let stopLoop: (() => void) | null = null;
+  let stopStageSync: (() => void) | null = null;
   window.addEventListener("pagehide", () => {
     stopLoop?.();
+    stopStageSync?.();
     hudHandle?.destroy();
     controller.dispose();
     coalescer.dispose();
@@ -157,6 +162,26 @@ async function main(): Promise<void> {
   }
   overlay?.setAttribute("hidden", "");
   const surface = result.surface;
+  // Tier 1 crypt stage <-> live combat bridge (snapshot/events/projection; HUD contract unchanged).
+  const bootedStage = result.stage;
+  stage = bootedStage;
+  bootedStage.applyProjection(projectSceneSettings(settings.get(), quality.tierId, osReducedMotion));
+  bootedStage.applySnapshot(controller.snapshot().combat ?? null, clock.now());
+  const unsubscribeStageSnapshot = controller.subscribe((snapshot) => {
+    if (snapshot.combat) bootedStage.applySnapshot(snapshot.combat, clock.now());
+  });
+  const unsubscribeStageEvents = controller.events((event) => {
+    bootedStage.handleEvent(event, clock.now());
+  });
+  stopStageSync = () => {
+    unsubscribeStageSnapshot();
+    unsubscribeStageEvents();
+  };
+  let contextLoss: ReturnType<typeof injectContextLoss> | undefined;
+  const getContextLoss = () => {
+    if (contextLoss === undefined) contextLoss = injectContextLoss(canvas);
+    return contextLoss;
+  };
   const bootInfo: Record<string, unknown> = {
     renderer: result.renderer,
     tierId: result.quality.tierId,
@@ -171,6 +196,11 @@ async function main(): Promise<void> {
     hudMounted: hudHandle !== null,
     hudMountMs: Math.round(hudMountMs),
     timings: result.timings,
+    sceneStats: () => result.stage?.stats() ?? null,
+    inspectStage: () => result.stage?.inspect() ?? null,
+    // Runtime WEBGL_lose_context QA hook (Phase 2 condition 4); host Chromium has no WebGL2.
+    loseContext: () => getContextLoss()?.lose() ?? false,
+    restoreContext: () => getContextLoss()?.restore() ?? false,
   };
   (window as unknown as { __towerrpgBoot?: unknown }).__towerrpgBoot = bootInfo;
   const readRenderFrame = (): number => {
@@ -238,6 +268,7 @@ async function main(): Promise<void> {
       return !hidden && !scene.paused && scene.context !== "lost";
     },
     () => sceneMotion === 0,
+    () => clock.now(),
   );
   const summary = `first-playable ${Math.round(result.firstPlayableMs)} ms, assets ${formatBytes(result.assetBytes)}`;
   document.documentElement.dataset.bootSummary = summary;
