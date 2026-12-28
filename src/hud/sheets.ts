@@ -120,9 +120,17 @@ export class SettingsSheet {
     };
 
     // DISPLAY
-    this.textMinus = h("button", { type: "button", class: "hud-step-btn", "data-testid": "set-text-size-minus", "aria-label": "Decrease text size" }, "−");
+    this.textMinus = h(
+      "button",
+      { type: "button", class: "hud-step-btn", "data-testid": "set-text-size-minus", "aria-label": "Decrease text size" },
+      h("span", { "aria-hidden": "true" }, "−"),
+    );
     this.textValue = h("output", { class: "hud-step-value", "data-testid": "set-text-size-value", "aria-live": "polite" });
-    this.textPlus = h("button", { type: "button", class: "hud-step-btn", "data-testid": "set-text-size-plus", "aria-label": "Increase text size" }, "+");
+    this.textPlus = h(
+      "button",
+      { type: "button", class: "hud-step-btn", "data-testid": "set-text-size-plus", "aria-label": "Increase text size" },
+      h("span", { "aria-hidden": "true" }, "+"),
+    );
     this.textMinus.addEventListener("click", () => this.nudgeTextScale(-1));
     this.textPlus.addEventListener("click", () => this.nudgeTextScale(1));
     const stepper = h(
@@ -239,7 +247,7 @@ export class SettingsSheet {
     );
     const body = h(
       "div",
-      { class: "hud-sheet-body", tabindex: "-1" },
+      { class: "hud-sheet-body", tabindex: "0", role: "region", "aria-label": "Settings" },
       displayGroup,
       visionGroup,
       controlsGroup,
@@ -355,6 +363,10 @@ export class SettingsSheet {
     labelledBy?: string,
   ): void {
     if (this.picker) this.closePicker();
+    // Value changes are applied asynchronously by the shell: refresh from the latest snapshot
+    // before the picker builds so aria-checked and initial radio focus match the live value.
+    const live = this.deps.bridge.getSnapshot()?.settings;
+    if (live) this.updateSettings(live, false);
     const heading = h("h3", { class: "hud-picker-title", id: `hud-picker-${id}-title`, tabindex: "-1" }, title);
     const closeButton = h("button", { type: "button", class: "hud-icon-btn", "aria-label": "Close picker" }, iconEl("close"));
     const body = h("div", { class: "hud-picker-body" });
@@ -621,14 +633,27 @@ export class SessionReturnSheet {
       sub: h("p", { class: "hud-sheet-sub", id: "hud-ret-sub" }, strings.sub),
       capTitle: h("h3", { class: "hud-card-title" }, strings.capTitle),
       capSub: h("p", { class: "hud-card-sub" }, strings.capSub),
-      capProgress: h("div", { class: "hud-progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "data-testid": "ret-cap-progress" }),
+      capProgress: h("div", {
+        class: "hud-progress",
+        role: "progressbar",
+        "aria-valuemin": "0",
+        "aria-valuemax": "100",
+        "aria-label": "Idle cap used",
+        "data-testid": "ret-cap-progress",
+      }),
       capProgressFill: h("span", { class: "hud-progress-fill" }),
       rate: h("span", { class: "ret-rate", "data-testid": "ret-rate" }, strings.rateChip),
       earnings: h("ul", { class: "ret-earnings-list" }),
       reportLine1: h("p", { class: "ret-report-line" }, strings.reportLine1),
       reportLine2: h("p", { class: "ret-report-line" }, strings.reportLine2),
       reportLine3: h("p", { class: "ret-report-line" }, strings.reportLine3),
-      reportProgress: h("div", { class: "hud-progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100" }),
+      reportProgress: h("div", {
+        class: "hud-progress",
+        role: "progressbar",
+        "aria-valuemin": "0",
+        "aria-valuemax": "100",
+        "aria-label": "Auto-battle report progress",
+      }),
       reportProgressFill: h("span", { class: "hud-progress-fill" }),
       dailyTitle: h("h3", { class: "hud-card-title" }, strings.dailyTitle),
       dailySub: h("p", { class: "hud-card-sub" }, strings.dailySub),
@@ -689,7 +714,7 @@ export class SessionReturnSheet {
     );
     const body = h(
       "div",
-      { class: "hud-sheet-body", tabindex: "-1" },
+      { class: "hud-sheet-body", tabindex: "0", role: "region", "aria-label": "Session return summary" },
       capCard,
       earningsCard,
       reportCard,
@@ -796,7 +821,9 @@ export class SessionReturnSheet {
 
     setAttr(this.boostButton, "aria-busy", this.pendingBoost ? "true" : "false");
     setAttr(this.boostButton, "aria-disabled", !canBoost || this.pendingBoost ? "true" : "false");
-    this.boostButton.disabled = !canBoost;
+    // Native disabled only after the boost lands; before/while pending the button must stay
+    // focusable and clickable so a failed boost can be retried.
+    this.boostButton.disabled = this.boostDone;
     if (this.pendingBoost) {
       setText(this.boostButton, "Boosting…");
     } else if (this.boostDone) {

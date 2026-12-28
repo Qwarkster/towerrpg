@@ -542,7 +542,26 @@
 
 #hud-root[data-high-contrast="true"] .hud-hpbar {
   border-width: 2px;
-  border-color: rgb(238 242 255 / 0.85);
+  border-color: rgb(238 242 255 / 0.95);
+  background: var(--night);
+}
+
+#hud-root[data-high-contrast="true"] .hud-skill,
+#hud-root[data-high-contrast="true"] .hud-strike,
+#hud-root[data-high-contrast="true"] .hud-gear,
+#hud-root[data-high-contrast="true"] .hud-auto,
+#hud-root[data-high-contrast="true"] .hud-icon-btn,
+#hud-root[data-high-contrast="true"] .hud-btn,
+#hud-root[data-high-contrast="true"] .hud-switch,
+#hud-root[data-high-contrast="true"] .hud-step-btn,
+#hud-root[data-high-contrast="true"] .hud-value-btn,
+#hud-root[data-high-contrast="true"] .hud-sheet,
+#hud-root[data-high-contrast="true"] .hud-card,
+#hud-root[data-high-contrast="true"] .hud-enemy,
+#hud-root[data-high-contrast="true"] .hud-resource,
+#hud-root[data-high-contrast="true"] .hud-floor {
+  border-width: 2px;
+  border-color: rgb(245 208 97 / 0.95);
 }
 
 #hud-root .hud-enemy-tags {
@@ -554,8 +573,23 @@
 
 #hud-root .hud-cue {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-size: var(--fs-caption);
   color: var(--muted);
+}
+
+#hud-root .hud-cue-icon {
+  display: inline-grid;
+  place-items: center;
+  color: var(--gold);
+  flex: none;
+}
+
+#hud-root .hud-cue-icon .hud-icon {
+  width: 12px;
+  height: 12px;
 }
 
 #hud-root .hud-telegraph {
@@ -566,13 +600,28 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px;
+  padding: 8px 10px 8px 14px;
   background: rgb(59 10 26 / 0.94);
   border: 1.5px solid var(--crimson);
+  border-left: 5px dashed var(--red-text);
   border-radius: var(--r-md);
   box-shadow: var(--shadow-panel);
   color: var(--text);
   contain: layout style paint;
+}
+
+/* Non-colour cue: telegraph keeps a dashed left edge + alert glyph + label + countdown even
+   when colour is unavailable (high contrast, colour-blind simulation, forced colours). */
+#hud-root[data-high-contrast="true"] .hud-telegraph {
+  border-width: 2px;
+  border-left-width: 6px;
+  border-color: var(--red-text);
+  background: rgb(59 10 26 / 0.98);
+}
+
+#hud-root[data-enemy-hp-patterns="true"] .hud-telegraph,
+#hud-root[data-colorblind]:not([data-colorblind="off"]) .hud-telegraph {
+  border-left-style: dashed;
 }
 
 #hud-root .hud-telegraph-icon {
@@ -931,6 +980,13 @@
   height: 20px;
 }
 
+#hud-root .hud-skill-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
 #hud-root .hud-skill-name {
   position: relative;
   z-index: 1;
@@ -950,6 +1006,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--teal-hi);
+  text-transform: uppercase;
 }
 
 #hud-root .hud-skill[data-state="cooldown"] .hud-skill-meta {
@@ -2083,5 +2140,38 @@
 
   #hud-root .hud-coach-highlight {
     border-color: Highlight;
+  }
+
+  #hud-root .hud-hpbar {
+    border: 2px solid CanvasText;
+    background: Canvas;
+  }
+
+  #hud-root .hud-hp-fill {
+    background: ButtonText;
+  }
+
+  #hud-root[data-enemy-hp-patterns="true"] .hud-enemy-bar .hud-hp-fill,
+  #hud-root[data-colorblind]:not([data-colorblind="off"]) .hud-enemy-bar .hud-hp-fill {
+    background: repeating-linear-gradient(135deg, ButtonText 0 5px, Canvas 5px 10px);
+  }
+
+  #hud-root .hud-telegraph {
+    border: 2px dashed CanvasText;
+    border-left-width: 5px;
+  }
+
+  #hud-root .hud-cue-icon {
+    color: CanvasText;
+  }
+
+  #hud-root .hud-skill[data-state="active"],
+  #hud-root .hud-switch[aria-checked="true"] {
+    outline: 2px solid Highlight;
+  }
+
+  #hud-root .hud-skill[data-state="cooldown"],
+  #hud-root .hud-skill[data-state="disabled"] {
+    border-style: dashed;
   }
 }
