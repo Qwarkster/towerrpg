@@ -5,6 +5,8 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
+import { alertOptionsFromEnv, recordAlert } from "./lib/alerts.mjs";
+
 const MIN_DISK_FREE_MB = 100;
 
 function printHelp() {
@@ -15,6 +17,9 @@ function printHelp() {
       "  --timeout-ms <ms>       request timeout (default 3000)",
       "  --state-file <path>     persist consecutive-failure state (optional)",
       "  --fail-threshold <n>    exit 1 after n consecutive failures (default 2)",
+      "  --alert-dir <dir>       write JSON alert files here (default env TOWER_RPG_ALERT_DIR)",
+      "  --alert-journal <file>  append JSONL alerts to this spool (default env TOWER_RPG_ALERT_JOURNAL)",
+      "  --alert-command <cmd>   run this hook with alert JSON on stdin (default env TOWER_RPG_ALERT_COMMAND)",
       "  --help                  show this help",
     ].join("\n"),
   );
@@ -26,6 +31,7 @@ function parseArgs(argv) {
     timeoutMs: 3000,
     stateFile: null,
     failThreshold: 2,
+    alert: alertOptionsFromEnv(),
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -38,6 +44,9 @@ function parseArgs(argv) {
     else if (arg === "--timeout-ms") options.timeoutMs = Number.parseInt(next(), 10);
     else if (arg === "--state-file") options.stateFile = next();
     else if (arg === "--fail-threshold") options.failThreshold = Number.parseInt(next(), 10);
+    else if (arg === "--alert-dir") options.alert.alertDir = next();
+    else if (arg === "--alert-journal") options.alert.alertJournal = next();
+    else if (arg === "--alert-command") options.alert.alertCommand = next();
     else if (arg === "--help" || arg === "-h") options.help = true;
     else throw new Error(`unknown argument: ${arg}`);
   }
@@ -145,6 +154,26 @@ async function main() {
   const consecutiveFailures = verdict.healthy ? 0 : previousFailures + 1;
   const alert = !verdict.healthy && consecutiveFailures >= options.failThreshold;
   const probeAtMs = Date.now();
+  let alertDelivery = null;
+  if (alert) {
+    alertDelivery = recordAlert(options.alert, {
+      kind: "health",
+      severity: "alert",
+      title: "TowerRPG /healthz alert",
+      message: `${consecutiveFailures} consecutive probe failures (${verdict.reason})`,
+      details: {
+        url: options.url,
+        httpStatus: probeResult.httpStatus,
+        consecutiveFailures,
+        failThreshold: options.failThreshold,
+        error: verdict.reason,
+        health: probeResult.body && typeof probeResult.body === "object" && !Array.isArray(probeResult.body)
+          ? probeResult.body
+          : null,
+        probeAtMs,
+      },
+    });
+  }
   const result = {
     ok: verdict.healthy,
     alert,
@@ -157,6 +186,14 @@ async function main() {
       ? probeResult.body
       : null,
     error: verdict.reason,
+    alertDelivery: alertDelivery
+      ? {
+          dir: alertDelivery.delivered.dir,
+          journal: alertDelivery.delivered.journal,
+          command: alertDelivery.delivered.command,
+          errors: alertDelivery.errors,
+        }
+      : null,
   };
 
   writeState(options.stateFile, {
@@ -166,6 +203,7 @@ async function main() {
     lastHttpStatus: probeResult.httpStatus,
     lastError: verdict.reason,
     alert,
+    lastAlertAtMs: alert ? probeAtMs : null,
   });
 
   console.log(JSON.stringify(result));
@@ -173,6 +211,9 @@ async function main() {
     console.error(
       `[towerrpg:health] ALERT ${consecutiveFailures} consecutive probe failures (${verdict.reason})`,
     );
+    if (alertDelivery.errors.length > 0) {
+      console.error(`[towerrpg:health] alert delivery error: ${alertDelivery.errors.join("; ")}`);
+    }
     process.exitCode = 1;
   } else if (!verdict.healthy) {
     console.error(

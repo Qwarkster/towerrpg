@@ -1,8 +1,12 @@
 [Unit]
-Description=TowerRPG /healthz probe (one-shot; logs to the user journal)
+Description=TowerRPG /healthz probe (one-shot; logs and records alerts)
 After=towerrpg.service
 
 [Service]
 Type=oneshot
 WorkingDirectory=%h/towerrpg
+Environment=TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts
+Environment=TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl
+# Operator overrides for alert delivery (org inbox/journal spool or alert hook command).
+EnvironmentFile=-%h/.config/towerrpg/towerrpg.env
 ExecStart=/usr/bin/env node scripts/health-probe.mjs --url http://127.0.0.1:8788/healthz --state-file %h/.local/share/towerrpg/health-probe.json --fail-threshold 2

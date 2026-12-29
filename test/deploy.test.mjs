@@ -92,6 +92,14 @@ test("health probe systemd service and timer run scripts/health-probe.mjs every 
   assert.ok(execStart[0].includes("--url http://127.0.0.1:8788/healthz"));
   assert.ok(execStart[0].includes("--state-file %h/.local/share/towerrpg/health-probe.json"));
   assert.ok(execStart[0].includes("--fail-threshold 2"));
+  const environment = values(service, "Service", "Environment");
+  assert.ok(environment.includes("TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts"));
+  assert.ok(environment.includes("TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl"));
+  assert.deepEqual(
+    values(service, "Service", "EnvironmentFile"),
+    ["-%h/.config/towerrpg/towerrpg.env"],
+    "health service loads operator alert overrides",
+  );
 
   const timerText = read("deploy/systemd/towerrpg-health.timer");
   assert.ok(!/[^\x00-\x7F]/.test(timerText), "health timer must be ASCII");
@@ -100,11 +108,81 @@ test("health probe systemd service and timer run scripts/health-probe.mjs every 
   assert.deepEqual(values(timer, "Install", "WantedBy"), ["timers.target"]);
 });
 
+test("backup and restore-drill units schedule nightly encrypted backup and a monthly timed drill", () => {
+  const backupText = read("deploy/systemd/towerrpg-backup.service");
+  assert.ok(!/[^\x00-\x7F]/.test(backupText), "backup service must be ASCII");
+  const backup = parseUnit(backupText, "towerrpg-backup.service");
+  assert.deepEqual(values(backup, "Service", "Type"), ["oneshot"]);
+  assert.deepEqual(values(backup, "Service", "WorkingDirectory"), ["%h/towerrpg"]);
+  const backupEnvironment = values(backup, "Service", "Environment");
+  for (const entry of [
+    "TOWER_RPG_STATE_DIR=%h/.local/share/towerrpg",
+    "TOWER_RPG_BACKUP_KEY_FILE=%h/.config/towerrpg/backup.key",
+    "TOWER_RPG_BACKUP_DIR=%h/.local/share/towerrpg-backups",
+    "TOWER_RPG_BACKUP_SECONDARY_DIR=%h/towerrpg-backups-mirror",
+    "TOWER_RPG_BACKUP_KEEP=14",
+    "TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts",
+    "TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl",
+  ]) {
+    assert.ok(backupEnvironment.includes(entry), `backup service sets ${entry}`);
+  }
+  assert.deepEqual(values(backup, "Service", "EnvironmentFile"), ["-%h/.config/towerrpg/towerrpg-backup.env"]);
+  const backupExec = values(backup, "Service", "ExecStart");
+  assert.equal(backupExec.length, 1);
+  assert.match(
+    backupExec[0],
+    /^\/usr\/bin\/env node --import tsx scripts\/backup-state\.mjs backup$/,
+    "backup service runs backup-state.mjs backup",
+  );
+
+  const backupTimerText = read("deploy/systemd/towerrpg-backup.timer");
+  assert.ok(!/[^\x00-\x7F]/.test(backupTimerText), "backup timer must be ASCII");
+  const backupTimer = parseUnit(backupTimerText, "towerrpg-backup.timer");
+  assert.deepEqual(values(backupTimer, "Timer", "OnCalendar"), ["*-*-* 03:30:00"]);
+  assert.deepEqual(values(backupTimer, "Timer", "RandomizedDelaySec"), ["15m"]);
+  assert.deepEqual(values(backupTimer, "Timer", "Persistent"), ["true"]);
+  assert.deepEqual(values(backupTimer, "Install", "WantedBy"), ["timers.target"]);
+
+  const drillText = read("deploy/systemd/towerrpg-restore-drill.service");
+  assert.ok(!/[^\x00-\x7F]/.test(drillText), "restore drill service must be ASCII");
+  const drill = parseUnit(drillText, "towerrpg-restore-drill.service");
+  assert.deepEqual(values(drill, "Service", "Type"), ["oneshot"]);
+  assert.deepEqual(values(drill, "Service", "WorkingDirectory"), ["%h/towerrpg"]);
+  const drillEnvironment = values(drill, "Service", "Environment");
+  for (const entry of [
+    "TOWER_RPG_BACKUP_KEY_FILE=%h/.config/towerrpg/backup.key",
+    "TOWER_RPG_BACKUP_DIR=%h/.local/share/towerrpg-backups",
+    "TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts",
+    "TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl",
+  ]) {
+    assert.ok(drillEnvironment.includes(entry), `restore drill service sets ${entry}`);
+  }
+  assert.deepEqual(values(drill, "Service", "EnvironmentFile"), ["-%h/.config/towerrpg/towerrpg-backup.env"]);
+  const drillExec = values(drill, "Service", "ExecStart");
+  assert.equal(drillExec.length, 1);
+  assert.match(
+    drillExec[0],
+    /^\/usr\/bin\/env node --import tsx scripts\/restore-drill\.mjs --latest --out %h\/\.local\/share\/towerrpg\/restore-drill\.json$/,
+    "restore drill service runs restore-drill.mjs --latest",
+  );
+
+  const drillTimerText = read("deploy/systemd/towerrpg-restore-drill.timer");
+  assert.ok(!/[^\x00-\x7F]/.test(drillTimerText), "restore drill timer must be ASCII");
+  const drillTimer = parseUnit(drillTimerText, "towerrpg-restore-drill.timer");
+  assert.deepEqual(values(drillTimer, "Timer", "OnCalendar"), ["*-*-01 04:30:00"]);
+  assert.deepEqual(values(drillTimer, "Timer", "Persistent"), ["true"]);
+  assert.deepEqual(values(drillTimer, "Install", "WantedBy"), ["timers.target"]);
+});
+
 test("systemd-analyze verify accepts the versioned unit files when available", async (t) => {
   const files = [
     join(unitDir, "towerrpg.service"),
     join(unitDir, "towerrpg-health.service"),
     join(unitDir, "towerrpg-health.timer"),
+    join(unitDir, "towerrpg-backup.service"),
+    join(unitDir, "towerrpg-backup.timer"),
+    join(unitDir, "towerrpg-restore-drill.service"),
+    join(unitDir, "towerrpg-restore-drill.timer"),
   ];
   try {
     await execFileAsync("systemd-analyze", ["verify", ...files]);
@@ -132,8 +210,31 @@ test("deploy env template documents overrides without committing secrets", () =>
     "TOWER_RPG_PORT",
     "TOWER_RPG_STATE_DIR",
     "TOWER_RPG_DIST_DIR",
+    "TOWER_RPG_ALERT_DIR",
+    "TOWER_RPG_ALERT_JOURNAL",
+    "TOWER_RPG_ALERT_COMMAND",
   ]) {
     assert.ok(text.includes(key), `env template documents ${key}`);
+  }
+
+  const backupText = read("deploy/towerrpg-backup.env.example");
+  assert.ok(!/[^\x00-\x7F]/.test(backupText), "backup env template must be ASCII");
+  for (const line of backupText.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    assert.match(trimmed, /^TOWER_RPG_[A-Z_]+=/, `active line must be a TOWER_RPG_* override: ${trimmed}`);
+    assert.ok(!/token|secret|password|private key/i.test(trimmed), `no secret value committed: ${trimmed}`);
+  }
+  assert.ok(!/[a-f0-9]{64}/.test(backupText), "backup env template contains no key value");
+  for (const key of [
+    "TOWER_RPG_STATE_DIR",
+    "TOWER_RPG_BACKUP_KEY_FILE",
+    "TOWER_RPG_BACKUP_DIR",
+    "TOWER_RPG_BACKUP_SECONDARY_DIR",
+    "TOWER_RPG_BACKUP_KEEP",
+    "TOWER_RPG_ALERT_JOURNAL",
+  ]) {
+    assert.ok(backupText.includes(key), `backup env template documents ${key}`);
   }
 });
 
@@ -161,9 +262,19 @@ test("DEPLOY.md and RUNBOOK.md document concrete install, release, rollback, acc
     "https://<host>.<tailnet>.ts.net",
     "npm run verify:deploy",
     "npm run soak:lan",
+    "npm run backup:drill",
     "systemd-analyze verify",
     "docs/RUNBOOK.md",
     "Phase 3 slice 2",
+    "towerrpg-backup.timer",
+    "towerrpg-restore-drill.timer",
+    "towerrpg-backup.env.example",
+    "backup.key",
+    "backup:init-key",
+    "TOWER_RPG_BACKUP_SECONDARY_DIR",
+    "alerts.jsonl",
+    "TOWER_RPG_ALERT_JOURNAL",
+    "docs/acceptance/restore-drill.json",
   ]) {
     assert.ok(deploy.includes(needle), `DEPLOY.md missing: ${needle}`);
   }
@@ -179,9 +290,53 @@ test("DEPLOY.md and RUNBOOK.md document concrete install, release, rollback, acc
     "tailscale serve",
     "Phase 3 slice 2",
     "backup/restore",
+    "towerrpg-backup.timer",
+    "towerrpg-backup.service",
+    "towerrpg-restore-drill.timer",
+    "03:30",
+    "TOWER_RPG_BACKUP_KEEP=14",
+    "backup.key",
+    "AES-256-GCM",
+    "scrypt",
+    "backup:init-key",
+    "backup:state",
+    "backup:verify",
+    "backup:restore",
+    "backup:rekey",
+    "backup:drill",
+    "Key rotation",
+    "Retention",
+    "Restore steps",
+    "TOWER_RPG_ALERT_JOURNAL",
+    "TOWER_RPG_ALERT_COMMAND",
+    "alerts.jsonl",
+    "org inbox/journal",
+    "docs/acceptance/restore-drill.json",
+    "Measured restore drill log",
+    "Node v18.19.1",
   ]) {
     assert.ok(runbook.includes(needle), `RUNBOOK.md missing: ${needle}`);
   }
+});
+
+test("recorded restore drill evidence has measured timings and no bearer token", () => {
+  const raw = read("docs/acceptance/restore-drill.json");
+  const evidence = JSON.parse(raw);
+  assert.equal(evidence.ok, true);
+  assert.equal(evidence.mode, "seeded");
+  assert.equal(evidence.archive.secondaryVerified, true);
+  for (const key of ["restoreMs", "bootMs", "verifyMs", "totalMs"]) {
+    assert.ok(typeof evidence.timings[key] === "number" && evidence.timings[key] >= 0, `evidence ${key} is measured`);
+  }
+  assert.ok(evidence.timings.totalMs >= evidence.timings.restoreMs, "total includes restore");
+  assert.ok(evidence.counts.profiles >= 1, "evidence restores profiles");
+  assert.ok(evidence.counts.sessions >= 1, "evidence restores sessions");
+  assert.ok(evidence.counts.idempotencyEntries >= 2, "evidence restores idempotency records");
+  assert.ok(evidence.counts.telemetryEvents >= 2, "evidence restores telemetry");
+  assert.ok(Array.isArray(evidence.checks) && evidence.checks.length >= 20, "evidence lists checks");
+  assert.ok(evidence.checks.some((check) => check.includes("boost idempotency replay")), "evidence verifies idempotency replay");
+  assert.ok(!raw.includes("\"token\""), "evidence records no bearer token");
+  assert.ok(!raw.includes("DrillKeeper"), "evidence records no profile name");
 });
 
 test("storage decision keeps the durable JSON store with Node 18 rationale and invariants", () => {
@@ -351,12 +506,22 @@ test("deploy artifacts referenced by docs exist", () => {
     "deploy/systemd/towerrpg.service",
     "deploy/systemd/towerrpg-health.service",
     "deploy/systemd/towerrpg-health.timer",
+    "deploy/systemd/towerrpg-backup.service",
+    "deploy/systemd/towerrpg-backup.timer",
+    "deploy/systemd/towerrpg-restore-drill.service",
+    "deploy/systemd/towerrpg-restore-drill.timer",
     "deploy/towerrpg.env.example",
+    "deploy/towerrpg-backup.env.example",
     "docs/DEPLOY.md",
     "docs/RUNBOOK.md",
+    "docs/acceptance/restore-drill.json",
+    "notes/BACKUP-RESTORE.md",
     "scripts/health-probe.mjs",
     "scripts/verify-deploy.mjs",
     "scripts/soak-lan.mjs",
+    "scripts/backup-state.mjs",
+    "scripts/restore-drill.mjs",
+    "scripts/lib/alerts.mjs",
   ]) {
     assert.ok(existsSync(join(root, relative)), `${relative} exists`);
   }

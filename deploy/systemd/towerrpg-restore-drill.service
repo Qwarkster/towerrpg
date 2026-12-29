@@ -1,0 +1,16 @@
+[Unit]
+Description=TowerRPG monthly timed restore drill (newest archive -> scratch state -> service check)
+After=towerrpg.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/towerrpg
+Environment=TOWER_RPG_BACKUP_KEY_FILE=%h/.config/towerrpg/backup.key
+Environment=TOWER_RPG_BACKUP_DIR=%h/.local/share/towerrpg-backups
+Environment=TOWER_RPG_BACKUP_SECONDARY_DIR=%h/towerrpg-backups-mirror
+Environment=TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts
+Environment=TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl
+EnvironmentFile=-%h/.config/towerrpg/towerrpg-backup.env
+ExecStart=/usr/bin/env node --import tsx scripts/restore-drill.mjs --latest --out %h/.local/share/towerrpg/restore-drill.json
+Nice=10
+IOSchedulingClass=idle
