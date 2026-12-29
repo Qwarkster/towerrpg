@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "mode": "seeded",
+  "measuredAt": "2026-12-29T15:00:06.322Z",
+  "environment": {
+    "node": "v18.19.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "timings": {
+    "restoreMs": 595.31,
+    "bootMs": 11.78,
+    "verifyMs": 19.58,
+    "totalMs": 1059.66
+  },
+  "archive": {
+    "name": "towerrpg-state-20261229T150004907Z.trpgbak",
+    "sha256": "f599dd08bb24eb4aabee728774a9a317837a2aae3a123964046bacdf046b59c4",
+    "bytes": 1843,
+    "secondaryVerified": true
+  },
+  "counts": {
+    "profiles": 1,
+    "sessions": 1,
+    "idempotencyEntries": 2,
+    "telemetryBatches": 1,
+    "telemetryEvents": 2
+  },
+  "checks": [
+    "generated backup key file mode is 0600",
+    "fixture profiles created (1)",
+    "fixture sessions created (1)",
+    "fixture idempotency records created (2)",
+    "fixture telemetry stored (1 batches, 2 events)",
+    "encrypted archive written and verified in both locations",
+    "primary archive SHA-256 matches backup output",
+    "archive ciphertext does not expose the profile name",
+    "archive ciphertext does not expose the state JSON",
+    "restore duration measured",
+    "restore command succeeded",
+    "restored state.json matches the backup snapshot SHA-256",
+    "restored state.json mode is 0600",
+    "profiles restored (1)",
+    "sessions restored (1)",
+    "idempotency records restored (2)",
+    "telemetry restored (1 batches, 2 events)",
+    "restored state stores no raw bearer token",
+    "service boots on restored state with /healthz 200 ok",
+    "bearer session authenticated after restore",
+    "GET /api/save matches the pre-backup save and serverSequence",
+    "boost idempotency replay returns the stored response (Idempotency-Replayed: true)",
+    "claim idempotency replay returns the stored response (Idempotency-Replayed: true)",
+    "no corrupt quarantine file after boot",
+    "service exits 0 on SIGTERM after verification"
+  ]
+}

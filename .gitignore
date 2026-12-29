@@ -1,6 +1,9 @@
-# secrets
+# secrets / backups (state dir, keys and archives never belong in git)
 .env
 *.pem
+*.key
+*.trpgbak
+.towerrpg-state/
 
 # node
 node_modules/

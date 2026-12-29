@@ -1,0 +1,19 @@
+[Unit]
+Description=TowerRPG nightly encrypted state backup (primary + second location)
+After=towerrpg.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/towerrpg
+Environment=TOWER_RPG_STATE_DIR=%h/.local/share/towerrpg
+Environment=TOWER_RPG_BACKUP_KEY_FILE=%h/.config/towerrpg/backup.key
+Environment=TOWER_RPG_BACKUP_DIR=%h/.local/share/towerrpg-backups
+Environment=TOWER_RPG_BACKUP_SECONDARY_DIR=%h/towerrpg-backups-mirror
+Environment=TOWER_RPG_BACKUP_KEEP=14
+Environment=TOWER_RPG_ALERT_DIR=%h/.local/share/towerrpg/alerts
+Environment=TOWER_RPG_ALERT_JOURNAL=%h/.local/share/towerrpg/alerts.jsonl
+# Optional operator overrides (absolute paths; second disk/NAS mount, alert hook).
+EnvironmentFile=-%h/.config/towerrpg/towerrpg-backup.env
+ExecStart=/usr/bin/env node --import tsx scripts/backup-state.mjs backup
+Nice=10
+IOSchedulingClass=idle

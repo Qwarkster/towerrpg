@@ -76,8 +76,11 @@ Rationale:
 Phase 3 slice 1 also records the always-on deployment decision: systemd user unit
 `deploy/systemd/towerrpg.service`, state at `~/.local/share/towerrpg/state.json`, LAN and
 (human-enrolled) Tailscale access, health probe timer and release/rollback runbook in
-`docs/DEPLOY.md` / `docs/RUNBOOK.md`. Backup/restore drill and alerting delivery are
-queued as gated Phase 3 slice 2.
+`docs/DEPLOY.md` / `docs/RUNBOOK.md`. Phase 3 slice 2 adds nightly encrypted backups
+(`scripts/backup-state.mjs`), second-location copy, timed restore drill
+(`scripts/restore-drill.mjs`, `docs/acceptance/restore-drill.json`), key rotation and
+alert delivery to `alerts/` + `alerts.jsonl` (org inbox/journal path); operations are in
+`docs/RUNBOOK.md`.
 
 ## Verification
 
@@ -115,7 +118,8 @@ Tests added:
 ## Limits / follow-ups
 
 - Single-process synchronous persistence (appropriate for single-household LAN/Tailscale);
-  no multi-writer locking or backup rotation yet (Phase 3 slice 2 backup/restore drill).
+  no multi-writer locking. Phase 3 slice 2 adds encrypted backup, second-location copy,
+  14-archive retention and the timed restore drill; see `docs/RUNBOOK.md`.
 - Rate limits reset on restart (documented contract behavior).
 - No public accounts or cross-origin account linking (unchanged Phase 1 scope).
 - `src/server/main.mjs` still defaults to loopback for local `npm start`; the systemd user

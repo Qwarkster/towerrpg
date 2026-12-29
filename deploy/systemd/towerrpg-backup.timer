@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the TowerRPG encrypted backup nightly
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=15m
+AccuracySec=1m
+Persistent=true
+
+[Install]
+WantedBy=timers.target
