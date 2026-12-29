@@ -1,8 +1,8 @@
 {
   "schema": "towerrpg.spike-browser/2",
-  "generatedAt": "2026-12-29T00:00:00.856Z",
-  "startedAt": "2026-12-28T23:59:14.250Z",
-  "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "generatedAt": "2026-12-29T00:21:03.462Z",
+  "startedAt": "2026-12-29T00:20:21.110Z",
+  "commit": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
   "node": "v20.20.2",
   "browser": {
     "executable": "/home/dave/.cache/ms-playwright/chromium_headless_shell-1148/chrome-linux/headless_shell",
@@ -64,7 +64,7 @@
         "identity"
       ],
       "prewarmedAtStartup": true,
-      "prewarmMs": 10595
+      "prewarmMs": 9885
     },
     "cacheControl": {
       "html": "no-cache",
@@ -88,8 +88,8 @@
       "profile": "stress-4g",
       "target": "app",
       "cacheDisabled": true,
-      "startedAt": "2026-12-28T23:59:25.157Z",
-      "runnerNavigationWallMs": 4375,
+      "startedAt": "2026-12-29T00:20:31.215Z",
+      "runnerNavigationWallMs": 3930,
       "ready": true,
       "error": null,
       "pageErrors": [],
@@ -101,18 +101,18 @@
       ],
       "navigation": {
         "startTime": 0,
-        "responseStart": 12.3,
-        "responseEnd": 161.3,
-        "domContentLoadedEventEnd": 2042.8,
-        "loadEventEnd": 2192.7,
-        "encodedBodySize": 702,
+        "responseStart": 8.5,
+        "responseEnd": 161.2,
+        "domContentLoadedEventEnd": 1945.5,
+        "loadEventEnd": 2096.2,
+        "encodedBodySize": 698,
         "decodedBodySize": 2162,
-        "transferSize": 1002
+        "transferSize": 998
       },
       "dataset": {
         "ready": "true",
-        "firstFrameAt": 4313,
-        "bootSummary": "first-playable 651 ms, assets 1.45 MiB",
+        "firstFrameAt": 3904,
+        "bootSummary": "first-playable 605 ms, assets 1.45 MiB",
         "context": "ok"
       },
       "screen": {
@@ -125,11 +125,11 @@
         "renderer": "webgl2",
         "tierId": "mid",
         "renderScale": 0.5,
-        "firstPlayableMs": 651,
-        "bootFirstPlayableAtMs": 3241,
-        "firstFrameAtMs": 4313,
-        "firstPlayableAtMs": 4313,
-        "firstFrameAfterAssetLoadMs": 1081,
+        "firstPlayableMs": 605,
+        "bootFirstPlayableAtMs": 3053,
+        "firstFrameAtMs": 3904,
+        "firstPlayableAtMs": 3904,
+        "firstFrameAfterAssetLoadMs": 851,
         "assetBytes": 1522388,
         "modelSummary": {
           "meshes": 1,
@@ -142,36 +142,36 @@
           "images": []
         },
         "hudMounted": true,
-        "hudMountMs": 342,
+        "hudMountMs": 324,
         "timings": {
-          "bootStartedAt": 2590.300000011921,
-          "surfaceReadyAt": 2695.5,
-          "assetsLoadStartedAt": 2742.099999964237,
-          "assetsLoadEndedAt": 3231.800000011921,
-          "assetsLoadMs": 489.7000000476837,
-          "bootCompletedAt": 3240.899999976158,
-          "bootDurationMs": 650.5999999642372,
+          "bootStartedAt": 2448.400000035763,
+          "surfaceReadyAt": 2533.600000023842,
+          "assetsLoadStartedAt": 2599.400000035763,
+          "assetsLoadEndedAt": 3052.5,
+          "assetsLoadMs": 453.0999999642372,
+          "bootCompletedAt": 3053.400000035763,
+          "bootDurationMs": 605,
           "assets": [
             {
               "url": "./assets/hero_fighter.lod0.meshopt.glb",
               "bytes": 886476,
-              "loadMs": 296.9000000357628,
-              "startedAt": 2742.099999964237,
-              "endedAt": 3039
+              "loadMs": 261.89999997615814,
+              "startedAt": 2599.400000035763,
+              "endedAt": 2861.300000011921
             },
             {
               "url": "./assets/enemy_bonewalker.lod0.meshopt.glb",
               "bytes": 305888,
-              "loadMs": 90.39999997615814,
-              "startedAt": 3045.5,
-              "endedAt": 3135.899999976158
+              "loadMs": 117.10000002384186,
+              "startedAt": 2874.800000011921,
+              "endedAt": 2991.900000035763
             },
             {
               "url": "./assets/boss_spire_warden.lod0.meshopt.glb",
               "bytes": 330024,
-              "loadMs": 86.80000001192093,
-              "startedAt": 3145,
-              "endedAt": 3231.800000011921
+              "loadMs": 50.69999998807907,
+              "startedAt": 3001.800000011921,
+              "endedAt": 3052.5
             }
           ]
         }
@@ -193,60 +193,60 @@
         },
         "frameStats": {
           "frames": 2,
-          "frameMs": 566.7000000000003,
+          "frameMs": 300,
           "drawCalls": 42,
           "triangles": 138502,
-          "atMs": 4478.699999988079
+          "atMs": 3967.7000000476837
         }
       },
       "timings": {
         "navigationDocument": {
           "startTime": 0,
-          "responseStart": 12.3,
-          "responseEnd": 161.3,
-          "domContentLoadedEventEnd": 2042.8,
-          "loadEventEnd": 2192.7,
-          "encodedBodySize": 702,
+          "responseStart": 8.5,
+          "responseEnd": 161.2,
+          "domContentLoadedEventEnd": 1945.5,
+          "loadEventEnd": 2096.2,
+          "encodedBodySize": 698,
           "decodedBodySize": 2162,
-          "transferSize": 1002
+          "transferSize": 998
         },
-        "appBootStartedAtMs": 2590.300000011921,
-        "hudMountMs": 342,
-        "bootFirstPlayableAtMs": 3241,
-        "firstFrameAtMs": 4313,
-        "firstPlayableAtMs": 4313,
-        "firstFrameAfterAssetLoadMs": 1081,
-        "bootDurationMs": 650.5999999642372,
-        "surfaceReadyAtMs": 2695.5,
-        "surfaceCreateMs": 105.2,
-        "assetsLoadStartedAtMs": 2742.099999964237,
-        "assetsLoadEndedAtMs": 3231.800000011921,
-        "assetsLoadMs": 489.7000000476837,
+        "appBootStartedAtMs": 2448.400000035763,
+        "hudMountMs": 324,
+        "bootFirstPlayableAtMs": 3053,
+        "firstFrameAtMs": 3904,
+        "firstPlayableAtMs": 3904,
+        "firstFrameAfterAssetLoadMs": 851,
+        "bootDurationMs": 605,
+        "surfaceReadyAtMs": 2533.600000023842,
+        "surfaceCreateMs": 85.2,
+        "assetsLoadStartedAtMs": 2599.400000035763,
+        "assetsLoadEndedAtMs": 3052.5,
+        "assetsLoadMs": 453.0999999642372,
         "assetLoad": {
-          "startedAt": 3145,
-          "endedAt": 3231.800000011921,
-          "loadMs": 86.80000001192093,
+          "startedAt": 3001.800000011921,
+          "endedAt": 3052.5,
+          "loadMs": 50.69999998807907,
           "bytes": 330024
         },
         "assetDownload": {
-          "requestStartMs": 2755.5,
-          "responseStartMs": 2758.3,
-          "responseEndMs": 2758.9,
-          "ttfbMs": 2.8,
-          "downloadMs": 0.6,
+          "requestStartMs": 2613.5,
+          "responseStartMs": 2617.1,
+          "responseEndMs": 2619.2,
+          "ttfbMs": 3.6,
+          "downloadMs": 2.1,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
         },
-        "decodeParseAfterDownloadMs": 472.9,
-        "loadToFirstPlayableMs": 1081.2
+        "decodeParseAfterDownloadMs": 433.3,
+        "loadToFirstPlayableMs": 851.5
       },
       "payload": {
-        "firstPlayableEncodedBytes": 1881676,
-        "firstPlayableDecodedBytes": 3038790,
-        "firstPlayableTransferBytes": 325768,
-        "documentEncodedBytes": 702,
-        "resourceEncodedBytes": 1880974,
+        "firstPlayableEncodedBytes": 1886223,
+        "firstPlayableDecodedBytes": 3050543,
+        "firstPlayableTransferBytes": 328397,
+        "documentEncodedBytes": 698,
+        "resourceEncodedBytes": 1885525,
         "assetResource": {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "encodedBodySize": 886476,
@@ -261,17 +261,17 @@
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:25.169Z"
+            "at": "2026-12-29T00:20:31.222Z"
           },
           {
-            "path": "/assets/main-BtbtJ2Tg.js",
+            "path": "/assets/main-QS7MhrQm.js",
             "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
             "status": 200,
-            "at": "2026-12-28T23:59:25.377Z"
+            "at": "2026-12-29T00:20:31.403Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -279,7 +279,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:25.380Z"
+            "at": "2026-12-29T00:20:31.406Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -287,7 +287,7 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:25.383Z"
+            "at": "2026-12-29T00:20:31.407Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -295,15 +295,15 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:27.181Z"
+            "at": "2026-12-29T00:20:33.143Z"
           },
           {
             "path": "/sw.js",
             "encoding": "br",
             "rawBytes": 6503,
-            "encodedBytes": 1993,
+            "encodedBytes": 1994,
             "status": 200,
-            "at": "2026-12-28T23:59:27.193Z"
+            "at": "2026-12-29T00:20:33.154Z"
           },
           {
             "path": "/api/auth/guest",
@@ -311,7 +311,7 @@
             "rawBytes": 0,
             "encodedBytes": 0,
             "status": 404,
-            "at": "2026-12-28T23:59:27.204Z"
+            "at": "2026-12-29T00:20:33.165Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
@@ -319,7 +319,7 @@
             "rawBytes": 330024,
             "encodedBytes": 221174,
             "status": 200,
-            "at": "2026-12-28T23:59:27.233Z"
+            "at": "2026-12-29T00:20:33.180Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod1.meshopt.glb",
@@ -327,7 +327,7 @@
             "rawBytes": 143104,
             "encodedBytes": 84679,
             "status": 200,
-            "at": "2026-12-28T23:59:27.238Z"
+            "at": "2026-12-29T00:20:33.182Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -335,7 +335,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:27.242Z"
+            "at": "2026-12-29T00:20:33.183Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
@@ -343,7 +343,7 @@
             "rawBytes": 305888,
             "encodedBytes": 204213,
             "status": 200,
-            "at": "2026-12-28T23:59:27.258Z"
+            "at": "2026-12-29T00:20:33.200Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod1.meshopt.glb",
@@ -351,7 +351,7 @@
             "rawBytes": 117800,
             "encodedBytes": 67479,
             "status": 200,
-            "at": "2026-12-28T23:59:27.270Z"
+            "at": "2026-12-29T00:20:33.205Z"
           },
           {
             "path": "/assets/hero_fighter.lod0.meshopt.glb",
@@ -359,7 +359,7 @@
             "rawBytes": 886476,
             "encodedBytes": 742144,
             "status": 200,
-            "at": "2026-12-28T23:59:27.281Z"
+            "at": "2026-12-29T00:20:33.214Z"
           },
           {
             "path": "/assets/hero_fighter.lod1.meshopt.glb",
@@ -367,7 +367,7 @@
             "rawBytes": 629040,
             "encodedBytes": 568159,
             "status": 200,
-            "at": "2026-12-28T23:59:27.286Z"
+            "at": "2026-12-29T00:20:33.224Z"
           },
           {
             "path": "/assets/hero_fighter.lod2.meshopt.glb",
@@ -375,31 +375,23 @@
             "rawBytes": 532960,
             "encodedBytes": 500918,
             "status": 200,
-            "at": "2026-12-28T23:59:27.309Z"
+            "at": "2026-12-29T00:20:33.237Z"
           },
           {
-            "path": "/assets/hud-host-C8oWeIjj.js",
+            "path": "/assets/hud-DSXsOiSQ.css",
             "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
+            "rawBytes": 37538,
+            "encodedBytes": 5883,
             "status": 200,
-            "at": "2026-12-28T23:59:27.380Z"
+            "at": "2026-12-29T00:20:33.294Z"
           },
           {
-            "path": "/assets/hud-os2-_1dJ.css",
+            "path": "/assets/hud-host-BTnQ5s_I.js",
             "encoding": "br",
-            "rawBytes": 35620,
-            "encodedBytes": 5657,
+            "rawBytes": 70471,
+            "encodedBytes": 18218,
             "status": 200,
-            "at": "2026-12-28T23:59:27.381Z"
-          },
-          {
-            "path": "/assets/main-BtbtJ2Tg.js",
-            "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
-            "status": 200,
-            "at": "2026-12-28T23:59:27.382Z"
+            "at": "2026-12-29T00:20:33.294Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -407,7 +399,15 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:27.392Z"
+            "at": "2026-12-29T00:20:33.294Z"
+          },
+          {
+            "path": "/assets/main-QS7MhrQm.js",
+            "encoding": "br",
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
+            "status": 200,
+            "at": "2026-12-29T00:20:33.300Z"
           },
           {
             "path": "/assets/manifest.json",
@@ -415,7 +415,7 @@
             "rawBytes": 28819,
             "encodedBytes": 4585,
             "status": 200,
-            "at": "2026-12-28T23:59:27.393Z"
+            "at": "2026-12-29T00:20:33.301Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -423,7 +423,7 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:27.394Z"
+            "at": "2026-12-29T00:20:33.301Z"
           },
           {
             "path": "/assets/spike-CDnjHLII.js",
@@ -431,7 +431,7 @@
             "rawBytes": 3354,
             "encodedBytes": 1374,
             "status": 200,
-            "at": "2026-12-28T23:59:27.399Z"
+            "at": "2026-12-29T00:20:33.311Z"
           },
           {
             "path": "/icons/apple-touch-icon.png",
@@ -439,7 +439,7 @@
             "rawBytes": 7442,
             "encodedBytes": 7442,
             "status": 200,
-            "at": "2026-12-28T23:59:27.404Z"
+            "at": "2026-12-29T00:20:33.311Z"
           },
           {
             "path": "/icons/icon-192.png",
@@ -447,7 +447,7 @@
             "rawBytes": 8309,
             "encodedBytes": 8309,
             "status": 200,
-            "at": "2026-12-28T23:59:27.404Z"
+            "at": "2026-12-29T00:20:33.311Z"
           },
           {
             "path": "/icons/icon-512.png",
@@ -455,7 +455,7 @@
             "rawBytes": 26642,
             "encodedBytes": 26642,
             "status": 200,
-            "at": "2026-12-28T23:59:27.404Z"
+            "at": "2026-12-29T00:20:33.316Z"
           },
           {
             "path": "/icons/icon-maskable-192.png",
@@ -463,7 +463,7 @@
             "rawBytes": 8103,
             "encodedBytes": 8103,
             "status": 200,
-            "at": "2026-12-28T23:59:27.416Z"
+            "at": "2026-12-29T00:20:33.321Z"
           },
           {
             "path": "/icons/icon-maskable-512.png",
@@ -471,23 +471,15 @@
             "rawBytes": 26264,
             "encodedBytes": 26264,
             "status": 200,
-            "at": "2026-12-28T23:59:27.417Z"
+            "at": "2026-12-29T00:20:33.321Z"
           },
           {
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:27.422Z"
-          },
-          {
-            "path": "/assets/hud-host-C8oWeIjj.js",
-            "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
-            "status": 200,
-            "at": "2026-12-28T23:59:27.430Z"
+            "at": "2026-12-29T00:20:33.321Z"
           },
           {
             "path": "/manifest.webmanifest",
@@ -495,11 +487,19 @@
             "rawBytes": 967,
             "encodedBytes": 967,
             "status": 200,
-            "at": "2026-12-28T23:59:27.430Z"
+            "at": "2026-12-29T00:20:33.329Z"
+          },
+          {
+            "path": "/assets/hud-host-BTnQ5s_I.js",
+            "encoding": "br",
+            "rawBytes": 70471,
+            "encodedBytes": 18218,
+            "status": 200,
+            "at": "2026-12-29T00:20:33.349Z"
           }
         ],
-        "serverRawBytes": 6058861,
-        "serverEncodedBytes": 3127420,
+        "serverRawBytes": 6080449,
+        "serverEncodedBytes": 3132905,
         "serverEncodings": {
           "br": 23,
           "identity": 7
@@ -521,19 +521,19 @@
       },
       "frameStats": {
         "frames": 2,
-        "frameMs": 566.7000000000003,
+        "frameMs": 300,
         "drawCalls": 42,
         "triangles": 138502,
-        "atMs": 4478.699999988079
+        "atMs": 3967.7000000476837
       },
       "a5": {
         "profile": "stress-4g",
         "canonical": false,
         "kind": "cold",
-        "firstPlayableMs": 4313,
+        "firstPlayableMs": 3904,
         "firstPlayableMaxMs": 9000,
         "timingPass": true,
-        "payloadEncodedBytes": 1881676,
+        "payloadEncodedBytes": 1886223,
         "payloadTargetBytes": 1572864,
         "payloadCeilingBytes": 2097152,
         "payloadTargetPass": false,
@@ -548,15 +548,15 @@
       },
       "heap": {
         "source": "CDP Runtime.getHeapUsage",
-        "usedBytes": 7066148,
-        "totalBytes": 15491072,
+        "usedBytes": 7099396,
+        "totalBytes": 16015360,
         "performanceMetrics": {
           "Documents": 4,
           "Frames": 1,
-          "Nodes": 335,
+          "Nodes": 336,
           "LayoutCount": 0,
-          "JSHeapUsedSize": 7066148,
-          "JSHeapTotalSize": 15491072
+          "JSHeapUsedSize": 7099396,
+          "JSHeapTotalSize": 16015360
         },
         "pagePerformanceMemory": {
           "usedJSHeapSize": 17100000,
@@ -570,8 +570,8 @@
         "lostEvent": true,
         "restoredEvent": true,
         "frameAdvanced": true,
-        "recoveryMs": 175.19999998807907,
-        "framesBefore": 9,
+        "recoveryMs": 458.60000002384186,
+        "framesBefore": 10,
         "framesAfter": 2,
         "framesAfterRestoreBase": 0,
         "contextStateBefore": "ok",
@@ -582,7 +582,7 @@
       },
       "screenshot": {
         "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-1.png",
-        "bytes": 318123,
+        "bytes": 317749,
         "width": 780,
         "height": 1688
       },
@@ -598,25 +598,25 @@
       },
       "resources": [
         {
-          "name": "/assets/main-BtbtJ2Tg.js",
+          "name": "/assets/main-QS7MhrQm.js",
           "initiatorType": "script",
-          "startTime": 214.7,
-          "requestStart": 217,
-          "responseStart": 218.6,
-          "responseEnd": 539.4,
-          "duration": 324.7,
-          "encodedBodySize": 16193,
-          "decodedBodySize": 52045,
-          "transferSize": 16493
+          "startTime": 184.5,
+          "requestStart": 185.8,
+          "responseStart": 187.8,
+          "responseEnd": 518.3,
+          "duration": 333.8,
+          "encodedBodySize": 18726,
+          "decodedBodySize": 61226,
+          "transferSize": 19026
         },
         {
           "name": "/assets/context-loss-probe-Op0oMjc1.js",
           "initiatorType": "other",
-          "startTime": 218.8,
-          "requestStart": 219.8,
-          "responseStart": 222.3,
-          "responseEnd": 1833.4,
-          "duration": 1614.6,
+          "startTime": 185.4,
+          "requestStart": 186.6,
+          "responseStart": 190.4,
+          "responseEnd": 1805.8,
+          "duration": 1620.4,
           "encodedBodySize": 287324,
           "decodedBodySize": 1352941,
           "transferSize": 287624
@@ -624,11 +624,11 @@
         {
           "name": "/assets/main-C_Ib_hYX.css",
           "initiatorType": "link",
-          "startTime": 220.5,
-          "requestStart": 222.7,
-          "responseStart": 224.8,
-          "responseEnd": 391.4,
-          "duration": 170.9,
+          "startTime": 186.3,
+          "requestStart": 187.1,
+          "responseStart": 191.4,
+          "responseEnd": 355.1,
+          "duration": 168.8,
           "encodedBodySize": 552,
           "decodedBodySize": 1465,
           "transferSize": 852
@@ -636,11 +636,11 @@
         {
           "name": "/assets/pwa-CIqbXpRb.css",
           "initiatorType": "link",
-          "startTime": 2019.7,
-          "requestStart": 2020.5,
-          "responseStart": 2021.9,
-          "responseEnd": 2178.9,
-          "duration": 159.2,
+          "startTime": 1925.4,
+          "requestStart": 1926.5,
+          "responseStart": 1927.6,
+          "responseEnd": 2091.1,
+          "duration": 165.7,
           "encodedBodySize": 770,
           "decodedBodySize": 2343,
           "transferSize": 1070
@@ -648,47 +648,47 @@
         {
           "name": "/api/auth/guest",
           "initiatorType": "fetch",
-          "startTime": 2041.1,
-          "requestStart": 2042.1,
-          "responseStart": 2047.6,
-          "responseEnd": 2206.7,
-          "duration": 165.6,
+          "startTime": 1944.5,
+          "requestStart": 1945.8,
+          "responseStart": 1949.2,
+          "responseEnd": 2109.4,
+          "duration": 164.9,
           "encodedBodySize": 9,
           "decodedBodySize": 9,
           "transferSize": 309
         },
         {
-          "name": "/assets/hud-host-C8oWeIjj.js",
+          "name": "/assets/hud-host-BTnQ5s_I.js",
           "initiatorType": "script",
-          "startTime": 2258.5,
-          "requestStart": 2261.4,
-          "responseStart": 2272.2,
-          "responseEnd": 2505.6,
-          "duration": 247.1,
-          "encodedBodySize": 18118,
-          "decodedBodySize": 69817,
-          "transferSize": 18418
+          "startTime": 2126.5,
+          "requestStart": 2128,
+          "responseStart": 2133.2,
+          "responseEnd": 2370.9,
+          "duration": 244.4,
+          "encodedBodySize": 18218,
+          "decodedBodySize": 70471,
+          "transferSize": 18518
         },
         {
-          "name": "/assets/hud-os2-_1dJ.css",
+          "name": "/assets/hud-DSXsOiSQ.css",
           "initiatorType": "link",
-          "startTime": 2567.3,
-          "requestStart": 2567.9,
-          "responseStart": 2569.6,
-          "responseEnd": 2569.8,
-          "duration": 2.5,
-          "encodedBodySize": 35620,
-          "decodedBodySize": 35620,
+          "startTime": 2428.2,
+          "requestStart": 2428.7,
+          "responseStart": 2430.3,
+          "responseEnd": 2430.3,
+          "duration": 2.1,
+          "encodedBodySize": 37538,
+          "decodedBodySize": 37538,
           "transferSize": 0
         },
         {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 2755.1,
-          "requestStart": 2755.5,
-          "responseStart": 2758.3,
-          "responseEnd": 2758.9,
-          "duration": 3.8,
+          "startTime": 2611.7,
+          "requestStart": 2613.5,
+          "responseStart": 2617.1,
+          "responseEnd": 2619.2,
+          "duration": 7.5,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
@@ -696,11 +696,11 @@
         {
           "name": "/assets/enemy_bonewalker.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 3047.1,
-          "requestStart": 3048.1,
-          "responseStart": 3052.7,
-          "responseEnd": 3053.1,
-          "duration": 6,
+          "startTime": 2877.6,
+          "requestStart": 2878.4,
+          "responseStart": 2881.3,
+          "responseEnd": 2882,
+          "duration": 4.4,
           "encodedBodySize": 305888,
           "decodedBodySize": 305888,
           "transferSize": 0
@@ -708,11 +708,11 @@
         {
           "name": "/assets/boss_spire_warden.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 3148.8,
-          "requestStart": 3149.1,
-          "responseStart": 3153.3,
-          "responseEnd": 3154.3,
-          "duration": 5.5,
+          "startTime": 3004.7,
+          "requestStart": 3005.4,
+          "responseStart": 3008.8,
+          "responseEnd": 3010.8,
+          "duration": 6.1,
           "encodedBodySize": 330024,
           "decodedBodySize": 330024,
           "transferSize": 0
@@ -727,8 +727,8 @@
       "profile": "stress-4g",
       "target": "app",
       "cacheDisabled": true,
-      "startedAt": "2026-12-28T23:59:35.238Z",
-      "runnerNavigationWallMs": 3867,
+      "startedAt": "2026-12-29T00:20:39.713Z",
+      "runnerNavigationWallMs": 2982,
       "ready": true,
       "error": null,
       "pageErrors": [],
@@ -740,18 +740,18 @@
       ],
       "navigation": {
         "startTime": 0,
-        "responseStart": 4.2,
-        "responseEnd": 158.3,
-        "domContentLoadedEventEnd": 2030.9,
-        "loadEventEnd": 2208,
-        "encodedBodySize": 702,
+        "responseStart": 2,
+        "responseEnd": 156.8,
+        "domContentLoadedEventEnd": 1957,
+        "loadEventEnd": 2098.8,
+        "encodedBodySize": 698,
         "decodedBodySize": 2162,
-        "transferSize": 1002
+        "transferSize": 998
       },
       "dataset": {
         "ready": "true",
-        "firstFrameAt": 3833,
-        "bootSummary": "first-playable 667 ms, assets 1.45 MiB",
+        "firstFrameAt": 2958,
+        "bootSummary": "first-playable 410 ms, assets 1.45 MiB",
         "context": "ok"
       },
       "screen": {
@@ -764,11 +764,11 @@
         "renderer": "webgl2",
         "tierId": "mid",
         "renderScale": 0.5,
-        "firstPlayableMs": 667,
-        "bootFirstPlayableAtMs": 3295,
-        "firstFrameAtMs": 3833,
-        "firstPlayableAtMs": 3833,
-        "firstFrameAfterAssetLoadMs": 547,
+        "firstPlayableMs": 410,
+        "bootFirstPlayableAtMs": 2630,
+        "firstFrameAtMs": 2958,
+        "firstPlayableAtMs": 2958,
+        "firstFrameAfterAssetLoadMs": 332,
         "assetBytes": 1522388,
         "modelSummary": {
           "meshes": 1,
@@ -781,36 +781,36 @@
           "images": []
         },
         "hudMounted": true,
-        "hudMountMs": 375,
+        "hudMountMs": 82,
         "timings": {
-          "bootStartedAt": 2627.800000011921,
-          "surfaceReadyAt": 2761,
-          "assetsLoadStartedAt": 2806.5,
-          "assetsLoadEndedAt": 3286,
-          "assetsLoadMs": 479.5,
-          "bootCompletedAt": 3294.5,
-          "bootDurationMs": 666.6999999880791,
+          "bootStartedAt": 2219.800000011921,
+          "surfaceReadyAt": 2307.400000035763,
+          "assetsLoadStartedAt": 2343.7000000476837,
+          "assetsLoadEndedAt": 2626.100000023842,
+          "assetsLoadMs": 282.39999997615814,
+          "bootCompletedAt": 2630,
+          "bootDurationMs": 410.19999998807907,
           "assets": [
             {
               "url": "./assets/hero_fighter.lod0.meshopt.glb",
               "bytes": 886476,
-              "loadMs": 336.60000002384186,
-              "startedAt": 2806.5,
-              "endedAt": 3143.100000023842
+              "loadMs": 195.19999998807907,
+              "startedAt": 2343.7000000476837,
+              "endedAt": 2538.900000035763
             },
             {
               "url": "./assets/enemy_bonewalker.lod0.meshopt.glb",
               "bytes": 305888,
-              "loadMs": 62.69999998807907,
-              "startedAt": 3147.699999988079,
-              "endedAt": 3210.399999976158
+              "loadMs": 35.19999998807907,
+              "startedAt": 2543.800000011921,
+              "endedAt": 2579
             },
             {
               "url": "./assets/boss_spire_warden.lod0.meshopt.glb",
               "bytes": 330024,
-              "loadMs": 63.60000002384186,
-              "startedAt": 3222.399999976158,
-              "endedAt": 3286
+              "loadMs": 39.39999997615814,
+              "startedAt": 2586.7000000476837,
+              "endedAt": 2626.100000023842
             }
           ]
         }
@@ -818,74 +818,74 @@
       "bootDiagnostics": {
         "rendererInfo": {
           "render": {
-            "calls": 42,
-            "triangles": 138502,
+            "calls": 13,
+            "triangles": 78518,
             "points": 32,
             "lines": 0,
-            "frame": 3
+            "frame": 2
           },
           "memory": {
-            "geometries": 41,
+            "geometries": 12,
             "textures": 4
           },
           "programs": 4
         },
         "frameStats": {
-          "frames": 3,
-          "frameMs": 416.60000000000036,
-          "drawCalls": 42,
-          "triangles": 138502,
-          "atMs": 4432.899999976158
+          "frames": 2,
+          "frameMs": 333.1859999999997,
+          "drawCalls": 13,
+          "triangles": 78518,
+          "atMs": 3034.100000023842
         }
       },
       "timings": {
         "navigationDocument": {
           "startTime": 0,
-          "responseStart": 4.2,
-          "responseEnd": 158.3,
-          "domContentLoadedEventEnd": 2030.9,
-          "loadEventEnd": 2208,
-          "encodedBodySize": 702,
+          "responseStart": 2,
+          "responseEnd": 156.8,
+          "domContentLoadedEventEnd": 1957,
+          "loadEventEnd": 2098.8,
+          "encodedBodySize": 698,
           "decodedBodySize": 2162,
-          "transferSize": 1002
+          "transferSize": 998
         },
-        "appBootStartedAtMs": 2627.800000011921,
-        "hudMountMs": 375,
-        "bootFirstPlayableAtMs": 3295,
-        "firstFrameAtMs": 3833,
-        "firstPlayableAtMs": 3833,
-        "firstFrameAfterAssetLoadMs": 547,
-        "bootDurationMs": 666.6999999880791,
-        "surfaceReadyAtMs": 2761,
-        "surfaceCreateMs": 133.2,
-        "assetsLoadStartedAtMs": 2806.5,
-        "assetsLoadEndedAtMs": 3286,
-        "assetsLoadMs": 479.5,
+        "appBootStartedAtMs": 2219.800000011921,
+        "hudMountMs": 82,
+        "bootFirstPlayableAtMs": 2630,
+        "firstFrameAtMs": 2958,
+        "firstPlayableAtMs": 2958,
+        "firstFrameAfterAssetLoadMs": 332,
+        "bootDurationMs": 410.19999998807907,
+        "surfaceReadyAtMs": 2307.400000035763,
+        "surfaceCreateMs": 87.6,
+        "assetsLoadStartedAtMs": 2343.7000000476837,
+        "assetsLoadEndedAtMs": 2626.100000023842,
+        "assetsLoadMs": 282.39999997615814,
         "assetLoad": {
-          "startedAt": 3222.399999976158,
-          "endedAt": 3286,
-          "loadMs": 63.60000002384186,
+          "startedAt": 2586.7000000476837,
+          "endedAt": 2626.100000023842,
+          "loadMs": 39.39999997615814,
           "bytes": 330024
         },
         "assetDownload": {
-          "requestStartMs": 2819.5,
-          "responseStartMs": 2824.3,
-          "responseEndMs": 2824.4,
-          "ttfbMs": 4.8,
-          "downloadMs": 0.1,
+          "requestStartMs": 2355,
+          "responseStartMs": 2357.4,
+          "responseEndMs": 2358.6,
+          "ttfbMs": 2.4,
+          "downloadMs": 1.2,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
         },
-        "decodeParseAfterDownloadMs": 461.6,
-        "loadToFirstPlayableMs": 547
+        "decodeParseAfterDownloadMs": 267.5,
+        "loadToFirstPlayableMs": 331.9
       },
       "payload": {
-        "firstPlayableEncodedBytes": 1881676,
-        "firstPlayableDecodedBytes": 3038790,
-        "firstPlayableTransferBytes": 325768,
-        "documentEncodedBytes": 702,
-        "resourceEncodedBytes": 1880974,
+        "firstPlayableEncodedBytes": 1938476,
+        "firstPlayableDecodedBytes": 3050543,
+        "firstPlayableTransferBytes": 309879,
+        "documentEncodedBytes": 698,
+        "resourceEncodedBytes": 1937778,
         "assetResource": {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "encodedBodySize": 886476,
@@ -900,25 +900,17 @@
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:35.244Z"
+            "at": "2026-12-29T00:20:39.718Z"
           },
           {
-            "path": "/assets/main-BtbtJ2Tg.js",
+            "path": "/assets/main-QS7MhrQm.js",
             "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
             "status": 200,
-            "at": "2026-12-28T23:59:35.437Z"
-          },
-          {
-            "path": "/assets/main-C_Ib_hYX.css",
-            "encoding": "br",
-            "rawBytes": 1465,
-            "encodedBytes": 552,
-            "status": 200,
-            "at": "2026-12-28T23:59:35.446Z"
+            "at": "2026-12-29T00:20:39.922Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -926,7 +918,15 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:35.448Z"
+            "at": "2026-12-29T00:20:39.922Z"
+          },
+          {
+            "path": "/assets/main-C_Ib_hYX.css",
+            "encoding": "br",
+            "rawBytes": 1465,
+            "encodedBytes": 552,
+            "status": 200,
+            "at": "2026-12-29T00:20:39.923Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -934,15 +934,15 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:37.253Z"
+            "at": "2026-12-29T00:20:41.655Z"
           },
           {
             "path": "/sw.js",
             "encoding": "br",
             "rawBytes": 6503,
-            "encodedBytes": 1993,
+            "encodedBytes": 1994,
             "status": 200,
-            "at": "2026-12-28T23:59:37.261Z"
+            "at": "2026-12-29T00:20:41.664Z"
           },
           {
             "path": "/api/auth/guest",
@@ -950,7 +950,7 @@
             "rawBytes": 0,
             "encodedBytes": 0,
             "status": 404,
-            "at": "2026-12-28T23:59:37.269Z"
+            "at": "2026-12-29T00:20:41.674Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
@@ -958,7 +958,7 @@
             "rawBytes": 330024,
             "encodedBytes": 221174,
             "status": 200,
-            "at": "2026-12-28T23:59:37.309Z"
+            "at": "2026-12-29T00:20:41.693Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod1.meshopt.glb",
@@ -966,7 +966,7 @@
             "rawBytes": 143104,
             "encodedBytes": 84679,
             "status": 200,
-            "at": "2026-12-28T23:59:37.314Z"
+            "at": "2026-12-29T00:20:41.694Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -974,7 +974,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:37.317Z"
+            "at": "2026-12-29T00:20:41.694Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
@@ -982,7 +982,7 @@
             "rawBytes": 305888,
             "encodedBytes": 204213,
             "status": 200,
-            "at": "2026-12-28T23:59:37.333Z"
+            "at": "2026-12-29T00:20:41.704Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod1.meshopt.glb",
@@ -990,7 +990,7 @@
             "rawBytes": 117800,
             "encodedBytes": 67479,
             "status": 200,
-            "at": "2026-12-28T23:59:37.336Z"
+            "at": "2026-12-29T00:20:41.712Z"
           },
           {
             "path": "/assets/hero_fighter.lod0.meshopt.glb",
@@ -998,7 +998,7 @@
             "rawBytes": 886476,
             "encodedBytes": 742144,
             "status": 200,
-            "at": "2026-12-28T23:59:37.347Z"
+            "at": "2026-12-29T00:20:41.719Z"
           },
           {
             "path": "/assets/hero_fighter.lod1.meshopt.glb",
@@ -1006,7 +1006,7 @@
             "rawBytes": 629040,
             "encodedBytes": 568159,
             "status": 200,
-            "at": "2026-12-28T23:59:37.356Z"
+            "at": "2026-12-29T00:20:41.720Z"
           },
           {
             "path": "/assets/hero_fighter.lod2.meshopt.glb",
@@ -1014,31 +1014,23 @@
             "rawBytes": 532960,
             "encodedBytes": 500918,
             "status": 200,
-            "at": "2026-12-28T23:59:37.369Z"
+            "at": "2026-12-29T00:20:41.728Z"
           },
           {
-            "path": "/assets/hud-host-C8oWeIjj.js",
+            "path": "/assets/hud-DSXsOiSQ.css",
             "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
+            "rawBytes": 37538,
+            "encodedBytes": 5883,
             "status": 200,
-            "at": "2026-12-28T23:59:37.424Z"
+            "at": "2026-12-29T00:20:41.784Z"
           },
           {
-            "path": "/assets/hud-os2-_1dJ.css",
+            "path": "/assets/hud-host-BTnQ5s_I.js",
             "encoding": "br",
-            "rawBytes": 35620,
-            "encodedBytes": 5657,
+            "rawBytes": 70471,
+            "encodedBytes": 18218,
             "status": 200,
-            "at": "2026-12-28T23:59:37.434Z"
-          },
-          {
-            "path": "/assets/main-BtbtJ2Tg.js",
-            "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
-            "status": 200,
-            "at": "2026-12-28T23:59:37.434Z"
+            "at": "2026-12-29T00:20:41.785Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -1046,15 +1038,15 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:37.435Z"
+            "at": "2026-12-29T00:20:41.785Z"
           },
           {
-            "path": "/assets/manifest.json",
+            "path": "/assets/main-QS7MhrQm.js",
             "encoding": "br",
-            "rawBytes": 28819,
-            "encodedBytes": 4585,
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
             "status": 200,
-            "at": "2026-12-28T23:59:37.449Z"
+            "at": "2026-12-29T00:20:41.795Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -1062,7 +1054,15 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:37.449Z"
+            "at": "2026-12-29T00:20:41.796Z"
+          },
+          {
+            "path": "/assets/manifest.json",
+            "encoding": "br",
+            "rawBytes": 28819,
+            "encodedBytes": 4585,
+            "status": 200,
+            "at": "2026-12-29T00:20:41.797Z"
           },
           {
             "path": "/assets/spike-CDnjHLII.js",
@@ -1070,7 +1070,7 @@
             "rawBytes": 3354,
             "encodedBytes": 1374,
             "status": 200,
-            "at": "2026-12-28T23:59:37.451Z"
+            "at": "2026-12-29T00:20:41.814Z"
           },
           {
             "path": "/icons/apple-touch-icon.png",
@@ -1078,7 +1078,7 @@
             "rawBytes": 7442,
             "encodedBytes": 7442,
             "status": 200,
-            "at": "2026-12-28T23:59:37.460Z"
+            "at": "2026-12-29T00:20:41.814Z"
           },
           {
             "path": "/icons/icon-192.png",
@@ -1086,15 +1086,7 @@
             "rawBytes": 8309,
             "encodedBytes": 8309,
             "status": 200,
-            "at": "2026-12-28T23:59:37.465Z"
-          },
-          {
-            "path": "/icons/icon-512.png",
-            "encoding": "identity",
-            "rawBytes": 26642,
-            "encodedBytes": 26642,
-            "status": 200,
-            "at": "2026-12-28T23:59:37.467Z"
+            "at": "2026-12-29T00:20:41.814Z"
           },
           {
             "path": "/icons/icon-maskable-192.png",
@@ -1102,7 +1094,15 @@
             "rawBytes": 8103,
             "encodedBytes": 8103,
             "status": 200,
-            "at": "2026-12-28T23:59:37.469Z"
+            "at": "2026-12-29T00:20:41.821Z"
+          },
+          {
+            "path": "/icons/icon-512.png",
+            "encoding": "identity",
+            "rawBytes": 26642,
+            "encodedBytes": 26642,
+            "status": 200,
+            "at": "2026-12-29T00:20:41.823Z"
           },
           {
             "path": "/icons/icon-maskable-512.png",
@@ -1110,15 +1110,15 @@
             "rawBytes": 26264,
             "encodedBytes": 26264,
             "status": 200,
-            "at": "2026-12-28T23:59:37.476Z"
+            "at": "2026-12-29T00:20:41.824Z"
           },
           {
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:37.480Z"
+            "at": "2026-12-29T00:20:41.828Z"
           },
           {
             "path": "/manifest.webmanifest",
@@ -1126,53 +1126,45 @@
             "rawBytes": 967,
             "encodedBytes": 967,
             "status": 200,
-            "at": "2026-12-28T23:59:37.480Z"
-          },
-          {
-            "path": "/assets/hud-host-C8oWeIjj.js",
-            "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
-            "status": 200,
-            "at": "2026-12-28T23:59:37.498Z"
+            "at": "2026-12-29T00:20:41.831Z"
           }
         ],
-        "serverRawBytes": 6058861,
-        "serverEncodedBytes": 3127420,
+        "serverRawBytes": 6009978,
+        "serverEncodedBytes": 3114687,
         "serverEncodings": {
-          "br": 23,
+          "br": 22,
           "identity": 7
         }
       },
       "rendererInfo": {
         "render": {
-          "calls": 42,
-          "triangles": 138502,
+          "calls": 13,
+          "triangles": 78518,
           "points": 32,
           "lines": 0,
-          "frame": 3
+          "frame": 2
         },
         "memory": {
-          "geometries": 41,
+          "geometries": 12,
           "textures": 4
         },
         "programs": 4
       },
       "frameStats": {
-        "frames": 3,
-        "frameMs": 416.60000000000036,
-        "drawCalls": 42,
-        "triangles": 138502,
-        "atMs": 4432.899999976158
+        "frames": 2,
+        "frameMs": 333.1859999999997,
+        "drawCalls": 13,
+        "triangles": 78518,
+        "atMs": 3034.100000023842
       },
       "a5": {
         "profile": "stress-4g",
         "canonical": false,
         "kind": "cold",
-        "firstPlayableMs": 3833,
+        "firstPlayableMs": 2958,
         "firstPlayableMaxMs": 9000,
         "timingPass": true,
-        "payloadEncodedBytes": 1881676,
+        "payloadEncodedBytes": 1938476,
         "payloadTargetBytes": 1572864,
         "payloadCeilingBytes": 2097152,
         "payloadTargetPass": false,
@@ -1187,19 +1179,19 @@
       },
       "heap": {
         "source": "CDP Runtime.getHeapUsage",
-        "usedBytes": 6545496,
-        "totalBytes": 15491072,
+        "usedBytes": 6800476,
+        "totalBytes": 15753216,
         "performanceMetrics": {
-          "Documents": 2,
+          "Documents": 4,
           "Frames": 1,
-          "Nodes": 311,
+          "Nodes": 328,
           "LayoutCount": 0,
-          "JSHeapUsedSize": 6545496,
-          "JSHeapTotalSize": 15491072
+          "JSHeapUsedSize": 6800476,
+          "JSHeapTotalSize": 15753216
         },
         "pagePerformanceMemory": {
-          "usedJSHeapSize": 16100000,
-          "totalJSHeapSize": 20500000,
+          "usedJSHeapSize": 17100000,
+          "totalJSHeapSize": 24500000,
           "jsHeapSizeLimit": 3760000000
         }
       },
@@ -1209,8 +1201,8 @@
         "lostEvent": true,
         "restoredEvent": true,
         "frameAdvanced": true,
-        "recoveryMs": 362.5,
-        "framesBefore": 9,
+        "recoveryMs": 102.80000001192093,
+        "framesBefore": 10,
         "framesAfter": 3,
         "framesAfterRestoreBase": 0,
         "contextStateBefore": "ok",
@@ -1221,7 +1213,7 @@
       },
       "screenshot": {
         "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-2.png",
-        "bytes": 334174,
+        "bytes": 310826,
         "width": 780,
         "height": 1688
       },
@@ -1237,25 +1229,25 @@
       },
       "resources": [
         {
-          "name": "/assets/main-BtbtJ2Tg.js",
+          "name": "/assets/main-QS7MhrQm.js",
           "initiatorType": "script",
-          "startTime": 191.7,
-          "requestStart": 194.3,
-          "responseStart": 196.9,
-          "responseEnd": 515,
-          "duration": 323.3,
-          "encodedBodySize": 16193,
-          "decodedBodySize": 52045,
-          "transferSize": 16493
+          "startTime": 199.5,
+          "requestStart": 201.7,
+          "responseStart": 205.8,
+          "responseEnd": 533.5,
+          "duration": 334,
+          "encodedBodySize": 18726,
+          "decodedBodySize": 61226,
+          "transferSize": 19026
         },
         {
           "name": "/assets/context-loss-probe-Op0oMjc1.js",
           "initiatorType": "other",
-          "startTime": 197.2,
-          "requestStart": 202.6,
-          "responseStart": 207.8,
-          "responseEnd": 1811,
-          "duration": 1613.8,
+          "startTime": 199.7,
+          "requestStart": 201.8,
+          "responseStart": 205.9,
+          "responseEnd": 1820.4,
+          "duration": 1620.7,
           "encodedBodySize": 287324,
           "decodedBodySize": 1352941,
           "transferSize": 287624
@@ -1263,11 +1255,11 @@
         {
           "name": "/assets/main-C_Ib_hYX.css",
           "initiatorType": "link",
-          "startTime": 198.6,
-          "requestStart": 202.6,
-          "responseStart": 206.5,
-          "responseEnd": 359.2,
-          "duration": 160.6,
+          "startTime": 203.1,
+          "requestStart": 204.3,
+          "responseStart": 206.2,
+          "responseEnd": 369.3,
+          "duration": 166.2,
           "encodedBodySize": 552,
           "decodedBodySize": 1465,
           "transferSize": 852
@@ -1275,11 +1267,11 @@
         {
           "name": "/assets/pwa-CIqbXpRb.css",
           "initiatorType": "link",
-          "startTime": 2009.1,
-          "requestStart": 2010,
-          "responseStart": 2012.9,
-          "responseEnd": 2171.6,
-          "duration": 162.5,
+          "startTime": 1937.1,
+          "requestStart": 1938,
+          "responseStart": 1938.8,
+          "responseEnd": 2093.8,
+          "duration": 156.7,
           "encodedBodySize": 770,
           "decodedBodySize": 2343,
           "transferSize": 1070
@@ -1287,47 +1279,47 @@
         {
           "name": "/api/auth/guest",
           "initiatorType": "fetch",
-          "startTime": 2026.7,
-          "requestStart": 2027.2,
-          "responseStart": 2044.2,
-          "responseEnd": 2218.7,
-          "duration": 192,
+          "startTime": 1956,
+          "requestStart": 1956.5,
+          "responseStart": 1963.7,
+          "responseEnd": 2121.6,
+          "duration": 165.6,
           "encodedBodySize": 9,
           "decodedBodySize": 9,
           "transferSize": 309
         },
         {
-          "name": "/assets/hud-host-C8oWeIjj.js",
+          "name": "/assets/hud-host-BTnQ5s_I.js",
           "initiatorType": "script",
-          "startTime": 2255.5,
-          "requestStart": 2256.5,
-          "responseStart": 2257.8,
-          "responseEnd": 2497.2,
-          "duration": 241.7,
-          "encodedBodySize": 18118,
-          "decodedBodySize": 69817,
-          "transferSize": 18418
+          "startTime": 2138.8,
+          "requestStart": 2140.3,
+          "responseStart": 2143.2,
+          "responseEnd": 2143.4,
+          "duration": 4.6,
+          "encodedBodySize": 70471,
+          "decodedBodySize": 70471,
+          "transferSize": 0
         },
         {
-          "name": "/assets/hud-os2-_1dJ.css",
+          "name": "/assets/hud-DSXsOiSQ.css",
           "initiatorType": "link",
-          "startTime": 2591.6,
-          "requestStart": 2594.7,
-          "responseStart": 2597.8,
-          "responseEnd": 2597.9,
-          "duration": 6.3,
-          "encodedBodySize": 35620,
-          "decodedBodySize": 35620,
+          "startTime": 2200.4,
+          "requestStart": 2201,
+          "responseStart": 2202.4,
+          "responseEnd": 2202.6,
+          "duration": 2.2,
+          "encodedBodySize": 37538,
+          "decodedBodySize": 37538,
           "transferSize": 0
         },
         {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 2819.1,
-          "requestStart": 2819.5,
-          "responseStart": 2824.3,
-          "responseEnd": 2824.4,
-          "duration": 5.3,
+          "startTime": 2354.7,
+          "requestStart": 2355,
+          "responseStart": 2357.4,
+          "responseEnd": 2358.6,
+          "duration": 3.9,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
@@ -1335,11 +1327,11 @@
         {
           "name": "/assets/enemy_bonewalker.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 3148,
-          "requestStart": 3148.2,
-          "responseStart": 3152.8,
-          "responseEnd": 3152.9,
-          "duration": 4.9,
+          "startTime": 2545.2,
+          "requestStart": 2545.4,
+          "responseStart": 2546.8,
+          "responseEnd": 2547,
+          "duration": 1.8,
           "encodedBodySize": 305888,
           "decodedBodySize": 305888,
           "transferSize": 0
@@ -1347,11 +1339,11 @@
         {
           "name": "/assets/boss_spire_warden.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 3224.2,
-          "requestStart": 3224.8,
-          "responseStart": 3228.9,
-          "responseEnd": 3229.3,
-          "duration": 5.1,
+          "startTime": 2588.2,
+          "requestStart": 2589.3,
+          "responseStart": 2591.8,
+          "responseEnd": 2592,
+          "duration": 3.8,
           "encodedBodySize": 330024,
           "decodedBodySize": 330024,
           "transferSize": 0
@@ -1366,8 +1358,8 @@
       "profile": "stress-4g",
       "target": "app",
       "cacheDisabled": true,
-      "startedAt": "2026-12-28T23:59:45.012Z",
-      "runnerNavigationWallMs": 2837,
+      "startedAt": "2026-12-29T00:20:47.476Z",
+      "runnerNavigationWallMs": 2921,
       "ready": true,
       "error": null,
       "pageErrors": [],
@@ -1379,18 +1371,18 @@
       ],
       "navigation": {
         "startTime": 0,
-        "responseStart": 4.4,
-        "responseEnd": 153.8,
-        "domContentLoadedEventEnd": 1918.1,
-        "loadEventEnd": 2065.8,
-        "encodedBodySize": 702,
+        "responseStart": 2.9,
+        "responseEnd": 160.3,
+        "domContentLoadedEventEnd": 1948.6,
+        "loadEventEnd": 2088.7,
+        "encodedBodySize": 698,
         "decodedBodySize": 2162,
-        "transferSize": 1002
+        "transferSize": 998
       },
       "dataset": {
         "ready": "true",
-        "firstFrameAt": 2830,
-        "bootSummary": "first-playable 407 ms, assets 1.45 MiB",
+        "firstFrameAt": 2914,
+        "bootSummary": "first-playable 450 ms, assets 1.45 MiB",
         "context": "ok"
       },
       "screen": {
@@ -1403,11 +1395,11 @@
         "renderer": "webgl2",
         "tierId": "mid",
         "renderScale": 0.5,
-        "firstPlayableMs": 407,
-        "bootFirstPlayableAtMs": 2583,
-        "firstFrameAtMs": 2830,
-        "firstPlayableAtMs": 2830,
-        "firstFrameAfterAssetLoadMs": 250,
+        "firstPlayableMs": 450,
+        "bootFirstPlayableAtMs": 2661,
+        "firstFrameAtMs": 2914,
+        "firstPlayableAtMs": 2914,
+        "firstFrameAfterAssetLoadMs": 256,
         "assetBytes": 1522388,
         "modelSummary": {
           "meshes": 1,
@@ -1420,36 +1412,36 @@
           "images": []
         },
         "hudMounted": true,
-        "hudMountMs": 79,
+        "hudMountMs": 84,
         "timings": {
-          "bootStartedAt": 2175.800000011921,
-          "surfaceReadyAt": 2255.600000023842,
-          "assetsLoadStartedAt": 2291.100000023842,
-          "assetsLoadEndedAt": 2579.800000011921,
-          "assetsLoadMs": 288.69999998807907,
-          "bootCompletedAt": 2582.5,
-          "bootDurationMs": 406.69999998807907,
+          "bootStartedAt": 2211.199999988079,
+          "surfaceReadyAt": 2296.100000023842,
+          "assetsLoadStartedAt": 2335.5,
+          "assetsLoadEndedAt": 2657.399999976158,
+          "assetsLoadMs": 321.89999997615814,
+          "bootCompletedAt": 2660.899999976158,
+          "bootDurationMs": 449.69999998807907,
           "assets": [
             {
               "url": "./assets/hero_fighter.lod0.meshopt.glb",
               "bytes": 886476,
-              "loadMs": 205.19999998807907,
-              "startedAt": 2291.100000023842,
-              "endedAt": 2496.300000011921
+              "loadMs": 231.80000001192093,
+              "startedAt": 2335.5,
+              "endedAt": 2567.300000011921
             },
             {
               "url": "./assets/enemy_bonewalker.lod0.meshopt.glb",
               "bytes": 305888,
-              "loadMs": 36.5,
-              "startedAt": 2500.900000035763,
-              "endedAt": 2537.400000035763
+              "loadMs": 40.09999996423721,
+              "startedAt": 2572.600000023842,
+              "endedAt": 2612.699999988079
             },
             {
               "url": "./assets/boss_spire_warden.lod0.meshopt.glb",
               "bytes": 330024,
-              "loadMs": 35.69999998807907,
-              "startedAt": 2544.100000023842,
-              "endedAt": 2579.800000011921
+              "loadMs": 38.69999998807907,
+              "startedAt": 2618.699999988079,
+              "endedAt": 2657.399999976158
             }
           ]
         }
@@ -1471,60 +1463,60 @@
         },
         "frameStats": {
           "frames": 3,
-          "frameMs": 349.89999999999964,
+          "frameMs": 333.2999999999997,
           "drawCalls": 42,
           "triangles": 138502,
-          "atMs": 3247.300000011921
+          "atMs": 3352.699999988079
         }
       },
       "timings": {
         "navigationDocument": {
           "startTime": 0,
-          "responseStart": 4.4,
-          "responseEnd": 153.8,
-          "domContentLoadedEventEnd": 1918.1,
-          "loadEventEnd": 2065.8,
-          "encodedBodySize": 702,
+          "responseStart": 2.9,
+          "responseEnd": 160.3,
+          "domContentLoadedEventEnd": 1948.6,
+          "loadEventEnd": 2088.7,
+          "encodedBodySize": 698,
           "decodedBodySize": 2162,
-          "transferSize": 1002
+          "transferSize": 998
         },
-        "appBootStartedAtMs": 2175.800000011921,
-        "hudMountMs": 79,
-        "bootFirstPlayableAtMs": 2583,
-        "firstFrameAtMs": 2830,
-        "firstPlayableAtMs": 2830,
-        "firstFrameAfterAssetLoadMs": 250,
-        "bootDurationMs": 406.69999998807907,
-        "surfaceReadyAtMs": 2255.600000023842,
-        "surfaceCreateMs": 79.8,
-        "assetsLoadStartedAtMs": 2291.100000023842,
-        "assetsLoadEndedAtMs": 2579.800000011921,
-        "assetsLoadMs": 288.69999998807907,
+        "appBootStartedAtMs": 2211.199999988079,
+        "hudMountMs": 84,
+        "bootFirstPlayableAtMs": 2661,
+        "firstFrameAtMs": 2914,
+        "firstPlayableAtMs": 2914,
+        "firstFrameAfterAssetLoadMs": 256,
+        "bootDurationMs": 449.69999998807907,
+        "surfaceReadyAtMs": 2296.100000023842,
+        "surfaceCreateMs": 84.9,
+        "assetsLoadStartedAtMs": 2335.5,
+        "assetsLoadEndedAtMs": 2657.399999976158,
+        "assetsLoadMs": 321.89999997615814,
         "assetLoad": {
-          "startedAt": 2544.100000023842,
-          "endedAt": 2579.800000011921,
-          "loadMs": 35.69999998807907,
+          "startedAt": 2618.699999988079,
+          "endedAt": 2657.399999976158,
+          "loadMs": 38.69999998807907,
           "bytes": 330024
         },
         "assetDownload": {
-          "requestStartMs": 2302.2,
-          "responseStartMs": 2303.8,
-          "responseEndMs": 2304.6,
-          "ttfbMs": 1.6,
-          "downloadMs": 0.8,
+          "requestStartMs": 2347.1,
+          "responseStartMs": 2349.3,
+          "responseEndMs": 2350,
+          "ttfbMs": 2.2,
+          "downloadMs": 0.7,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
         },
-        "decodeParseAfterDownloadMs": 275.2,
-        "loadToFirstPlayableMs": 250.2
+        "decodeParseAfterDownloadMs": 307.4,
+        "loadToFirstPlayableMs": 256.6
       },
       "payload": {
-        "firstPlayableEncodedBytes": 1933375,
-        "firstPlayableDecodedBytes": 3038790,
-        "firstPlayableTransferBytes": 307350,
-        "documentEncodedBytes": 702,
-        "resourceEncodedBytes": 1932673,
+        "firstPlayableEncodedBytes": 1938476,
+        "firstPlayableDecodedBytes": 3050543,
+        "firstPlayableTransferBytes": 309879,
+        "documentEncodedBytes": 698,
+        "resourceEncodedBytes": 1937778,
         "assetResource": {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "encodedBodySize": 886476,
@@ -1539,25 +1531,17 @@
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:45.017Z"
+            "at": "2026-12-29T00:20:47.479Z"
           },
           {
-            "path": "/assets/main-BtbtJ2Tg.js",
+            "path": "/assets/main-QS7MhrQm.js",
             "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
             "status": 200,
-            "at": "2026-12-28T23:59:45.191Z"
-          },
-          {
-            "path": "/assets/context-loss-probe-Op0oMjc1.js",
-            "encoding": "br",
-            "rawBytes": 1352941,
-            "encodedBytes": 287324,
-            "status": 200,
-            "at": "2026-12-28T23:59:45.192Z"
+            "at": "2026-12-29T00:20:47.665Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -1565,7 +1549,15 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:45.192Z"
+            "at": "2026-12-29T00:20:47.665Z"
+          },
+          {
+            "path": "/assets/context-loss-probe-Op0oMjc1.js",
+            "encoding": "br",
+            "rawBytes": 1352941,
+            "encodedBytes": 287324,
+            "status": 200,
+            "at": "2026-12-29T00:20:47.666Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -1573,15 +1565,15 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:46.914Z"
+            "at": "2026-12-29T00:20:49.405Z"
           },
           {
             "path": "/sw.js",
             "encoding": "br",
             "rawBytes": 6503,
-            "encodedBytes": 1993,
+            "encodedBytes": 1994,
             "status": 200,
-            "at": "2026-12-28T23:59:46.922Z"
+            "at": "2026-12-29T00:20:49.413Z"
           },
           {
             "path": "/api/auth/guest",
@@ -1589,7 +1581,7 @@
             "rawBytes": 0,
             "encodedBytes": 0,
             "status": 404,
-            "at": "2026-12-28T23:59:46.933Z"
+            "at": "2026-12-29T00:20:49.426Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
@@ -1597,7 +1589,7 @@
             "rawBytes": 330024,
             "encodedBytes": 221174,
             "status": 200,
-            "at": "2026-12-28T23:59:46.951Z"
+            "at": "2026-12-29T00:20:49.442Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod1.meshopt.glb",
@@ -1605,7 +1597,7 @@
             "rawBytes": 143104,
             "encodedBytes": 84679,
             "status": 200,
-            "at": "2026-12-28T23:59:46.952Z"
+            "at": "2026-12-29T00:20:49.443Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -1613,7 +1605,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:46.952Z"
+            "at": "2026-12-29T00:20:49.448Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
@@ -1621,7 +1613,7 @@
             "rawBytes": 305888,
             "encodedBytes": 204213,
             "status": 200,
-            "at": "2026-12-28T23:59:46.962Z"
+            "at": "2026-12-29T00:20:49.454Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod1.meshopt.glb",
@@ -1629,7 +1621,7 @@
             "rawBytes": 117800,
             "encodedBytes": 67479,
             "status": 200,
-            "at": "2026-12-28T23:59:46.968Z"
+            "at": "2026-12-29T00:20:49.461Z"
           },
           {
             "path": "/assets/hero_fighter.lod0.meshopt.glb",
@@ -1637,7 +1629,7 @@
             "rawBytes": 886476,
             "encodedBytes": 742144,
             "status": 200,
-            "at": "2026-12-28T23:59:46.975Z"
+            "at": "2026-12-29T00:20:49.468Z"
           },
           {
             "path": "/assets/hero_fighter.lod1.meshopt.glb",
@@ -1645,7 +1637,7 @@
             "rawBytes": 629040,
             "encodedBytes": 568159,
             "status": 200,
-            "at": "2026-12-28T23:59:46.983Z"
+            "at": "2026-12-29T00:20:49.472Z"
           },
           {
             "path": "/assets/hero_fighter.lod2.meshopt.glb",
@@ -1653,31 +1645,23 @@
             "rawBytes": 532960,
             "encodedBytes": 500918,
             "status": 200,
-            "at": "2026-12-28T23:59:46.995Z"
+            "at": "2026-12-29T00:20:49.488Z"
           },
           {
-            "path": "/assets/hud-host-C8oWeIjj.js",
+            "path": "/assets/hud-DSXsOiSQ.css",
             "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
+            "rawBytes": 37538,
+            "encodedBytes": 5883,
             "status": 200,
-            "at": "2026-12-28T23:59:47.042Z"
+            "at": "2026-12-29T00:20:49.538Z"
           },
           {
-            "path": "/assets/hud-os2-_1dJ.css",
+            "path": "/assets/hud-host-BTnQ5s_I.js",
             "encoding": "br",
-            "rawBytes": 35620,
-            "encodedBytes": 5657,
+            "rawBytes": 70471,
+            "encodedBytes": 18218,
             "status": 200,
-            "at": "2026-12-28T23:59:47.042Z"
-          },
-          {
-            "path": "/assets/main-BtbtJ2Tg.js",
-            "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
-            "status": 200,
-            "at": "2026-12-28T23:59:47.042Z"
+            "at": "2026-12-29T00:20:49.539Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -1685,7 +1669,15 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:47.051Z"
+            "at": "2026-12-29T00:20:49.540Z"
+          },
+          {
+            "path": "/assets/main-QS7MhrQm.js",
+            "encoding": "br",
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
+            "status": 200,
+            "at": "2026-12-29T00:20:49.546Z"
           },
           {
             "path": "/assets/manifest.json",
@@ -1693,7 +1685,7 @@
             "rawBytes": 28819,
             "encodedBytes": 4585,
             "status": 200,
-            "at": "2026-12-28T23:59:47.051Z"
+            "at": "2026-12-29T00:20:49.546Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -1701,7 +1693,7 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:47.051Z"
+            "at": "2026-12-29T00:20:49.546Z"
           },
           {
             "path": "/assets/spike-CDnjHLII.js",
@@ -1709,7 +1701,7 @@
             "rawBytes": 3354,
             "encodedBytes": 1374,
             "status": 200,
-            "at": "2026-12-28T23:59:47.056Z"
+            "at": "2026-12-29T00:20:49.553Z"
           },
           {
             "path": "/icons/apple-touch-icon.png",
@@ -1717,7 +1709,7 @@
             "rawBytes": 7442,
             "encodedBytes": 7442,
             "status": 200,
-            "at": "2026-12-28T23:59:47.059Z"
+            "at": "2026-12-29T00:20:49.553Z"
           },
           {
             "path": "/icons/icon-192.png",
@@ -1725,7 +1717,7 @@
             "rawBytes": 8309,
             "encodedBytes": 8309,
             "status": 200,
-            "at": "2026-12-28T23:59:47.060Z"
+            "at": "2026-12-29T00:20:49.553Z"
           },
           {
             "path": "/icons/icon-512.png",
@@ -1733,15 +1725,7 @@
             "rawBytes": 26642,
             "encodedBytes": 26642,
             "status": 200,
-            "at": "2026-12-28T23:59:47.060Z"
-          },
-          {
-            "path": "/icons/icon-maskable-192.png",
-            "encoding": "identity",
-            "rawBytes": 8103,
-            "encodedBytes": 8103,
-            "status": 200,
-            "at": "2026-12-28T23:59:47.064Z"
+            "at": "2026-12-29T00:20:49.559Z"
           },
           {
             "path": "/icons/icon-maskable-512.png",
@@ -1749,15 +1733,23 @@
             "rawBytes": 26264,
             "encodedBytes": 26264,
             "status": 200,
-            "at": "2026-12-28T23:59:47.065Z"
+            "at": "2026-12-29T00:20:49.559Z"
+          },
+          {
+            "path": "/icons/icon-maskable-192.png",
+            "encoding": "identity",
+            "rawBytes": 8103,
+            "encodedBytes": 8103,
+            "status": 200,
+            "at": "2026-12-29T00:20:49.559Z"
           },
           {
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:47.065Z"
+            "at": "2026-12-29T00:20:49.565Z"
           },
           {
             "path": "/manifest.webmanifest",
@@ -1765,11 +1757,11 @@
             "rawBytes": 967,
             "encodedBytes": 967,
             "status": 200,
-            "at": "2026-12-28T23:59:47.069Z"
+            "at": "2026-12-29T00:20:49.569Z"
           }
         ],
-        "serverRawBytes": 5989044,
-        "serverEncodedBytes": 3109302,
+        "serverRawBytes": 6009978,
+        "serverEncodedBytes": 3114687,
         "serverEncodings": {
           "br": 22,
           "identity": 7
@@ -1791,19 +1783,19 @@
       },
       "frameStats": {
         "frames": 3,
-        "frameMs": 349.89999999999964,
+        "frameMs": 333.2999999999997,
         "drawCalls": 42,
         "triangles": 138502,
-        "atMs": 3247.300000011921
+        "atMs": 3352.699999988079
       },
       "a5": {
         "profile": "stress-4g",
         "canonical": false,
         "kind": "cold",
-        "firstPlayableMs": 2830,
+        "firstPlayableMs": 2914,
         "firstPlayableMaxMs": 9000,
         "timingPass": true,
-        "payloadEncodedBytes": 1933375,
+        "payloadEncodedBytes": 1938476,
         "payloadTargetBytes": 1572864,
         "payloadCeilingBytes": 2097152,
         "payloadTargetPass": false,
@@ -1818,14 +1810,14 @@
       },
       "heap": {
         "source": "CDP Runtime.getHeapUsage",
-        "usedBytes": 7209576,
+        "usedBytes": 7445796,
         "totalBytes": 15491072,
         "performanceMetrics": {
           "Documents": 2,
           "Frames": 1,
-          "Nodes": 301,
+          "Nodes": 312,
           "LayoutCount": 0,
-          "JSHeapUsedSize": 7209576,
+          "JSHeapUsedSize": 7445796,
           "JSHeapTotalSize": 15491072
         },
         "pagePerformanceMemory": {
@@ -1840,7 +1832,7 @@
         "lostEvent": true,
         "restoredEvent": true,
         "frameAdvanced": true,
-        "recoveryMs": 53.80000001192093,
+        "recoveryMs": 401.10000002384186,
         "framesBefore": 11,
         "framesAfter": 4,
         "framesAfterRestoreBase": 0,
@@ -1852,7 +1844,7 @@
       },
       "screenshot": {
         "path": "spike/three-test/results/stress-4g/stress-4g-app-cold-3.png",
-        "bytes": 310836,
+        "bytes": 310217,
         "width": 780,
         "height": 1688
       },
@@ -1868,25 +1860,25 @@
       },
       "resources": [
         {
-          "name": "/assets/main-BtbtJ2Tg.js",
+          "name": "/assets/main-QS7MhrQm.js",
           "initiatorType": "script",
-          "startTime": 175.1,
-          "requestStart": 176.2,
-          "responseStart": 179.3,
-          "responseEnd": 496.3,
-          "duration": 321.2,
-          "encodedBodySize": 16193,
-          "decodedBodySize": 52045,
-          "transferSize": 16493
+          "startTime": 185.5,
+          "requestStart": 186.9,
+          "responseStart": 188.3,
+          "responseEnd": 517.4,
+          "duration": 331.9,
+          "encodedBodySize": 18726,
+          "decodedBodySize": 61226,
+          "transferSize": 19026
         },
         {
           "name": "/assets/context-loss-probe-Op0oMjc1.js",
           "initiatorType": "other",
-          "startTime": 176.2,
-          "requestStart": 176.6,
-          "responseStart": 179.4,
-          "responseEnd": 1791,
-          "duration": 1614.8,
+          "startTime": 186.1,
+          "requestStart": 187.3,
+          "responseStart": 189.3,
+          "responseEnd": 1804.6,
+          "duration": 1618.5,
           "encodedBodySize": 287324,
           "decodedBodySize": 1352941,
           "transferSize": 287624
@@ -1894,11 +1886,11 @@
         {
           "name": "/assets/main-C_Ib_hYX.css",
           "initiatorType": "link",
-          "startTime": 176.5,
-          "requestStart": 176.9,
-          "responseStart": 179.4,
-          "responseEnd": 347.6,
-          "duration": 171.1,
+          "startTime": 186.8,
+          "requestStart": 187.2,
+          "responseStart": 188.5,
+          "responseEnd": 347.1,
+          "duration": 160.3,
           "encodedBodySize": 552,
           "decodedBodySize": 1465,
           "transferSize": 852
@@ -1906,11 +1898,11 @@
         {
           "name": "/assets/pwa-CIqbXpRb.css",
           "initiatorType": "link",
-          "startTime": 1899.3,
-          "requestStart": 1899.9,
-          "responseStart": 1900.8,
-          "responseEnd": 2056.1,
-          "duration": 156.8,
+          "startTime": 1926.7,
+          "requestStart": 1927.4,
+          "responseStart": 1928.3,
+          "responseEnd": 2087.3,
+          "duration": 160.6,
           "encodedBodySize": 770,
           "decodedBodySize": 2343,
           "transferSize": 1070
@@ -1918,47 +1910,47 @@
         {
           "name": "/api/auth/guest",
           "initiatorType": "fetch",
-          "startTime": 1917.8,
-          "requestStart": 1918.3,
-          "responseStart": 1925.7,
-          "responseEnd": 2084.7,
-          "duration": 166.9,
+          "startTime": 1947.3,
+          "requestStart": 1948.6,
+          "responseStart": 1953,
+          "responseEnd": 2112.5,
+          "duration": 165.2,
           "encodedBodySize": 9,
           "decodedBodySize": 9,
           "transferSize": 309
         },
         {
-          "name": "/assets/hud-host-C8oWeIjj.js",
+          "name": "/assets/hud-host-BTnQ5s_I.js",
           "initiatorType": "script",
-          "startTime": 2097.2,
-          "requestStart": 2098.7,
-          "responseStart": 2100.2,
-          "responseEnd": 2100.4,
-          "duration": 3.2,
-          "encodedBodySize": 69817,
-          "decodedBodySize": 69817,
+          "startTime": 2127.7,
+          "requestStart": 2128.1,
+          "responseStart": 2129.8,
+          "responseEnd": 2130,
+          "duration": 2.3,
+          "encodedBodySize": 70471,
+          "decodedBodySize": 70471,
           "transferSize": 0
         },
         {
-          "name": "/assets/hud-os2-_1dJ.css",
+          "name": "/assets/hud-DSXsOiSQ.css",
           "initiatorType": "link",
-          "startTime": 2156.3,
-          "requestStart": 2156.5,
-          "responseStart": 2157.9,
-          "responseEnd": 2158,
-          "duration": 1.7,
-          "encodedBodySize": 35620,
-          "decodedBodySize": 35620,
+          "startTime": 2188.6,
+          "requestStart": 2188.9,
+          "responseStart": 2190.4,
+          "responseEnd": 2193.5,
+          "duration": 4.9,
+          "encodedBodySize": 37538,
+          "decodedBodySize": 37538,
           "transferSize": 0
         },
         {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 2302,
-          "requestStart": 2302.2,
-          "responseStart": 2303.8,
-          "responseEnd": 2304.6,
-          "duration": 2.6,
+          "startTime": 2346.2,
+          "requestStart": 2347.1,
+          "responseStart": 2349.3,
+          "responseEnd": 2350,
+          "duration": 3.8,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
@@ -1966,11 +1958,11 @@
         {
           "name": "/assets/enemy_bonewalker.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 2502.6,
-          "requestStart": 2502.9,
-          "responseStart": 2504.3,
-          "responseEnd": 2504.5,
-          "duration": 1.9,
+          "startTime": 2573.8,
+          "requestStart": 2574.8,
+          "responseStart": 2577.4,
+          "responseEnd": 2577.7,
+          "duration": 3.9,
           "encodedBodySize": 305888,
           "decodedBodySize": 305888,
           "transferSize": 0
@@ -1978,11 +1970,11 @@
         {
           "name": "/assets/boss_spire_warden.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 2545.9,
-          "requestStart": 2546.4,
-          "responseStart": 2547.9,
-          "responseEnd": 2548,
-          "duration": 2.1,
+          "startTime": 2621.3,
+          "requestStart": 2621.6,
+          "responseStart": 2623.1,
+          "responseEnd": 2623.3,
+          "duration": 2,
           "encodedBodySize": 330024,
           "decodedBodySize": 330024,
           "transferSize": 0
@@ -1997,8 +1989,8 @@
       "profile": "stress-4g",
       "target": "app",
       "cacheDisabled": false,
-      "startedAt": "2026-12-28T23:59:55.265Z",
-      "runnerNavigationWallMs": 1369,
+      "startedAt": "2026-12-29T00:20:58.170Z",
+      "runnerNavigationWallMs": 1302,
       "ready": true,
       "error": null,
       "pageErrors": [],
@@ -2014,18 +2006,18 @@
       ],
       "navigation": {
         "startTime": 0,
-        "responseStart": 5.6,
-        "responseEnd": 8.8,
-        "domContentLoadedEventEnd": 690.1,
-        "loadEventEnd": 746.5,
+        "responseStart": 10.1,
+        "responseEnd": 12.5,
+        "domContentLoadedEventEnd": 593,
+        "loadEventEnd": 655.9,
         "encodedBodySize": 2162,
         "decodedBodySize": 2162,
         "transferSize": 2462
       },
       "dataset": {
         "ready": "true",
-        "firstFrameAt": 1361,
-        "bootSummary": "first-playable 307 ms, assets 1.45 MiB",
+        "firstFrameAt": 1293,
+        "bootSummary": "first-playable 290 ms, assets 1.45 MiB",
         "context": "ok"
       },
       "screen": {
@@ -2038,11 +2030,11 @@
         "renderer": "webgl2",
         "tierId": "mid",
         "renderScale": 0.5,
-        "firstPlayableMs": 307,
-        "bootFirstPlayableAtMs": 1178,
-        "firstFrameAtMs": 1361,
-        "firstPlayableAtMs": 1361,
-        "firstFrameAfterAssetLoadMs": 184,
+        "firstPlayableMs": 290,
+        "bootFirstPlayableAtMs": 1063,
+        "firstFrameAtMs": 1293,
+        "firstPlayableAtMs": 1293,
+        "firstFrameAfterAssetLoadMs": 231,
         "assetBytes": 1522388,
         "modelSummary": {
           "meshes": 1,
@@ -2055,36 +2047,36 @@
           "images": []
         },
         "hudMounted": true,
-        "hudMountMs": 15,
+        "hudMountMs": 11,
         "timings": {
-          "bootStartedAt": 871.5,
-          "surfaceReadyAt": 955.3999999761581,
-          "assetsLoadStartedAt": 976.5,
-          "assetsLoadEndedAt": 1177.0999999642372,
-          "assetsLoadMs": 200.5999999642372,
-          "bootCompletedAt": 1178.3999999761581,
-          "bootDurationMs": 306.89999997615814,
+          "bootStartedAt": 772.3000000119209,
+          "surfaceReadyAt": 863.8999999761581,
+          "assetsLoadStartedAt": 888.1000000238419,
+          "assetsLoadEndedAt": 1061.300000011921,
+          "assetsLoadMs": 173.19999998807907,
+          "bootCompletedAt": 1062.699999988079,
+          "bootDurationMs": 290.39999997615814,
           "assets": [
             {
               "url": "./assets/hero_fighter.lod0.meshopt.glb",
               "bytes": 886476,
-              "loadMs": 132.89999997615814,
-              "startedAt": 976.5,
-              "endedAt": 1109.3999999761581
+              "loadMs": 106.59999996423721,
+              "startedAt": 888.1000000238419,
+              "endedAt": 994.6999999880791
             },
             {
               "url": "./assets/enemy_bonewalker.lod0.meshopt.glb",
               "bytes": 305888,
-              "loadMs": 32.80000001192093,
-              "startedAt": 1110.699999988079,
-              "endedAt": 1143.5
+              "loadMs": 34.700000047683716,
+              "startedAt": 996.3999999761581,
+              "endedAt": 1031.1000000238419
             },
             {
               "url": "./assets/boss_spire_warden.lod0.meshopt.glb",
               "bytes": 330024,
-              "loadMs": 31.5,
-              "startedAt": 1145.5999999642372,
-              "endedAt": 1177.0999999642372
+              "loadMs": 29.69999998807907,
+              "startedAt": 1031.6000000238419,
+              "endedAt": 1061.300000011921
             }
           ]
         }
@@ -2106,60 +2098,60 @@
         },
         "frameStats": {
           "frames": 3,
-          "frameMs": 299.89999999999986,
+          "frameMs": 333.29999999999995,
           "drawCalls": 42,
           "triangles": 138502,
-          "atMs": 1755.2999999523163
+          "atMs": 1706.3999999761581
         }
       },
       "timings": {
         "navigationDocument": {
           "startTime": 0,
-          "responseStart": 5.6,
-          "responseEnd": 8.8,
-          "domContentLoadedEventEnd": 690.1,
-          "loadEventEnd": 746.5,
+          "responseStart": 10.1,
+          "responseEnd": 12.5,
+          "domContentLoadedEventEnd": 593,
+          "loadEventEnd": 655.9,
           "encodedBodySize": 2162,
           "decodedBodySize": 2162,
           "transferSize": 2462
         },
-        "appBootStartedAtMs": 871.5,
-        "hudMountMs": 15,
-        "bootFirstPlayableAtMs": 1178,
-        "firstFrameAtMs": 1361,
-        "firstPlayableAtMs": 1361,
-        "firstFrameAfterAssetLoadMs": 184,
-        "bootDurationMs": 306.89999997615814,
-        "surfaceReadyAtMs": 955.3999999761581,
-        "surfaceCreateMs": 83.9,
-        "assetsLoadStartedAtMs": 976.5,
-        "assetsLoadEndedAtMs": 1177.0999999642372,
-        "assetsLoadMs": 200.5999999642372,
+        "appBootStartedAtMs": 772.3000000119209,
+        "hudMountMs": 11,
+        "bootFirstPlayableAtMs": 1063,
+        "firstFrameAtMs": 1293,
+        "firstPlayableAtMs": 1293,
+        "firstFrameAfterAssetLoadMs": 231,
+        "bootDurationMs": 290.39999997615814,
+        "surfaceReadyAtMs": 863.8999999761581,
+        "surfaceCreateMs": 91.6,
+        "assetsLoadStartedAtMs": 888.1000000238419,
+        "assetsLoadEndedAtMs": 1061.300000011921,
+        "assetsLoadMs": 173.19999998807907,
         "assetLoad": {
-          "startedAt": 1145.5999999642372,
-          "endedAt": 1177.0999999642372,
-          "loadMs": 31.5,
+          "startedAt": 1031.6000000238419,
+          "endedAt": 1061.300000011921,
+          "loadMs": 29.69999998807907,
           "bytes": 330024
         },
         "assetDownload": {
-          "requestStartMs": 984.8,
-          "responseStartMs": 986.6,
-          "responseEndMs": 987.3,
-          "ttfbMs": 1.8,
-          "downloadMs": 0.7,
+          "requestStartMs": 896.3,
+          "responseStartMs": 897.8,
+          "responseEndMs": 899.5,
+          "ttfbMs": 1.5,
+          "downloadMs": 1.7,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
         },
-        "decodeParseAfterDownloadMs": 189.8,
-        "loadToFirstPlayableMs": 183.9
+        "decodeParseAfterDownloadMs": 161.8,
+        "loadToFirstPlayableMs": 231.7
       },
       "payload": {
-        "firstPlayableEncodedBytes": 3038790,
-        "firstPlayableDecodedBytes": 3038790,
+        "firstPlayableEncodedBytes": 3050543,
+        "firstPlayableDecodedBytes": 3050543,
         "firstPlayableTransferBytes": 2771,
         "documentEncodedBytes": 2162,
-        "resourceEncodedBytes": 3036628,
+        "resourceEncodedBytes": 3048381,
         "assetResource": {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "encodedBodySize": 886476,
@@ -2174,9 +2166,9 @@
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:55.270Z"
+            "at": "2026-12-29T00:20:58.182Z"
           },
           {
             "path": "/api/auth/guest",
@@ -2184,11 +2176,11 @@
             "rawBytes": 0,
             "encodedBytes": 0,
             "status": 404,
-            "at": "2026-12-28T23:59:55.958Z"
+            "at": "2026-12-29T00:20:58.768Z"
           }
         ],
         "serverRawBytes": 2162,
-        "serverEncodedBytes": 702,
+        "serverEncodedBytes": 698,
         "serverEncodings": {
           "br": 1,
           "identity": 1
@@ -2210,19 +2202,19 @@
       },
       "frameStats": {
         "frames": 3,
-        "frameMs": 299.89999999999986,
+        "frameMs": 333.29999999999995,
         "drawCalls": 42,
         "triangles": 138502,
-        "atMs": 1755.2999999523163
+        "atMs": 1706.3999999761581
       },
       "a5": {
         "profile": "stress-4g",
         "canonical": false,
         "kind": "warm",
-        "firstPlayableMs": 1361,
+        "firstPlayableMs": 1293,
         "firstPlayableMaxMs": 5000,
         "timingPass": true,
-        "payloadEncodedBytes": 3038790,
+        "payloadEncodedBytes": 3050543,
         "payloadTargetBytes": 1572864,
         "payloadCeilingBytes": 2097152,
         "payloadTargetPass": false,
@@ -2237,19 +2229,19 @@
       },
       "heap": {
         "source": "CDP Runtime.getHeapUsage",
-        "usedBytes": 8699624,
-        "totalBytes": 19947520,
+        "usedBytes": 9710364,
+        "totalBytes": 18636800,
         "performanceMetrics": {
-          "Documents": 2,
+          "Documents": 3,
           "Frames": 1,
-          "Nodes": 583,
+          "Nodes": 607,
           "LayoutCount": 0,
-          "JSHeapUsedSize": 8699624,
-          "JSHeapTotalSize": 19947520
+          "JSHeapUsedSize": 9710364,
+          "JSHeapTotalSize": 18636800
         },
         "pagePerformanceMemory": {
-          "usedJSHeapSize": 15200000,
-          "totalJSHeapSize": 19300000,
+          "usedJSHeapSize": 17100000,
+          "totalJSHeapSize": 23100000,
           "jsHeapSizeLimit": 3760000000
         }
       },
@@ -2259,8 +2251,8 @@
         "lostEvent": true,
         "restoredEvent": true,
         "frameAdvanced": true,
-        "recoveryMs": 36.5,
-        "framesBefore": 15,
+        "recoveryMs": 121.69999998807907,
+        "framesBefore": 11,
         "framesAfter": 4,
         "framesAfterRestoreBase": 0,
         "contextStateBefore": "ok",
@@ -2271,7 +2263,7 @@
       },
       "screenshot": {
         "path": "spike/three-test/results/stress-4g/stress-4g-app-warm-1.png",
-        "bytes": 320000,
+        "bytes": 320385,
         "width": 780,
         "height": 1688
       },
@@ -2287,25 +2279,25 @@
       },
       "resources": [
         {
-          "name": "/assets/main-BtbtJ2Tg.js",
+          "name": "/assets/main-QS7MhrQm.js",
           "initiatorType": "script",
-          "startTime": 570.2,
-          "requestStart": 573.3,
-          "responseStart": 576.4,
-          "responseEnd": 577.5,
-          "duration": 7.3,
-          "encodedBodySize": 52045,
-          "decodedBodySize": 52045,
+          "startTime": 466,
+          "requestStart": 469.1,
+          "responseStart": 472.9,
+          "responseEnd": 473.6,
+          "duration": 7.6,
+          "encodedBodySize": 61226,
+          "decodedBodySize": 61226,
           "transferSize": 0
         },
         {
           "name": "/assets/context-loss-probe-Op0oMjc1.js",
           "initiatorType": "other",
-          "startTime": 573.9,
-          "requestStart": 574.7,
-          "responseStart": 580,
-          "responseEnd": 582.8,
-          "duration": 8.9,
+          "startTime": 472.6,
+          "requestStart": 472.9,
+          "responseStart": 479.5,
+          "responseEnd": 479.7,
+          "duration": 7.1,
           "encodedBodySize": 1352941,
           "decodedBodySize": 1352941,
           "transferSize": 0
@@ -2313,11 +2305,11 @@
         {
           "name": "/assets/main-C_Ib_hYX.css",
           "initiatorType": "link",
-          "startTime": 574.1,
-          "requestStart": 574.7,
-          "responseStart": 580,
-          "responseEnd": 580.2,
-          "duration": 6.1,
+          "startTime": 486.8,
+          "requestStart": 487,
+          "responseStart": 488.6,
+          "responseEnd": 488.9,
+          "duration": 2.1,
           "encodedBodySize": 1465,
           "decodedBodySize": 1465,
           "transferSize": 0
@@ -2325,11 +2317,11 @@
         {
           "name": "/assets/pwa-CIqbXpRb.css",
           "initiatorType": "link",
-          "startTime": 684.4,
-          "requestStart": 684.9,
-          "responseStart": 686.5,
-          "responseEnd": 686.6,
-          "duration": 2.2,
+          "startTime": 587.1,
+          "requestStart": 587.7,
+          "responseStart": 589.1,
+          "responseEnd": 589.2,
+          "duration": 2.1,
           "encodedBodySize": 2343,
           "decodedBodySize": 2343,
           "transferSize": 0
@@ -2337,47 +2329,47 @@
         {
           "name": "/api/auth/guest",
           "initiatorType": "fetch",
-          "startTime": 689.3,
-          "requestStart": 690.6,
-          "responseStart": 694.8,
-          "responseEnd": 850,
-          "duration": 160.7,
+          "startTime": 592.1,
+          "requestStart": 593.4,
+          "responseStart": 597.6,
+          "responseEnd": 754.9,
+          "duration": 162.8,
           "encodedBodySize": 9,
           "decodedBodySize": 9,
           "transferSize": 309
         },
         {
-          "name": "/assets/hud-host-C8oWeIjj.js",
+          "name": "/assets/hud-host-BTnQ5s_I.js",
           "initiatorType": "script",
-          "startTime": 857.5,
-          "requestStart": 857.5,
-          "responseStart": 857.5,
-          "responseEnd": 857.5,
+          "startTime": 762.5,
+          "requestStart": 762.5,
+          "responseStart": 762.5,
+          "responseEnd": 762.5,
           "duration": 0,
-          "encodedBodySize": 69817,
-          "decodedBodySize": 69817,
+          "encodedBodySize": 70471,
+          "decodedBodySize": 70471,
           "transferSize": 0
         },
         {
-          "name": "/assets/hud-os2-_1dJ.css",
+          "name": "/assets/hud-DSXsOiSQ.css",
           "initiatorType": "link",
-          "startTime": 863.3,
-          "requestStart": 863.3,
-          "responseStart": 863.3,
-          "responseEnd": 863.3,
+          "startTime": 767.7,
+          "requestStart": 767.7,
+          "responseStart": 767.7,
+          "responseEnd": 767.7,
           "duration": 0,
-          "encodedBodySize": 35620,
-          "decodedBodySize": 35620,
+          "encodedBodySize": 37538,
+          "decodedBodySize": 37538,
           "transferSize": 0
         },
         {
           "name": "/assets/hero_fighter.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 984.5,
-          "requestStart": 984.8,
-          "responseStart": 986.6,
-          "responseEnd": 987.3,
-          "duration": 2.8,
+          "startTime": 896,
+          "requestStart": 896.3,
+          "responseStart": 897.8,
+          "responseEnd": 899.5,
+          "duration": 3.5,
           "encodedBodySize": 886476,
           "decodedBodySize": 886476,
           "transferSize": 0
@@ -2385,11 +2377,11 @@
         {
           "name": "/assets/enemy_bonewalker.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 1112.4,
-          "requestStart": 1112.6,
-          "responseStart": 1114.1,
-          "responseEnd": 1114.8,
-          "duration": 2.4,
+          "startTime": 997.7,
+          "requestStart": 998.6,
+          "responseStart": 1003.3,
+          "responseEnd": 1004.3,
+          "duration": 6.6,
           "encodedBodySize": 305888,
           "decodedBodySize": 305888,
           "transferSize": 0
@@ -2397,11 +2389,11 @@
         {
           "name": "/assets/boss_spire_warden.lod0.meshopt.glb",
           "initiatorType": "fetch",
-          "startTime": 1147.1,
-          "requestStart": 1147.3,
-          "responseStart": 1148.9,
-          "responseEnd": 1149.1,
-          "duration": 2,
+          "startTime": 1034.8,
+          "requestStart": 1035.4,
+          "responseStart": 1037,
+          "responseEnd": 1037.8,
+          "duration": 3,
           "encodedBodySize": 330024,
           "decodedBodySize": 330024,
           "transferSize": 0
@@ -2416,17 +2408,17 @@
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:52.023Z"
+            "at": "2026-12-29T00:20:54.793Z"
           },
           {
-            "path": "/assets/main-BtbtJ2Tg.js",
+            "path": "/assets/main-QS7MhrQm.js",
             "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
             "status": 200,
-            "at": "2026-12-28T23:59:52.201Z"
+            "at": "2026-12-29T00:20:54.972Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -2434,7 +2426,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:52.202Z"
+            "at": "2026-12-29T00:20:54.973Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -2442,7 +2434,7 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:52.202Z"
+            "at": "2026-12-29T00:20:54.974Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -2450,15 +2442,15 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:53.934Z"
+            "at": "2026-12-29T00:20:56.707Z"
           },
           {
             "path": "/sw.js",
             "encoding": "br",
             "rawBytes": 6503,
-            "encodedBytes": 1993,
+            "encodedBytes": 1994,
             "status": 200,
-            "at": "2026-12-28T23:59:53.938Z"
+            "at": "2026-12-29T00:20:56.714Z"
           },
           {
             "path": "/api/auth/guest",
@@ -2466,7 +2458,7 @@
             "rawBytes": 0,
             "encodedBytes": 0,
             "status": 404,
-            "at": "2026-12-28T23:59:53.952Z"
+            "at": "2026-12-29T00:20:56.726Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
@@ -2474,7 +2466,7 @@
             "rawBytes": 330024,
             "encodedBytes": 221174,
             "status": 200,
-            "at": "2026-12-28T23:59:53.966Z"
+            "at": "2026-12-29T00:20:56.748Z"
           },
           {
             "path": "/assets/boss_spire_warden.lod1.meshopt.glb",
@@ -2482,7 +2474,7 @@
             "rawBytes": 143104,
             "encodedBytes": 84679,
             "status": 200,
-            "at": "2026-12-28T23:59:53.966Z"
+            "at": "2026-12-29T00:20:56.749Z"
           },
           {
             "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -2490,7 +2482,7 @@
             "rawBytes": 1352941,
             "encodedBytes": 287324,
             "status": 200,
-            "at": "2026-12-28T23:59:53.967Z"
+            "at": "2026-12-29T00:20:56.749Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
@@ -2498,7 +2490,7 @@
             "rawBytes": 305888,
             "encodedBytes": 204213,
             "status": 200,
-            "at": "2026-12-28T23:59:53.976Z"
+            "at": "2026-12-29T00:20:56.765Z"
           },
           {
             "path": "/assets/enemy_bonewalker.lod1.meshopt.glb",
@@ -2506,7 +2498,7 @@
             "rawBytes": 117800,
             "encodedBytes": 67479,
             "status": 200,
-            "at": "2026-12-28T23:59:53.983Z"
+            "at": "2026-12-29T00:20:56.769Z"
           },
           {
             "path": "/assets/hero_fighter.lod0.meshopt.glb",
@@ -2514,7 +2506,7 @@
             "rawBytes": 886476,
             "encodedBytes": 742144,
             "status": 200,
-            "at": "2026-12-28T23:59:53.990Z"
+            "at": "2026-12-29T00:20:56.778Z"
           },
           {
             "path": "/assets/hero_fighter.lod1.meshopt.glb",
@@ -2522,7 +2514,7 @@
             "rawBytes": 629040,
             "encodedBytes": 568159,
             "status": 200,
-            "at": "2026-12-28T23:59:53.993Z"
+            "at": "2026-12-29T00:20:56.788Z"
           },
           {
             "path": "/assets/hero_fighter.lod2.meshopt.glb",
@@ -2530,31 +2522,23 @@
             "rawBytes": 532960,
             "encodedBytes": 500918,
             "status": 200,
-            "at": "2026-12-28T23:59:54.003Z"
+            "at": "2026-12-29T00:20:56.793Z"
           },
           {
-            "path": "/assets/hud-host-C8oWeIjj.js",
+            "path": "/assets/hud-DSXsOiSQ.css",
             "encoding": "br",
-            "rawBytes": 69817,
-            "encodedBytes": 18118,
+            "rawBytes": 37538,
+            "encodedBytes": 5883,
             "status": 200,
-            "at": "2026-12-28T23:59:54.050Z"
+            "at": "2026-12-29T00:20:56.847Z"
           },
           {
-            "path": "/assets/hud-os2-_1dJ.css",
+            "path": "/assets/hud-host-BTnQ5s_I.js",
             "encoding": "br",
-            "rawBytes": 35620,
-            "encodedBytes": 5657,
+            "rawBytes": 70471,
+            "encodedBytes": 18218,
             "status": 200,
-            "at": "2026-12-28T23:59:54.056Z"
-          },
-          {
-            "path": "/assets/main-BtbtJ2Tg.js",
-            "encoding": "br",
-            "rawBytes": 52045,
-            "encodedBytes": 16193,
-            "status": 200,
-            "at": "2026-12-28T23:59:54.056Z"
+            "at": "2026-12-29T00:20:56.847Z"
           },
           {
             "path": "/assets/main-C_Ib_hYX.css",
@@ -2562,7 +2546,15 @@
             "rawBytes": 1465,
             "encodedBytes": 552,
             "status": 200,
-            "at": "2026-12-28T23:59:54.056Z"
+            "at": "2026-12-29T00:20:56.847Z"
+          },
+          {
+            "path": "/assets/main-QS7MhrQm.js",
+            "encoding": "br",
+            "rawBytes": 61226,
+            "encodedBytes": 18726,
+            "status": 200,
+            "at": "2026-12-29T00:20:56.853Z"
           },
           {
             "path": "/assets/manifest.json",
@@ -2570,7 +2562,7 @@
             "rawBytes": 28819,
             "encodedBytes": 4585,
             "status": 200,
-            "at": "2026-12-28T23:59:54.062Z"
+            "at": "2026-12-29T00:20:56.853Z"
           },
           {
             "path": "/assets/pwa-CIqbXpRb.css",
@@ -2578,7 +2570,7 @@
             "rawBytes": 2343,
             "encodedBytes": 770,
             "status": 200,
-            "at": "2026-12-28T23:59:54.062Z"
+            "at": "2026-12-29T00:20:56.853Z"
           },
           {
             "path": "/assets/spike-CDnjHLII.js",
@@ -2586,7 +2578,7 @@
             "rawBytes": 3354,
             "encodedBytes": 1374,
             "status": 200,
-            "at": "2026-12-28T23:59:54.062Z"
+            "at": "2026-12-29T00:20:56.864Z"
           },
           {
             "path": "/icons/apple-touch-icon.png",
@@ -2594,15 +2586,7 @@
             "rawBytes": 7442,
             "encodedBytes": 7442,
             "status": 200,
-            "at": "2026-12-28T23:59:54.067Z"
-          },
-          {
-            "path": "/icons/icon-512.png",
-            "encoding": "identity",
-            "rawBytes": 26642,
-            "encodedBytes": 26642,
-            "status": 200,
-            "at": "2026-12-28T23:59:54.068Z"
+            "at": "2026-12-29T00:20:56.864Z"
           },
           {
             "path": "/icons/icon-192.png",
@@ -2610,7 +2594,15 @@
             "rawBytes": 8309,
             "encodedBytes": 8309,
             "status": 200,
-            "at": "2026-12-28T23:59:54.068Z"
+            "at": "2026-12-29T00:20:56.864Z"
+          },
+          {
+            "path": "/icons/icon-512.png",
+            "encoding": "identity",
+            "rawBytes": 26642,
+            "encodedBytes": 26642,
+            "status": 200,
+            "at": "2026-12-29T00:20:56.871Z"
           },
           {
             "path": "/icons/icon-maskable-192.png",
@@ -2618,7 +2610,7 @@
             "rawBytes": 8103,
             "encodedBytes": 8103,
             "status": 200,
-            "at": "2026-12-28T23:59:54.072Z"
+            "at": "2026-12-29T00:20:56.874Z"
           },
           {
             "path": "/icons/icon-maskable-512.png",
@@ -2626,15 +2618,15 @@
             "rawBytes": 26264,
             "encodedBytes": 26264,
             "status": 200,
-            "at": "2026-12-28T23:59:54.073Z"
+            "at": "2026-12-29T00:20:56.874Z"
           },
           {
             "path": "/index.html",
             "encoding": "br",
             "rawBytes": 2162,
-            "encodedBytes": 702,
+            "encodedBytes": 698,
             "status": 200,
-            "at": "2026-12-28T23:59:54.073Z"
+            "at": "2026-12-29T00:20:56.880Z"
           },
           {
             "path": "/manifest.webmanifest",
@@ -2642,10 +2634,10 @@
             "rawBytes": 967,
             "encodedBytes": 967,
             "status": 200,
-            "at": "2026-12-28T23:59:54.078Z"
+            "at": "2026-12-29T00:20:56.881Z"
           }
         ],
-        "firstPlayableMs": 2821
+        "firstPlayableMs": 2889
       }
     }
   ],
@@ -2654,35 +2646,35 @@
       "count": 3,
       "firstPlayableMs": {
         "count": 3,
-        "min": 2830,
-        "median": 3833,
-        "max": 4313,
+        "min": 2914,
+        "median": 2958,
+        "max": 3904,
         "values": [
-          4313,
-          3833,
-          2830
+          3904,
+          2958,
+          2914
         ]
       },
       "bootFirstPlayableAtMs": {
         "count": 3,
-        "min": 2583,
-        "median": 3241,
-        "max": 3295,
+        "min": 2630,
+        "median": 2661,
+        "max": 3053,
         "values": [
-          3241,
-          3295,
-          2583
+          3053,
+          2630,
+          2661
         ]
       },
       "payloadEncodedBytes": {
         "count": 3,
-        "min": 1881676,
-        "median": 1881676,
-        "max": 1933375,
+        "min": 1886223,
+        "median": 1938476,
+        "max": 1938476,
         "values": [
-          1881676,
-          1881676,
-          1933375
+          1886223,
+          1938476,
+          1938476
         ]
       },
       "assetResourceEncodedBytes": {
@@ -2698,57 +2690,57 @@
       },
       "decodeParseAfterDownloadMs": {
         "count": 3,
-        "min": 275.2,
-        "median": 461.6,
-        "max": 472.9,
+        "min": 267.5,
+        "median": 307.4,
+        "max": 433.3,
         "values": [
-          472.9,
-          461.6,
-          275.2
+          433.3,
+          267.5,
+          307.4
         ]
       },
       "firstFrameAfterAssetLoadMs": {
         "count": 3,
-        "min": 250,
-        "median": 547,
-        "max": 1081,
+        "min": 256,
+        "median": 332,
+        "max": 851,
         "values": [
-          1081,
-          547,
-          250
+          851,
+          332,
+          256
         ]
       },
       "rendererCalls": {
         "count": 3,
-        "min": 42,
+        "min": 13,
         "median": 42,
         "max": 42,
         "values": [
           42,
-          42,
+          13,
           42
         ]
       },
       "rendererTriangles": {
         "count": 3,
-        "min": 138502,
+        "min": 78518,
         "median": 138502,
         "max": 138502,
         "values": [
           138502,
-          138502,
+          78518,
           138502
         ]
       },
       "heapUsedBytes": {
         "count": 3,
-        "min": 6545496,
-        "median": 7066148,
-        "max": 7209576,
+        "min": 6800476,
+        "median": 7099396,
+        "max": 7445796,
         "values": [
-          7066148,
-          6545496,
-          7209576
+          7099396,
+          6800476,
+          7445796
         ]
       },
       "contextLossPassCount": 3
@@ -2757,29 +2749,29 @@
       "count": 1,
       "firstPlayableMs": {
         "count": 1,
-        "min": 1361,
-        "median": 1361,
-        "max": 1361,
+        "min": 1293,
+        "median": 1293,
+        "max": 1293,
         "values": [
-          1361
+          1293
         ]
       },
       "bootFirstPlayableAtMs": {
         "count": 1,
-        "min": 1178,
-        "median": 1178,
-        "max": 1178,
+        "min": 1063,
+        "median": 1063,
+        "max": 1063,
         "values": [
-          1178
+          1063
         ]
       },
       "payloadEncodedBytes": {
         "count": 1,
-        "min": 3038790,
-        "median": 3038790,
-        "max": 3038790,
+        "min": 3050543,
+        "median": 3050543,
+        "max": 3050543,
         "values": [
-          3038790
+          3050543
         ]
       },
       "assetResourceEncodedBytes": {
@@ -2793,20 +2785,20 @@
       },
       "decodeParseAfterDownloadMs": {
         "count": 1,
-        "min": 189.8,
-        "median": 189.8,
-        "max": 189.8,
+        "min": 161.8,
+        "median": 161.8,
+        "max": 161.8,
         "values": [
-          189.8
+          161.8
         ]
       },
       "firstFrameAfterAssetLoadMs": {
         "count": 1,
-        "min": 184,
-        "median": 184,
-        "max": 184,
+        "min": 231,
+        "median": 231,
+        "max": 231,
         "values": [
-          184
+          231
         ]
       },
       "rendererCalls": {
@@ -2829,11 +2821,11 @@
       },
       "heapUsedBytes": {
         "count": 1,
-        "min": 8699624,
-        "median": 8699624,
-        "max": 8699624,
+        "min": 9710364,
+        "median": 9710364,
+        "max": 9710364,
         "values": [
-          8699624
+          9710364
         ]
       },
       "contextLossPassCount": 1
@@ -2853,10 +2845,10 @@
           "profile": "stress-4g",
           "canonical": false,
           "kind": "cold",
-          "firstPlayableMs": 4313,
+          "firstPlayableMs": 3904,
           "firstPlayableMaxMs": 9000,
           "timingPass": true,
-          "payloadEncodedBytes": 1881676,
+          "payloadEncodedBytes": 1886223,
           "payloadTargetBytes": 1572864,
           "payloadCeilingBytes": 2097152,
           "payloadTargetPass": false,
@@ -2873,10 +2865,10 @@
           "profile": "stress-4g",
           "canonical": false,
           "kind": "cold",
-          "firstPlayableMs": 3833,
+          "firstPlayableMs": 2958,
           "firstPlayableMaxMs": 9000,
           "timingPass": true,
-          "payloadEncodedBytes": 1881676,
+          "payloadEncodedBytes": 1938476,
           "payloadTargetBytes": 1572864,
           "payloadCeilingBytes": 2097152,
           "payloadTargetPass": false,
@@ -2893,10 +2885,10 @@
           "profile": "stress-4g",
           "canonical": false,
           "kind": "cold",
-          "firstPlayableMs": 2830,
+          "firstPlayableMs": 2914,
           "firstPlayableMaxMs": 9000,
           "timingPass": true,
-          "payloadEncodedBytes": 1933375,
+          "payloadEncodedBytes": 1938476,
           "payloadTargetBytes": 1572864,
           "payloadCeilingBytes": 2097152,
           "payloadTargetPass": false,
@@ -2915,10 +2907,10 @@
           "profile": "stress-4g",
           "canonical": false,
           "kind": "warm",
-          "firstPlayableMs": 1361,
+          "firstPlayableMs": 1293,
           "firstPlayableMaxMs": 5000,
           "timingPass": true,
-          "payloadEncodedBytes": 3038790,
+          "payloadEncodedBytes": 3050543,
           "payloadTargetBytes": 1572864,
           "payloadCeilingBytes": 2097152,
           "payloadTargetPass": false,
@@ -2950,8 +2942,8 @@
           "textures": 4
         },
         {
-          "calls": 42,
-          "triangles": 138502,
+          "calls": 13,
+          "triangles": 78518,
           "textures": 4
         },
         {

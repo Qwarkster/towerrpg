@@ -1,7 +1,7 @@
 {
   "schema": "towerrpg.acceptance-tier1/1",
-  "generatedAt": "2026-12-29T00:12:18.781Z",
-  "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "generatedAt": "2026-12-29T00:18:59.297Z",
+  "commit": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
   "node": "v20.20.2",
   "config": {
     "tier": {
@@ -32,7 +32,7 @@
     ]
   },
   "activeTier1Clear": {
-    "profileId": "p_7c33202cd83b5f8d37b67461ce668d56",
+    "profileId": "p_5708bd1a6e065c33b3d5d21a69166ca1",
     "activePlay": {
       "autoBattle": false,
       "policy": "HudCommands active play: Perfect Cast strike, Cleave/Lance/Inferno, telegraph block/dodge/interrupt; auto-battle off",
@@ -248,7 +248,7 @@
     }
   },
   "idleReturnClaim": {
-    "profileId": "p_a9ee235055b895030c0415a0d26a0b5b",
+    "profileId": "p_f32b7fe9c40a99b215ae5fdad9dd86c5",
     "config": {
       "configVersion": "tier1-v1",
       "floorCount": 10,
@@ -292,12 +292,12 @@
         ]
       },
       "baseRewards": {
-        "gold": 37106,
-        "emberShards": 64
+        "gold": 37132,
+        "emberShards": 68
       },
       "rewards": {
-        "gold": 74212,
-        "emberShards": 128
+        "gold": 74264,
+        "emberShards": 136
       },
       "boost": {
         "armed": true,
@@ -312,14 +312,14 @@
       },
       "snapshot": {
         "floor": 5,
-        "gold": 74212,
-        "emberShards": 128
+        "gold": 74264,
+        "emberShards": 136
       },
       "persisted": {
         "floorCleared": 4,
         "resources": {
-          "gold": 74212,
-          "emberShards": 128,
+          "gold": 74264,
+          "emberShards": 136,
           "gems": 0
         },
         "boosts": {
@@ -333,8 +333,8 @@
       "tokenRestored": true,
       "floor": 5,
       "resources": {
-        "gold": 74212,
-        "emberShards": 128
+        "gold": 74264,
+        "emberShards": 136
       },
       "settings": {
         "textScale": 145,
@@ -350,13 +350,13 @@
       "status": 200,
       "replayedHeader": "true",
       "resources": {
-        "gold": 74212,
-        "emberShards": 128,
+        "gold": 74264,
+        "emberShards": 136,
         "gems": 0
       },
       "claimRewards": {
-        "gold": 74212,
-        "emberShards": 128
+        "gold": 74264,
+        "emberShards": 136
       },
       "sequenceUnchanged": true
     },
@@ -368,8 +368,8 @@
         "emberShards": 0
       },
       "resources": {
-        "gold": 74212,
-        "emberShards": 128,
+        "gold": 74264,
+        "emberShards": 136,
         "gems": 0
       }
     }
@@ -392,7 +392,7 @@
         "name": "active: guest bearer token persisted in localStorage",
         "pass": true,
         "detail": {
-          "profileId": "p_7c33202cd83b5f8d37b67461ce668d56",
+          "profileId": "p_5708bd1a6e065c33b3d5d21a69166ca1",
           "sessionKeyStored": true
         }
       },
@@ -684,12 +684,12 @@
             "multiplier": 2
           },
           "baseRewards": {
-            "gold": 37106,
-            "emberShards": 64
+            "gold": 37132,
+            "emberShards": 68
           },
           "rewards": {
-            "gold": 74212,
-            "emberShards": 128
+            "gold": 74264,
+            "emberShards": 136
           },
           "clears": 1200
         }
@@ -717,12 +717,12 @@
             "ok": true
           },
           "snapshotResources": {
-            "gold": 74212,
-            "emberShards": 128
+            "gold": 74264,
+            "emberShards": 136
           },
           "expectedRewards": {
-            "gold": 74212,
-            "emberShards": 128
+            "gold": 74264,
+            "emberShards": 136
           }
         }
       },
@@ -740,8 +740,8 @@
         "detail": {
           "floorCleared": 4,
           "resources": {
-            "gold": 74212,
-            "emberShards": 128,
+            "gold": 74264,
+            "emberShards": 136,
             "gems": 0
           },
           "boosts": {
@@ -759,8 +759,8 @@
           "created": false,
           "floorCleared": 4,
           "resources": {
-            "gold": 74212,
-            "emberShards": 128,
+            "gold": 74264,
+            "emberShards": 136,
             "gems": 0
           },
           "textScale": 145,
@@ -779,17 +779,17 @@
           "status": 200,
           "replayedHeader": "true",
           "replayResources": {
-            "gold": 74212,
-            "emberShards": 128,
+            "gold": 74264,
+            "emberShards": 136,
             "gems": 0
           },
           "replayRewards": {
-            "gold": 74212,
-            "emberShards": 128
+            "gold": 74264,
+            "emberShards": 136
           },
           "resourcesAfterReplay": {
-            "gold": 74212,
-            "emberShards": 128,
+            "gold": 74264,
+            "emberShards": 136,
             "gems": 0
           },
           "sequenceAfter": 3
@@ -841,8 +841,8 @@
             "stoppedAtUnwinnable": null
           },
           "resources": {
-            "gold": 74212,
-            "emberShards": 128,
+            "gold": 74264,
+            "emberShards": 136,
             "gems": 0
           }
         }

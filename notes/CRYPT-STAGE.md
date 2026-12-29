@@ -85,16 +85,17 @@ LFS; authoring sources stay in `assets/source/`, not runtime-shipped):
   archetype (29/31 single-primitive meshes); triangles grow by 59,990 / 63,988 for the
   visible enemy/guardian LOD0. Still within A4 draw-call budgets and the A5 first-playable
   payload ceiling.
-- **Headless reference-4G re-measurement (Phase 2 slice 7, tree `4046e0b`, 3 cold + 1
-  warm runs, SwiftShader proxy, not physical hardware):** all three LOD0 assets loaded
+- **Headless reference-4G re-measurement (Phase 2 slice 7, merged tree `deed6e5`, 3 cold
+  + 1 warm runs, SwiftShader proxy, not physical hardware):** all three LOD0 assets loaded
   with 0 page errors (1 cold console 404 for `/api/auth/guest` because the static-only
-  spike harness has no API; the shell falls back offline); cold first-playable min 2,011
-  / **median 2,028** / max 2,460 ms (<=5,000 ms target), warm 1,207 ms; harness payload
-  **1,707,381 B brotli** (<=3 MiB target / <=5 MiB ceiling; direct wire arithmetic
-  1,496,847 B brotli / 1,643,093 B gzip -9); stress-4G cold median 3,833 ms / warm 1,361
+  spike harness has no API; the shell falls back offline); cold first-playable min 2,061
+  / **median 2,062** / max 2,112 ms (<=5,000 ms target), warm 1,433 ms; harness payload
+  **1,710,236 B brotli** (<=3 MiB target / <=5 MiB ceiling; direct wire arithmetic
+  1,499,702 B brotli / 1,646,363 B gzip -9); stress-4G cold median 2,958 ms / warm 1,293
   ms; `WEBGL_lose_context` recovery 4/4 pass; `renderer.info` 42 calls / 138,502 tris /
-  4 textures / 41 geometries in all runs (hero 78,000 + enemy LOD0 59,990 + environment;
-  guardian LOD0 loaded but hidden for the crypt enemy). Historical hero-only reference-4G
+  4 textures / 41 geometries in 6/8 runs across profiles (hero 78,000 + enemy LOD0 59,990
+  + environment; guardian LOD0 loaded but hidden for the crypt enemy), pre-spawn capture
+  13 calls / 78,518 tris / 4 textures in 2/8 runs. Historical hero-only reference-4G
   median was 2,013 ms / 1,064,534 B brotli. Physical-device A3, thermal, memory, battery
   and iOS/WebKit remain UNVERIFIED.
 - **LOD1** ships for future adaptive LOD but is not selected at runtime yet (stage loads
@@ -154,8 +155,8 @@ Budget verdicts (`src/game/budget/budgets.ts`):
   scene-graph triangles 203,478 when both archetype LOD0s are attached (only one is visible
   at a time).
 - **Download:** new runtime LOD0 trio 1,522,388 B raw / 1,237,021 B gzip -9; reference-4G
-  headless harness payload 1,707,381 B brotli (conservative SW-cache accounting; direct
-  wire arithmetic 1,496,847 B brotli / 1,643,093 B gzip -9 for the full first-playable
+  headless harness payload 1,710,236 B brotli (conservative SW-cache accounting; direct
+  wire arithmetic 1,499,702 B brotli / 1,646,363 B gzip -9 for the full first-playable
   page) <= 3 MB first-playable target / 5 MB ceiling; before-first-combat 20 MiB cap
   satisfied. LOD1/LOD2 extras are shipped under `public/assets/` and gated but not loaded
   at runtime.
@@ -179,7 +180,7 @@ npm run assets:verify
   `restoreContext()` drives the canvas' WebGL2 `WEBGL_lose_context` extension and surfaces
   `scene.context = lost` then `ok` in the HUD snapshot.
 - Headless SwiftShader WebGL2 re-measurement (Phase 2 slice 7, 3 cold + 1 warm runs on
-  tree `4046e0b`): context-loss injection 4/4 pass (lost + restored events, frame
+  merged tree `deed6e5`): context-loss injection 4/4 pass (lost + restored events, frame
   advanced, state recovered), with the three runtime LOD0 assets loaded, 0 page errors
   and the static-harness `/api/auth/guest` 404 console note. Physical-GPU/device
   context-loss remains part of the device-matrix evidence.
@@ -187,7 +188,7 @@ npm run assets:verify
 ## Verification commands
 
 ```bash
-npm test          # 160 tests (includes crypt-stage archetype wiring + asset gate)
+npm test          # 169 tests (includes crypt-stage archetype wiring + asset gate)
 npm run typecheck
 npm run build
 npm run assets:verify

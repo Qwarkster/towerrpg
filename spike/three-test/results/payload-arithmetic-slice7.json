@@ -1,8 +1,8 @@
 {
   "schema": "towerrpg.payload-arithmetic/1",
-  "generatedAt": "2026-12-29T00:12:49.048Z",
-  "measuredSha": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
-  "stressMeasuredSha": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "generatedAt": "2026-12-29T00:21:37.074Z",
+  "measuredSha": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
+  "stressMeasuredSha": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
   "node": "v20.20.2",
   "method": {
     "brotli": "zlib.brotliCompressSync quality 11 (matches spike-browser server encoding)",
@@ -22,16 +22,16 @@
         "distFile": "index.html",
         "exists": true,
         "rawBytes": 2162,
-        "gzip9Bytes": 942,
-        "brotli11Bytes": 702
+        "gzip9Bytes": 944,
+        "brotli11Bytes": 698
       },
       {
-        "path": "/assets/main-BtbtJ2Tg.js",
-        "distFile": "assets/main-BtbtJ2Tg.js",
+        "path": "/assets/main-QS7MhrQm.js",
+        "distFile": "assets/main-QS7MhrQm.js",
         "exists": true,
-        "rawBytes": 52045,
-        "gzip9Bytes": 18058,
-        "brotli11Bytes": 16193
+        "rawBytes": 61226,
+        "gzip9Bytes": 20955,
+        "brotli11Bytes": 18726
       },
       {
         "path": "/assets/context-loss-probe-Op0oMjc1.js",
@@ -63,20 +63,20 @@
         "exists": false
       },
       {
-        "path": "/assets/hud-host-C8oWeIjj.js",
-        "distFile": "assets/hud-host-C8oWeIjj.js",
+        "path": "/assets/hud-host-BTnQ5s_I.js",
+        "distFile": "assets/hud-host-BTnQ5s_I.js",
         "exists": true,
-        "rawBytes": 69817,
-        "gzip9Bytes": 20133,
-        "brotli11Bytes": 18118
+        "rawBytes": 70471,
+        "gzip9Bytes": 20263,
+        "brotli11Bytes": 18218
       },
       {
-        "path": "/assets/hud-os2-_1dJ.css",
-        "distFile": "assets/hud-os2-_1dJ.css",
+        "path": "/assets/hud-DSXsOiSQ.css",
+        "distFile": "assets/hud-DSXsOiSQ.css",
         "exists": true,
-        "rawBytes": 35620,
-        "gzip9Bytes": 6383,
-        "brotli11Bytes": 5657
+        "rawBytes": 37538,
+        "gzip9Bytes": 6624,
+        "brotli11Bytes": 5883
       },
       {
         "path": "/assets/hero_fighter.lod0.meshopt.glb",
@@ -107,22 +107,22 @@
       "/api/auth/guest"
     ],
     "guest404PlaceholderBytes": 9,
-    "totalRawBytes": 3038781,
-    "totalGzip9Bytes": 1643093,
-    "totalBrotli11Bytes": 1496847,
+    "totalRawBytes": 3050534,
+    "totalGzip9Bytes": 1646363,
+    "totalBrotli11Bytes": 1499702,
     "serverLogCheck": [
       {
         "path": "/index.html",
         "serverEncoding": "br",
-        "serverEncodedBytes": 702,
-        "computedBrotli11Bytes": 702,
+        "serverEncodedBytes": 698,
+        "computedBrotli11Bytes": 698,
         "matchesComputedBrotli": true
       },
       {
-        "path": "/assets/main-BtbtJ2Tg.js",
+        "path": "/assets/main-QS7MhrQm.js",
         "serverEncoding": "br",
-        "serverEncodedBytes": 16193,
-        "computedBrotli11Bytes": 16193,
+        "serverEncodedBytes": 18726,
+        "computedBrotli11Bytes": 18726,
         "matchesComputedBrotli": true
       },
       {
@@ -147,17 +147,17 @@
         "matchesComputedBrotli": true
       },
       {
-        "path": "/assets/hud-host-C8oWeIjj.js",
+        "path": "/assets/hud-host-BTnQ5s_I.js",
         "serverEncoding": "br",
-        "serverEncodedBytes": 18118,
-        "computedBrotli11Bytes": 18118,
+        "serverEncodedBytes": 18218,
+        "computedBrotli11Bytes": 18218,
         "matchesComputedBrotli": true
       },
       {
-        "path": "/assets/hud-os2-_1dJ.css",
+        "path": "/assets/hud-DSXsOiSQ.css",
         "serverEncoding": "br",
-        "serverEncodedBytes": 5657,
-        "computedBrotli11Bytes": 5657,
+        "serverEncodedBytes": 5883,
+        "computedBrotli11Bytes": 5883,
         "matchesComputedBrotli": true
       },
       {
@@ -182,7 +182,7 @@
         "matchesComputedBrotli": true
       }
     ],
-    "serverLogChosenBrotliBytes": 1496847,
+    "serverLogChosenBrotliBytes": 1499702,
     "matchesServerLog": true
   },
   "runtimeLod0Trio": {
@@ -272,45 +272,45 @@
   },
   "harnessMeasured": {
     "reference4g": {
-      "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+      "commit": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
       "coldFirstPlayableMs": {
         "count": 3,
-        "min": 2011,
-        "median": 2028,
-        "max": 2460,
+        "min": 2061,
+        "median": 2062,
+        "max": 2112,
         "values": [
-          2460,
-          2028,
-          2011
+          2112,
+          2062,
+          2061
         ]
       },
       "warmFirstPlayableMs": {
         "count": 1,
-        "min": 1207,
-        "median": 1207,
-        "max": 1207,
+        "min": 1433,
+        "median": 1433,
+        "max": 1433,
         "values": [
-          1207
+          1433
         ]
       },
       "coldPayloadEncodedBytes": {
         "count": 3,
-        "min": 1707381,
-        "median": 1707381,
-        "max": 1707381,
+        "min": 1710236,
+        "median": 1710236,
+        "max": 1710236,
         "values": [
-          1707381,
-          1707381,
-          1707381
+          1710236,
+          1710236,
+          1710236
         ]
       },
       "warmPayloadEncodedBytes": {
         "count": 1,
-        "min": 3038790,
-        "median": 3038790,
-        "max": 3038790,
+        "min": 3050543,
+        "median": 3050543,
+        "max": 3050543,
         "values": [
-          3038790
+          3050543
         ]
       },
       "verdict": {
@@ -338,52 +338,52 @@
           "textures": 4
         },
         {
-          "calls": 42,
-          "triangles": 138502,
+          "calls": 13,
+          "triangles": 78518,
           "textures": 4
         }
       ]
     },
     "stress4g": {
-      "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+      "commit": "deed6e59b52eb2ec88cf44cd0c1722afca91bbc7",
       "coldFirstPlayableMs": {
         "count": 3,
-        "min": 2830,
-        "median": 3833,
-        "max": 4313,
+        "min": 2914,
+        "median": 2958,
+        "max": 3904,
         "values": [
-          4313,
-          3833,
-          2830
+          3904,
+          2958,
+          2914
         ]
       },
       "warmFirstPlayableMs": {
         "count": 1,
-        "min": 1361,
-        "median": 1361,
-        "max": 1361,
+        "min": 1293,
+        "median": 1293,
+        "max": 1293,
         "values": [
-          1361
+          1293
         ]
       },
       "coldPayloadEncodedBytes": {
         "count": 3,
-        "min": 1881676,
-        "median": 1881676,
-        "max": 1933375,
+        "min": 1886223,
+        "median": 1938476,
+        "max": 1938476,
         "values": [
-          1881676,
-          1881676,
-          1933375
+          1886223,
+          1938476,
+          1938476
         ]
       },
       "warmPayloadEncodedBytes": {
         "count": 1,
-        "min": 3038790,
-        "median": 3038790,
-        "max": 3038790,
+        "min": 3050543,
+        "median": 3050543,
+        "max": 3050543,
         "values": [
-          3038790
+          3050543
         ]
       },
       "verdict": {
@@ -401,8 +401,8 @@
           "textures": 4
         },
         {
-          "calls": 42,
-          "triangles": 138502,
+          "calls": 13,
+          "triangles": 78518,
           "textures": 4
         },
         {
@@ -418,22 +418,22 @@
       ],
       "coldPerRun": [
         {
-          "firstPlayableMs": 4313,
-          "payloadEncodedBytes": 1881676,
+          "firstPlayableMs": 3904,
+          "payloadEncodedBytes": 1886223,
           "payloadTargetPass": false,
           "payloadCeilingPass": true,
           "timingPass": true
         },
         {
-          "firstPlayableMs": 3833,
-          "payloadEncodedBytes": 1881676,
+          "firstPlayableMs": 2958,
+          "payloadEncodedBytes": 1938476,
           "payloadTargetPass": false,
           "payloadCeilingPass": true,
           "timingPass": true
         },
         {
-          "firstPlayableMs": 2830,
-          "payloadEncodedBytes": 1933375,
+          "firstPlayableMs": 2914,
+          "payloadEncodedBytes": 1938476,
           "payloadTargetPass": false,
           "payloadCeilingPass": true,
           "timingPass": true
@@ -444,9 +444,9 @@
   "swPrecacheServerLog": {
     "note": "The PWA service worker (slice 3) installs and precaches the 22-file app shell in the background (all 7 GLBs, icons, manifest, shell). The spike server log includes those requests; firstPlayablePageResponses counts only the page's first-playable resource entries.",
     "referenceColdRequests": 32,
-    "referenceColdServerEncodedBytes": 3875221,
-    "referenceColdServerRawBytes": 6980957,
+    "referenceColdServerEncodedBytes": 3880932,
+    "referenceColdServerRawBytes": 7004463,
     "stressColdRequests": 30,
-    "stressColdServerEncodedBytes": 3127420
+    "stressColdServerEncodedBytes": 3132905
   }
 }
