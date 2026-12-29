@@ -10,8 +10,10 @@ with `origin/main` `b4ab1d9` (contains PR #19 slice 2 persistence, PR #20 slice 
 #22 slice 4 a11y, PR #21 slice 5 enemy/guardian assets and PR #23 slice 6 audio cues). The
 slice-7 branch adds this script + report + docs/arithmetic scripts only; no `src/` or
 `public/` change beyond that merge, so the shell/service code exercised is exactly the
-merged tree. The earlier slice-7 pass on `4046e0b` (before slices 4/6 landed) produced the
-same 32/32 deterministic results and was superseded by this run.
+merged tree. `deed6e5` is the measured tree; the Phase 2 exit squash on `origin/main`
+`8b90fcc` has identical runtime source (`src/`, `public/`) and differs only in
+docs/evidence files. The earlier slice-7 pass on `4046e0b` (before slices 4/6 landed) was
+superseded by this run.
 
 ## How the script exercises the live shell
 
@@ -73,11 +75,25 @@ are exercised realistically). Player HP never reached 0 (minimum 2,225 / 2,400).
 - After restart + reload: guest/settings/boost/sequence restored; `GET /api/progress`
   preview (read-only) reports `awayMs=32,400,000`, `appliedMs=28,800,000`, `capped=true`,
   `floorClearedBefore=0`, `floorClearedAfter=4`, `stoppedAtGate=5` (elite gate),
-  `stoppedAtTierGate=false`, `clears.total=1,200`, base rewards 37,218 gold / 63 shards,
-  x2 boost applied → **74,436 gold / 126 shards**; resources still 0 before claim.
+  `stoppedAtTierGate=false`, `clears.total=1,200` (byFloor `[1,1,1,1197,0,0,0,0,0,0]`).
+  In the committed report, this one observed run has base rewards 37,132 gold / 68
+  shards, with the x2 boost applied → **74,264 gold / 136 shards**; resources are still 0
+  before claim.
+- Reward **amounts vary between runs**: the guest token falls back to `Math.random()`
+  (`src/server/handler.ts:80-88`, specifically `:87`) and the profile id + token hash seed
+  the idle RNG (``idleSeed: seedFromString(`${profileId}:${tokenHash}`)``,
+  `src/server/handler.ts:593`; consumed at `src/server/idle.ts:54`). Reruns on the same
+  tree produced e.g. base 37,115 / 52 → 74,230 / 104 and base 37,262 / 65 → 74,524 / 130,
+  so the committed 37,132 / 68 → 74,264 / 136 is one observed run, not a fixed figure.
+  The structural invariants hold for every run: rewards equal 2x base gold and 2x base
+  shards under an armed boost; idle farms floors 1-4 only and stops at the elite gate
+  floor 5; replaying the same idempotency key after restart returns the stored outcome
+  (`Idempotency-Replayed: true`) with unchanged rewards/resources and sequence (no double
+  credit); and a cleared profile (`floorCleared=10`) stops at the tier gate with zero
+  rewards.
 - Claim through the live controller (`HUD claimIdle` → `POST /api/idle/claim` with the
   persisted bearer token and idempotency key `accept-idle-claim-1`): `session:claim-result
-  ok:true`, snapshot resources updated to 74,436 / 126, shell advances to floor 5 (elite
+  ok:true`, snapshot resources updated to 74,264 / 136, shell advances to floor 5 (elite
   gate), persisted floorCleared=4, boosts consumed (armed false, available 0), sequence +1.
 - Restart + reload again restores floorCleared=4, resources, settings, boost state,
   sequence and controller floor 5. Replaying the same idempotency key after restart returns
@@ -113,8 +129,9 @@ npm run acceptance:tier1       # 32/32 checks pass; regenerates docs/acceptance/
 
 ## Limits
 
-- This is a deterministic headless live-shell/controller + real durable HTTP service
-  acceptance run (injected wall clock), not a physical-device or pixel/visual pass. The
+- This is a headless live-shell/controller + real durable HTTP service acceptance run
+  (injected wall clock; idle reward amounts vary with the guest seed as noted above), not
+  a physical-device or pixel/visual pass. The
   production browser shell (`src/main.ts`) uses the same controller/save-sync/settings
   wiring; HUD rendering/geometry is covered separately by `npm run test:hud`.
 - No physical-device numbers are claimed (A3 60/30 fps, sustained thermal, device memory,

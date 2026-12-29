@@ -118,9 +118,12 @@ the union foreground mask vs render background `0x1b1e26`). Numeric summaries:
 | `boss_spire_warden` LOD1 | 0.9827 | 29.96 | 1.751 | 10 | 0 |
 
 All derivatives loaded cleanly in Three.js r188 with world bounds matching source within
-0.08 mm and identical mesh/material inventory. Reviewer/pm visual inspection of the
-committed side-by-side/heatmap composites is still required; these are SwiftShader headless
-proxies.
+0.08 mm and identical mesh/material inventory. The Phase 2 visual polish review of the
+Tier 1 crypt stage and asset composites is delivered in
+`agents/reviewer/artifacts/towerrpg-phase2-visual-review-2026-12-29/REVIEW.md` (PASS for
+palette/motif match and asset visual QA; cosmetic polish gaps recorded as non-blocking).
+Human/pm visual confirmation of the committed side-by-side/heatmap sheets remains open;
+these are SwiftShader headless proxies.
 
 ## Representative-scene counts vs A4 budgets
 
@@ -143,11 +146,13 @@ guardian; hero 1 mesh / 78,000 tris / 3 textures).
 
 Budget verdicts (`src/game/budget/budgets.ts`):
 
-- **Draw calls:** 54-58 vs A4 caps — low tier target 100, working target 150-200, mobile
-  vendor 100-200, absolute max 200 -> **within budget on every tier** (unit tests assert
-  `checkDrawCallBudget(stats.drawCalls, tier)` passes for high/mid/low with attached
-  archetype models). Representative character-dense scene remains below the 100 low-tier
-  target.
+- **Draw calls:** 54-58 scene-graph calls (measured `renderer.info` 42 calls / 138,502
+  triangles on the Tier 1 crypt stage) vs A4 caps — low tier cap 100, mobile vendor cap
+  200, absolute max 200 -> **within the <=200/<=100 cap on every tier**, while below the
+  100-200 representative A4 target (unit tests assert `checkDrawCallBudget(stats.drawCalls,
+  tier)` passes for high/mid/low with attached archetype models, which checks only the
+  upper cap). The scene is the Tier 1 crypt stage, not a representative character-dense
+  scene, so **A4 representative 100-200 draw calls remains UNVERIFIED**.
 - **Textures:** hero 3 x 512x512 PNG + 0 archetype textures; 512 <= 2048 character/prop cap
   and <= 4096 atlas cap -> **within budget**.
 - **Triangles:** A4/budgets.ts has no explicit triangle ceiling; visible triangles are

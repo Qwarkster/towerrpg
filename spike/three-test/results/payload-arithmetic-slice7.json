@@ -13,7 +13,7 @@
     "reference": "spike/three-test/results/reference-4g-three-r188.json",
     "stress": "spike/three-test/results/stress-4g-three-r188.json",
     "manifest": "public/assets/manifest.json",
-    "dist": "npm run build on tree 4046e0bc0c41b17732d0f7059717bdb096b2ebae (slices 2+3+5; slice-7 changes are script/docs only)"
+    "dist": "npm run build on measured tree deed6e59b52eb2ec88cf44cd0c1722afca91bbc7 (runtime source identical to exit squash 8b90fcc2ab72faaf48062e06da99187ff66a05fe; rebuilding on 8b90fcc yields identical hashed chunks and bytes)"
   },
   "firstPlayablePageResponses": {
     "rows": [

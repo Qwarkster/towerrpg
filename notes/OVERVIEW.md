@@ -1,34 +1,39 @@
-# towerrpg first survey: stack, CI, hosting and secrets
+# towerrpg survey: stack, CI, hosting and secrets
 
-Status: current as of 2026-12-28 (post-Phase 1 exit gate, GO-with-conditions).
+Status: current as of 2026-12-29 (Phase 2 exit; `origin/main` `8b90fcc`).
 Owner: `pm` (lead); drafted by `generalist`.
-Scope: `Qwarkster/towerrpg` `origin/main` `b35c557` (PRs #1–#10 merged, 0 open PRs).
+Scope: `Qwarkster/towerrpg` `origin/main` `8b90fcc` (PRs #1–#24 merged, 0 open PRs).
 The authoritative scope is the 2026-12-28 amendment
 (`agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md`); where
 the 2026-12-27 proposal conflicts with it (hosting, public release, Cloudflare), the
 amendment wins. The Phase 1 exit-gate verdict and engine lock are recorded in its §7
 (independent review:
-`agents/reviewer/artifacts/towerrpg-phase1-exit-gate-review-2026-12-28.md`).
+`agents/reviewer/artifacts/towerrpg-phase1-exit-gate-review-2026-12-28.md`); the
+Phase 2 exit-gate decision (CONDITIONAL PASS) is recorded in its §12.
 
 ## Summary
 
-`main` (`b35c557`) is TypeScript 5.9 + Vite 6.4 + `three@0.188.0` (MIT) with a
-`node:test` suite via `tsx` (124 tests). Phase 1 PRs #1–#10 are merged: the
-Three.js/Vite foundation, the isolated PlayCanvas spike under `spike/playcanvas/`, the
-HUD bridge/shell, HUD 2.0/2.1, the balance simulator, the local-service API contract
-stub and CI. Phase 1 exited GO-with-conditions on 2026-12-28: Three.js r188
-(`three@0.188.0`, pinned) is recorded as the v1 engine lock in amendment §7.2, pending
-web/human confirmation. GitHub Actions runs from `.github/workflows/ci.yml` on pull
-requests and pushes to `main` (the towerrpg-only exception has landed; see `docs/CI.md`),
-while `npm run test:hud` stays local because it needs Chromium. Hosting scope is the home
+`main` (`8b90fcc`) is TypeScript 5.9 + Vite 6.4 + `three@0.188.0` (MIT) with a
+`node:test` suite via `tsx` (169 tests). PRs #1–#24 are merged: the Phase 1 foundation
+(Three.js/Vite, the isolated PlayCanvas spike under `spike/playcanvas/`, HUD bridge/shell,
+HUD 2.0/2.1, balance simulator, local-service API contract and CI) plus the Phase 2
+slices (Tier 1 crypt 3D stage, durable local save service, PWA shell, HUD a11y audit and
+fixes, enemy/guardian asset LODs, procedural audio cues, and Tier 1 live-shell acceptance
+with performance re-measurement). Phase 1 exited GO-with-conditions on 2026-12-28:
+Three.js r188 (`three@0.188.0`, pinned) is recorded as the v1 engine lock in amendment
+§7.2, pending web/human confirmation. GitHub Actions runs from `.github/workflows/ci.yml`
+on pull requests and pushes to `main` (the towerrpg-only exception has landed; see
+`docs/CI.md`), while `npm run test:hud` stays local because it needs Chromium. The local
+service runs via `npm start` (`src/server/main.mjs`, `127.0.0.1:8788` by default, durable
+file store in `TOWER_RPG_STATE_DIR`, serving the built `dist/`). Hosting scope is the home
 LAN plus the human's personal Tailscale only; no public hosting, Cloudflare or domain.
 
 ## Stack and repository state
 
 | Ref | State | Evidence |
 | --- | --- | --- |
-| `origin/main` `b35c557` | TypeScript 5.9 + Vite 6.4 + `three@0.188.0`; app shell, HUD bridge/HUD 2.0/2.1, balance simulator, API contract stub, CI workflow; 124 `node:test` cases; WebGL2 default, `WebGPURenderer` behind `?quality=high&webgpu=1` | `package.json`, `src/`, `test/`, `docs/`, `.github/workflows/ci.yml` |
-| PRs #1–#10 (merged) | #1 Three.js/Vite foundation; #2 PlayCanvas spike; #3 Phase 1 docs (OVERVIEW/device matrix); #4 HUD bridge/shell; #5–#6 HUD 2.0; #7 CI workflow; #8 balance simulator; #9 local-service API contract stub; #10 HUD 2.1 combat wiring | https://github.com/Qwarkster/towerrpg/pulls?q=is%3Apr+is%3Amerged |
+| `origin/main` `8b90fcc` | TypeScript 5.9 + Vite 6.4 + `three@0.188.0`; app shell, HUD bridge/HUD 2.0/2.1, Tier 1 crypt stage, durable local save service (`src/server/`), PWA shell, HUD a11y harness, audio cues, balance simulator, API contract, CI workflow; 169 `node:test` cases; WebGL2 default, `WebGPURenderer` behind `?quality=high&webgpu=1` | `package.json`, `src/`, `test/`, `docs/`, `.github/workflows/ci.yml` |
+| PRs #1–#24 (merged) | #1–#10 Phase 1 (Three.js/Vite foundation; PlayCanvas spike; Phase 1 docs; HUD bridge/shell; HUD 2.0; CI workflow; balance simulator; API contract stub; HUD 2.1 combat wiring); #11 Phase 1 docs drift fix; #12–#18 asset optimisation plan, hero/archetype LODs, asset gate and A5 verification docs; #19 durable local save store + shell persistence; #20 PWA shell; #21 Tier 1 enemy/guardian LODs; #22 HUD a11y audit/fixes; #23 procedural audio cues; #24 Tier 1 live-shell acceptance + performance re-measurement | https://github.com/Qwarkster/towerrpg/pulls?q=is%3Apr+is%3Amerged |
 | Engine lock | Three.js r188 (`three@0.188.0`, pinned) recorded in amendment §7.2, pending web/human confirmation; PlayCanvas 2.25 remains the credible fallback | `agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7.2 |
 
 The PlayCanvas spike is isolated under `spike/playcanvas/` with its own `package.json`;
@@ -36,15 +41,22 @@ it does not affect root `package.json` or root tests.
 
 ## Commands
 
-On `main` (`b35c557`):
+On `main` (`8b90fcc`):
 
 ```bash
 npm ci            # or npm install
-npm test          # node --import tsx --test test/*.test.mjs (124 pass)
+npm test          # node --import tsx --test test/*.test.mjs (169 pass)
 npm run typecheck # tsc --noEmit
-npm run build     # tsc --noEmit && vite build -> dist/
-npm run dev       # Vite dev server
+npm run build     # tsc --noEmit && vite build -> dist/ (+ PWA service-worker injection)
+npm start         # local service: durable store + API + built dist/ on 127.0.0.1:8788 (run npm run build first)
+npm run dev       # Vite dev server (proxies /api and /healthz to TOWER_RPG_API_URL)
 npm run preview   # serve dist/
+npm run verify:persistence # scripted check: save/settings/boost state survives reload + service restart
+npm run acceptance:tier1   # headless Tier 1 live-shell acceptance + idle-return run
+npm run perf:payload       # reproducible first-playable payload arithmetic from dist/
+npm run assets:verify      # verify public/assets/manifest.json and LOD artifacts offline
+npm run assets:build       # deterministic hero + archetype LOD rebuild + manifest verification (Node 20+)
+npm run test:a11y          # axe WCAG 2.2 audit harness
 npm run sim:balance    # balance simulator (scripts/balance-sim.mjs)
 npm run spike:model    # hero GLB size/compression/chunks
 npm run spike:glb      # hero GLB triangles/vertices/textures
@@ -90,7 +102,7 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,106`).
   the exception.
 - `main` is protected; `c26f7d0` (the bootstrap scaffold) is the only direct commit.
   All work is on `agent/<agent>/<task>` branches and lands by PR; only `pm` merges
-  (`AGENTS.md`, `notes/INTAKE.md`). PRs #1–#10 are merged as of `b35c557`.
+  (`AGENTS.md`, `notes/INTAKE.md`). PRs #1–#24 are merged as of `8b90fcc`.
 - `implementer` owns any `README.md` / `AGENTS.md` CI wording change.
 
 ## Hosting scope
@@ -105,9 +117,12 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,106`).
   (`agents/docs/tailscale-runbook.md:8`). `tailscale up`/`serve`/ACL changes are
   human-only; agents may run the read-only checks in the runbook (`:36`, `:73`). Do not
   claim Tailscale reachability you cannot verify.
-- PWA caveat: service workers/install need a secure context; LAN HTTP vs Tailscale HTTPS
-  (`tailscale serve`) is being verified by `researcher` P1-G before Phase 2 PWA work
-  (amendment `:57-60`). No deployment or service exists yet.
+- PWA caveat: service workers/install need a secure context; the shipped PWA shell degrades
+  with a LAN-HTTP notice when not secure (amendment `:57-60`, `docs/PWA.md`).
+- The local service exists: `npm start` (`src/server/main.mjs`) binds `127.0.0.1:8788` by
+  default, persists durable state (`state.json`) under `TOWER_RPG_STATE_DIR` (default
+  `./.towerrpg-state`) and serves the built `dist/`. The always-on Phase 3 systemd service
+  on the home host is not deployed yet.
 
 ## Secrets and environment
 
@@ -116,7 +131,8 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,106`).
 - Real values live in the org's `copilot.env` or the host environment; never commit
   credentials, never print secret values (`tailscale-runbook.md:37`), and do not edit
   `copilot.env` from a run (`AGENTS.md` Secrets).
-- No secrets are needed for the current scaffold or the Phase 1 spikes.
+- No committed secrets are needed for the app, local service or spikes; `.env` is optional
+  for local configuration overrides.
 
 ## Key references
 
@@ -141,8 +157,9 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,106`).
 - Engine lock is recorded as Three.js r188 (`three@0.188.0`, pinned) in amendment §7.2,
   pending web/human confirmation; PlayCanvas 2.25 remains the fallback.
 - `test:hud` is not run in CI yet (needs Chromium); add it as a follow-up.
-- Hosting facts are the accepted plan, not a running service; Tailscale join and PWA
-  secure-context behaviour remain open (amendment §5).
-- Phase 1 exited GO-with-conditions; physical 2 Android + 2 iPhone measurements remain
-  pending and A3/thermal/memory stay unverified if devices are absent — see
-  `notes/PHASE1-DEVICE-MATRIX.md` and amendment §7.3.
+- The local service (`npm start`) exists; the always-on Phase 3 systemd/Tailscale
+  deployment remains open (home host tailnet join, amendment §5).
+- Phase 1 exited GO-with-conditions and Phase 2 exited CONDITIONAL PASS (amendment §12);
+  physical 2 Android + 2 iPhone measurements remain pending and A3/thermal/memory stay
+  unverified if devices are absent — see `notes/PHASE1-DEVICE-MATRIX.md` and amendment
+  §7.3/§12.3.
