@@ -1,6 +1,7 @@
 # TowerRPG Phase 2 slice 2 — local save API + persistence
 
-Status: implemented 2026-12-28 (Phase 2 slice 2). Owner: implementer.
+Status: implemented 2026-12-28 (Phase 2 slice 2); Phase 3 slice 1 storage decision
+recorded 2026-12-29. Owner: implementer.
 Contract: `docs/API-CONTRACT.md` (updated §1, §5.1, §6, §7).
 
 ## What changed
@@ -46,17 +47,37 @@ Contract: `docs/API-CONTRACT.md` (updated §1, §5.1, §6, §7).
     idempotency keys; claim responses are relayed to the HUD unchanged and applied to the
     snapshot/save cache. The HUD bridge contract is unchanged.
 - No new runtime dependency; `@types/node` is a dev-only type dependency. No SQLite
-  (`node:sqlite`) is used yet.
+  (`node:sqlite`) is used (Phase 3 slice 1 keeps the JSON store; see below).
 
-## Phase 2 vs Phase 3 decision
+## Phase 3 slice 1 storage decision (2026-12-29): keep the durable JSON store
 
-Phase 2 needs local persistence on the home host without committing to the always-on
-service design. File-backed JSON behind the existing Map seam is the smallest sound option
-for a single-household local service and keeps all existing contract tests valid. The
-Phase 3 decision (systemd user unit, LAN/Tailscale serving, storage engine/SQLite,
-backup/restore drill, monitoring) is deliberately still open; any Phase 3 store must
-preserve the same token hashes, server timestamps, monotonic sequence, idempotency
-uniqueness and telemetry bounds.
+Decision: **keep the existing file-backed JSON store (`createDurableStore`,
+`<stateDir>/state.json`); do not adopt `node:sqlite` in Phase 3 slice 1.** Recorded in
+`docs/API-CONTRACT.md` section 6 and `docs/DEPLOY.md` ("Storage decision").
+
+Rationale:
+
+- Single household, single home-host Node process: the handler is synchronous and calls
+  `store.persist()` after each mutation, so there is no multi-writer contention. The JSON
+  store already has tested atomic temp+fsync+rename writes (mode `0600`), strict load
+  validation and corrupt-file quarantine recovery.
+- Host compatibility: the home host runs Node 18.19.1; `node:sqlite` requires Node
+  22.5+, and a third-party SQLite binding would add a native runtime dependency. JSON
+  needs no new dependency and works on Node 18.19.1 and Node 20+ CI.
+- Chain-of-trust invariants stay intact: only SHA-256 token hashes are stored (never raw
+  bearer tokens), timestamps are server-issued and monotonic, `serverSequence` is
+  monotonic per profile, claim/boost idempotency keys are unique and replay their stored
+  response atomically committed with the profile mutation, and telemetry is bounded
+  (`MAX_TELEMETRY_STORED_EVENTS_PER_PROFILE`).
+- Revisit only for a concrete need (multiple writer processes, large state, Node 22+
+  host baseline); any SQLite proposal must justify Node 18/20 compatibility and preserve
+  those invariants.
+
+Phase 3 slice 1 also records the always-on deployment decision: systemd user unit
+`deploy/systemd/towerrpg.service`, state at `~/.local/share/towerrpg/state.json`, LAN and
+(human-enrolled) Tailscale access, health probe timer and release/rollback runbook in
+`docs/DEPLOY.md` / `docs/RUNBOOK.md`. Backup/restore drill and alerting delivery are
+queued as gated Phase 3 slice 2.
 
 ## Verification
 
@@ -94,7 +115,11 @@ Tests added:
 ## Limits / follow-ups
 
 - Single-process synchronous persistence (appropriate for single-household LAN/Tailscale);
-  no multi-writer locking or backup rotation yet (Phase 3 backup/restore).
+  no multi-writer locking or backup rotation yet (Phase 3 slice 2 backup/restore drill).
 - Rate limits reset on restart (documented contract behavior).
 - No public accounts or cross-origin account linking (unchanged Phase 1 scope).
-- Local service binds loopback by default; LAN/Tailscale/systemd deployment remains Phase 3.
+- `src/server/main.mjs` still defaults to loopback for local `npm start`; the systemd user
+  unit (`deploy/systemd/towerrpg.service`) sets `TOWER_RPG_HOST=0.0.0.0` and the
+  home-host paths for always-on LAN/Tailscale serving (`docs/DEPLOY.md`). The live host
+  install, `loginctl enable-linger` and Tailscale enrollment are operator/human steps not
+  performed by the repo slice.

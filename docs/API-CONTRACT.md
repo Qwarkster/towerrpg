@@ -1,7 +1,8 @@
 # TowerRPG local-service API contract
 
-Status: Phase 2 slice 2 local save API + durable local store (`schemaVersion` 1),
-2026-12-28 UTC. Owner: implementer.
+Status: Phase 3 slice 1 home-host deployment (systemd user unit, LAN/Tailscale access,
+storage decision recorded) on top of Phase 2 slice 2 local save API + durable local store
+(`schemaVersion` 1), 2026-12-29 UTC. Owner: implementer.
 Scope: the local Node/TypeScript service on the home host (amendment §2 and §4 P1-I). The
 service is reachable on the home LAN and, when the human enrolls/serves the host, through
 personal Tailscale (`tailscale serve`). It is not publicly hosted; there are no
@@ -22,17 +23,26 @@ live in `test/api-contract.test.mjs`; durable-store and shell persistence tests 
   gitignored; file `<state dir>/state.json`). `TOWER_RPG_HOST`, `TOWER_RPG_PORT` and
   `TOWER_RPG_DIST_DIR` configure the bind and static directory. The Vite dev/preview server
   proxies `/api` and `/healthz` to `TOWER_RPG_API_URL` (default `http://127.0.0.1:8788`).
-  The Phase 2 store is file-backed JSON (§6); the Phase 3 always-on service decision
-  (systemd unit, Tailscale enrollment, storage engine/SQLite, backup/restore) is still open.
+  The store stays file-backed JSON (§6; Phase 3 slice 1 decision).
+- **Phase 3 slice 1 always-on deployment:** `deploy/systemd/towerrpg.service` runs
+  `src/server/main.mjs` as a systemd user unit from `~/towerrpg` with
+  `TOWER_RPG_HOST=0.0.0.0`, `TOWER_RPG_PORT=8788`,
+  `TOWER_RPG_STATE_DIR=~/.local/share/towerrpg`, `TOWER_RPG_DIST_DIR=~/towerrpg/dist`,
+  `TOWER_RPG_RELEASE` from `~/.config/towerrpg/towerrpg.env`, `Restart=on-failure`,
+  `RestartSec=5` and `WantedBy=default.target`; logs go to the user journal. Install,
+  release/rollback, health-probe timer and quarantine/incident steps are in
+  `docs/DEPLOY.md` and `docs/RUNBOOK.md`. `loginctl enable-linger` and Tailscale
+  enrollment remain operator/human steps; backup/restore and org-inbox alert delivery
+  are gated Phase 3 slice 2.
 - **Canonical PWA origin:** `https://<host>.<tailnet>.ts.net` served by
   `tailscale serve --bg http://127.0.0.1:<port>` (Tailscale-terminated TLS). The canonical
   origin is the single account/PWA origin because `http://<lan-ip>` and the Tailscale HTTPS
   origin are different browser origins (separate local storage, IndexedDB, service workers
   and installs).
-- **LAN bind:** the Phase 3 service will bind `0.0.0.0:<unprivileged port>` (e.g. 3080/8788)
-  for LAN clients. `tailscale serve` proxies only `http://127.0.0.1:<port>`, which works with
-  a `0.0.0.0` bind. The reference factory (`src/server/http-server.mjs`) defaults to
-  `127.0.0.1:0` (ephemeral loopback); pass `{ host: "0.0.0.0", port: <port> }` in Phase 3.
+- **LAN bind:** the Phase 3 unit binds `0.0.0.0:8788` for LAN clients
+  (`http://<lan-ip>:8788`). `tailscale serve --bg http://127.0.0.1:8788` proxies only
+  loopback, which works with a `0.0.0.0` bind. The reference factory
+  (`src/server/http-server.mjs`) defaults to `127.0.0.1:0` (ephemeral loopback) for tests.
 - **No TLS termination in this app:** the Node service speaks plain HTTP. Tailscale Serve
   terminates TLS for the canonical origin; LAN clients use degraded plain HTTP (WebGL2 +
   IndexedDB still work; service workers/PWA install/WebCrypto need the HTTPS tailnet origin,
@@ -88,8 +98,8 @@ live in `test/api-contract.test.mjs`; durable-store and shell persistence tests 
   returns the stored outcome byte-for-byte with the header `Idempotency-Replayed: true` and
   never credits twice. One request may be in flight per key; a concurrent duplicate returns
   `409 idempotency_in_flight` with `Retry-After: 1` (the reference handler is synchronous, so
-  in-flight is an atomic check-set critical section; Phase 3's persistent store must enforce
-  the same uniqueness transactionally). This is compatible with the existing browser client
+  in-flight is an atomic check-set critical section; the persistent store must enforce the
+  same uniqueness transactionally, as the synchronous durable store does). This is compatible with the existing browser client
   `src/app/save-api.ts`, which POSTs `/api/idle/claim` and `/api/idle/boost` with header
   `idempotency-key` and body `{ "idempotencyKey": "..." }`.
 - **Settings model:** `settings` is the `HudSettings` object from
@@ -179,13 +189,16 @@ Unauthenticated health probe for the systemd/probe timer and monitoring (researc
 - `status`: `"ok"` or `"degraded"`.
 - `version`: service/package version; `release`: release/build marker.
 - `db`: `"ok"` or `"error"` (reference handler: injected snapshot, default ok; local
-  service entry: ok while the durable store is loaded/operational; a Phase 3 SQLite probe
-  can replace this).
+  service entry: ok while the durable store is loaded/operational; a future storage-engine
+  probe can replace this).
 - `disk_free_mb`: non-negative integer MiB free on the state filesystem (local service
   entry probes the state directory with `statfs` when available; handler default/injected
   value otherwise).
 - **200** when `db == "ok"` and `disk_free_mb >= 100`; **503** with the same body shape
   (status `"degraded"`) otherwise. Probe timers should alert after 2 consecutive failures.
+  `scripts/health-probe.mjs` implements this (default `--fail-threshold 2`), and the
+  versioned `deploy/systemd/towerrpg-health.timer` + `towerrpg-health.service` run it
+  every 60s with journal output (`docs/DEPLOY.md`, `docs/RUNBOOK.md`).
 - Other methods: `405 method_not_allowed` (`Allow: GET`).
 
 ### 5.2 `GET /api/config` (public)
@@ -695,11 +708,30 @@ token also returns `401`. Errors: `401`, `405`, `429`.
 
 No new runtime dependency is added; `@types/node` is a dev-only type dependency for the
 server store. Node 18.19.1 (host) and Node 20+ (CI/engines) are supported by the local
-service. **No `node:sqlite`** is used: the Phase 2 store is file-backed JSON behind the
-existing Map-shaped seam, and the Phase 3 always-on service/storage decision (including
-whether to move to SQLite) remains open; the chain-of-trust design above — token hashes,
-server timestamps, monotonic sequence, idempotency uniqueness, telemetry bounds — is what
-any Phase 3 store must preserve.
+service.
+
+### Phase 3 slice 1 storage decision (2026-12-29, decided)
+
+**Keep the durable JSON store (`createDurableStore`, `state.json`); do not adopt
+`node:sqlite` in Phase 3 slice 1.**
+
+- Scope is a single household on one home host: one Node process, synchronous
+  handler/store with no multi-writer contention. The existing store already provides the
+  required durability and recovery: same-directory temp file + `fsync` + atomic `rename`
+  with mode `0600`, strict whole-file load validation, and quarantine of a corrupt file
+  as `state.json.corrupt-<timestamp>[-n]` without overwriting it (`test/save-persistence.test.mjs`).
+- Host compatibility: the home host runs Node 18.19.1; `node:sqlite` only exists in
+  Node 22.5+ (still experimental without a flag in early releases), and a third-party
+  SQLite binding would add a native runtime dependency. JSON needs neither.
+- Chain-of-trust invariants are preserved unchanged by the JSON store and any future
+  replacement: only SHA-256 token hashes are persisted (never raw bearer tokens),
+  timestamps are server-issued and monotonic-clamped, `serverSequence` is monotonic per
+  profile, claim/boost idempotency keys are unique/replayable with their stored response
+  committed atomically with the profile mutation, and telemetry is bounded
+  (`MAX_TELEMETRY_STORED_EVENTS_PER_PROFILE`).
+- Revisit only if a concrete need appears (e.g. multiple writer processes, large state
+  size, or Node 22+ becoming the host baseline); any SQLite proposal must justify Node
+  18/20 compatibility and preserve the invariants above.
 
 ## 7. Compatibility notes
 
@@ -713,6 +745,11 @@ any Phase 3 store must preserve.
 - `settings` inside the save matches `HudSettings` from `src/contracts/hud-bridge.ts`
   (Q-06: versioned save, server-timestamp per-key last-write-wins).
 - Phase 2 slice 2 adds the durable local file store, shell guest/session/save wiring and
-  static `dist/` serving through `npm start`; the Phase 3 always-on service (systemd
-  unit/runbook, Tailscale/LAN deployment, storage-engine/SQLite decision and
-  backup/restore) remains the next deployment decision.
+  static `dist/` serving through `npm start`.
+- Phase 3 slice 1 adds the always-on home-host systemd user unit and deploy artifacts
+  (`deploy/systemd/`, `docs/DEPLOY.md`), health-probe script/timer
+  (`scripts/health-probe.mjs`, `deploy/systemd/towerrpg-health.*`), bounded soak check
+  (`scripts/soak-lan.mjs`, `test/soak-lan.test.mjs`), and records the keep-JSON storage
+  decision above; LAN and human-only Tailscale access are documented in `docs/DEPLOY.md`.
+  Backup/restore drill and org-inbox alert delivery remain queued as gated Phase 3 slice
+  2 (`docs/RUNBOOK.md`).

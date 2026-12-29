@@ -19,6 +19,9 @@
     "spike:glb": "node scripts/spike-glb.mjs",
     "test:hud": "node scripts/hud-check.mjs",
     "verify:persistence": "node --import tsx scripts/check-save-persistence.mjs",
+    "verify:deploy": "node scripts/verify-deploy.mjs",
+    "soak:lan": "node scripts/soak-lan.mjs",
+    "health:probe": "node scripts/health-probe.mjs",
     "acceptance:tier1": "node --import tsx scripts/acceptance-tier1.mjs --out docs/acceptance/tier1-live-shell.json",
     "perf:payload": "node scripts/perf-payload-arithmetic.mjs",
     "test:a11y": "node scripts/a11y-audit.mjs"

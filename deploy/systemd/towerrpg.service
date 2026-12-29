@@ -1,0 +1,22 @@
+[Unit]
+Description=TowerRPG home-host local service (LAN + personal Tailscale)
+Documentation=https://github.com/Qwarkster/towerrpg/blob/main/docs/DEPLOY.md
+
+[Service]
+Type=simple
+WorkingDirectory=%h/towerrpg
+Environment=TOWER_RPG_HOST=0.0.0.0
+Environment=TOWER_RPG_PORT=8788
+Environment=TOWER_RPG_STATE_DIR=%h/.local/share/towerrpg
+Environment=TOWER_RPG_DIST_DIR=%h/towerrpg/dist
+Environment=TOWER_RPG_RELEASE=local
+# Optional operator overrides (e.g. TOWER_RPG_RELEASE=<tag-or-commit>); this file wins.
+EnvironmentFile=-%h/.config/towerrpg/towerrpg.env
+ExecStart=/usr/bin/env node --import tsx src/server/main.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

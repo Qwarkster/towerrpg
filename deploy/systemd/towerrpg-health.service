@@ -1,0 +1,8 @@
+[Unit]
+Description=TowerRPG /healthz probe (one-shot; logs to the user journal)
+After=towerrpg.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/towerrpg
+ExecStart=/usr/bin/env node scripts/health-probe.mjs --url http://127.0.0.1:8788/healthz --state-file %h/.local/share/towerrpg/health-probe.json --fail-threshold 2
