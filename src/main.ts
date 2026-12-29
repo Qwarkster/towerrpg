@@ -16,6 +16,8 @@ import {
 } from "./app/settings-store";
 import type { ShellProgressSnapshot } from "./app/settings-store";
 import { createSaveSyncClient } from "./app/save-api";
+import { connectAudioToShell, createAudioDirector } from "./audio/director";
+import type { AudioDocumentTarget, AudioGestureTarget } from "./audio/director";
 import type { HudSettings, HudSnapshot } from "./contracts/hud-bridge";
 import { formatBytes } from "./game/budget/budgets";
 import { PLAYER_ARCHETYPE, PLAYER_NAME } from "./game/combat/simulator";
@@ -155,6 +157,27 @@ async function main(): Promise<void> {
     }
   }
 
+  // Shell-owned Phase 2 audio cues (notes/AUDIO-CUES.md): procedural WebAudio wired to the
+  // same event/snapshot stream as the HUD/stage, unlocked on the first user gesture. Fixture
+  // mode stays silent/deterministic; a missing WebAudio implementation degrades to silence.
+  const audio = fixture
+    ? null
+    : createAudioDirector({
+        getSettings: () => settings.get(),
+        osPrefersReducedMotion: osReducedMotion,
+        gestureTarget: typeof window !== "undefined" ? (window as unknown as AudioGestureTarget) : null,
+        documentTarget: typeof document !== "undefined" ? (document as unknown as AudioDocumentTarget) : null,
+      });
+  const stopAudio = audio ? connectAudioToShell(audio, controller, settings) : () => {};
+  if (audio) {
+    const audioHandle = window as unknown as { __towerrpgAudio?: unknown };
+    audioHandle.__towerrpgAudio = {
+      isEnabled: () => audio.isEnabled(),
+      isUnlocked: () => audio.isUnlocked(),
+      unlock: () => audio.unlock(),
+    };
+  }
+
   // One per-frame pass: coalesced HUD snapshot delivery + shell-owned document chrome.
   const coalescer = createFrameCoalescer(() => {
     applyProjection(settings.get());
@@ -208,6 +231,7 @@ async function main(): Promise<void> {
   window.addEventListener("pagehide", () => {
     stopLoop?.();
     stopStageSync?.();
+    stopAudio();
     hudHandle?.destroy();
     controller.dispose();
     coalescer.dispose();

@@ -105,8 +105,10 @@ export function formatCooldown(ms: number | undefined): string {
 
 export function skillAccessibleName(skill: SkillStateView, liveCooldownMs?: number): string {
   const isUltimate = skill.key === "ULT" || skill.id === "inferno";
+  // WCAG 2.5.3 label-in-name: the accessible name must contain the visible skill label (and
+  // the visible state text) exactly as rendered, case-insensitively.
   const name = isUltimate ? `${skill.name} ultimate` : skill.name;
-  const key = isUltimate ? `key ${skill.key}` : `key ${skill.key}`;
+  const key = `key ${skill.key}`;
   let state = skill.state as string;
   if (skill.state === "cooldown") {
     state = `cooldown ${formatCooldown(liveCooldownMs ?? skill.cooldownMs)}`;

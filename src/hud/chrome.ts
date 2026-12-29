@@ -203,6 +203,7 @@ export class ChromeView {
         role: "progressbar",
         "aria-valuemin": "0",
         "aria-valuemax": "100",
+        "aria-label": "Floor progress",
         "data-testid": "hud-floor-progress",
       },
       this.floorProgressFill,
@@ -237,7 +238,7 @@ export class ChromeView {
 
     const top = h(
       "header",
-      { class: "hud-top" },
+      { class: "hud-top", "aria-label": "Status" },
       this.floorRoot,
       this.gearButton,
       h("div", { class: "hud-resources", role: "list", "aria-label": "Resources" }, this.gold.root, this.embers.root, this.gems.root),
@@ -256,12 +257,17 @@ export class ChromeView {
     this.enemyHpFill = h("span", { class: "hud-hp-fill" });
     this.enemyHp = h(
       "div",
-      { class: "hud-hpbar hud-enemy-bar", role: "progressbar", "aria-valuemin": "0", "data-testid": "hud-enemy-hp" },
+      { class: "hud-hpbar hud-enemy-bar", role: "progressbar", "aria-valuemin": "0", "aria-label": "Enemy health", "data-testid": "hud-enemy-hp" },
       this.enemyHpTrail,
       this.enemyHpFill,
     );
     this.enemyTag = h("p", { class: "hud-enemy-tags", "data-testid": "hud-enemy-tag" });
-    this.enemyCue = h("p", { class: "hud-cue", "data-testid": "hud-enemy-cue", hidden: true }, "Hatched bar = enemy");
+    this.enemyCue = h(
+      "p",
+      { class: "hud-cue", "data-testid": "hud-enemy-cue", hidden: true },
+      h("span", { class: "hud-cue-icon", "aria-hidden": "true" }, iconEl("alert")),
+      "Hatched bar = enemy",
+    );
     this.enemyRoot = h(
       "section",
       { class: "hud-enemy", "data-testid": "hud-enemy", role: "group" },
@@ -336,13 +342,14 @@ export class ChromeView {
     this.playerShieldCap = h("span", { class: "hud-shield-cap" });
     this.playerHp = h(
       "div",
-      { class: "hud-hpbar hud-player-bar", role: "progressbar", "aria-valuemin": "0", "data-testid": "hud-player-hp" },
+      { class: "hud-hpbar hud-player-bar", role: "progressbar", "aria-valuemin": "0", "aria-label": "Player health", "data-testid": "hud-player-hp" },
       this.playerHpFill,
       this.playerShieldCap,
     );
     this.playerCue = h(
       "p",
       { class: "hud-cue", "data-testid": "hud-player-cue", hidden: true },
+      h("span", { class: "hud-cue-icon", "aria-hidden": "true" }, iconEl("shield")),
       "Ally bar: blue + solid · shield = gold cap",
     );
     this.playerRoot = h(
@@ -386,7 +393,9 @@ export class ChromeView {
     this.wireStrike();
 
     const controls = h("div", { class: "hud-controls" }, this.skillDock, this.strikeButton);
-    const dock = h("footer", { class: "hud-dock" }, autoStrip, this.playerRoot, controls);
+    // A <footer> inside the HUD would be a second contentinfo landmark beside the app shell's
+    // own footer; the dock is a labelled region instead.
+    const dock = h("div", { class: "hud-dock", role: "region", "aria-label": "Actions" }, autoStrip, this.playerRoot, controls);
 
     this.element = h("div", { class: "hud-chrome" }, top, this.arena, dock);
     this.wireGlobalSuppression();
@@ -707,7 +716,11 @@ export class ChromeView {
         const key = h("span", { class: "hud-skill-key", "aria-hidden": "true" }, skill.key);
         const icon = h("span", { class: "hud-skill-icon", "aria-hidden": "true" }, iconEl(skill.icon));
         const name = h("span", { class: "hud-skill-name" });
-        const meta = h("span", { class: "hud-skill-meta" });
+        // Visible label + state are decorative for assistive tech: the button carries the
+        // full accessible name (skillAccessibleName); WCAG 2.5.3 label-in-name would otherwise
+        // flag the DOM text against it (axe label-content-name-mismatch).
+        const visibleCopy = h("span", { class: "hud-skill-copy", "aria-hidden": "true" }, name);
+        const meta = h("span", { class: "hud-skill-meta", "aria-hidden": "true" });
         const chargeFill = h("span", { class: "hud-skill-charge-fill" });
         const chargeBar = h("span", { class: "hud-skill-charge", "aria-hidden": "true", hidden: true }, chargeFill);
         const veil = h("span", { class: "hud-skill-veil", "aria-hidden": "true", hidden: true });
@@ -716,7 +729,7 @@ export class ChromeView {
           { type: "button", class: "hud-skill", "data-testid": `hud-skill-${skill.id}`, "data-skill": skill.id },
           key,
           icon,
-          name,
+          visibleCopy,
           meta,
         );
         const node: SkillNode = { id: skill.id, button, key, icon, name, meta, chargeBar, chargeFill, veil, iconName: skill.icon, iconSig: skill.icon };
@@ -745,9 +758,9 @@ export class ChromeView {
       } else if (skill.state === "charging") {
         meta = formatCharge(skill.charge);
       } else if (skill.state === "active") {
-        meta = "ACTIVE";
+        meta = "Active";
       } else if (skill.state === "disabled") {
-        meta = "DISABLED";
+        meta = "Disabled";
       }
       setText(node.meta, meta);
       const charging = skill.state === "charging";
