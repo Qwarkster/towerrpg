@@ -117,7 +117,6 @@
 }
 
 #hud-root :focus-visible {
-  box-shadow: var(--focus-ring);
   border-radius: var(--r-sm);
 }
 
@@ -2093,6 +2092,15 @@
   }
 }
 
+/* Focus ring must outrank component box-shadows declared earlier with equal specificity. */
+#hud-root :focus-visible:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
+#hud-root[data-mode="onboarding"] .hud-chrome [data-coach-target="true"]:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+
 @media (prefers-reduced-motion: reduce) {
   #hud-root:not([data-reduced-motion]) .hud-progress-fill,
   #hud-root:not([data-reduced-motion]) .hud-hp-fill,
@@ -2113,7 +2121,8 @@
 /* Forced colors */
 
 @media (forced-colors: active) {
-  #hud-root :focus-visible {
+  #hud-root :focus-visible:focus-visible,
+  #hud-root[data-mode="onboarding"] .hud-chrome [data-coach-target="true"]:focus-visible {
     outline: 3px solid Highlight;
     box-shadow: none;
   }

@@ -562,7 +562,12 @@ export function createShellController(options: ShellControllerOptions): ShellCon
     },
     coachNext: () => record("coachNext"),
     coachBack: () => record("coachBack"),
-    coachSkip: () => record("coachSkip"),
+    coachSkip: () => {
+      record("coachSkip");
+      if (current.onboarding) {
+        bump({ mode: "combat", scene: { ...current.scene, paused: false }, onboarding: { ...current.onboarding, active: false } });
+      }
+    },
     replayOnboarding: () => record("replayOnboarding"),
   };
 

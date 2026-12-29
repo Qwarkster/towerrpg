@@ -107,9 +107,10 @@ export function tryFocus(el: HTMLElement | null | undefined): void {
   }
 }
 
-/** Keeps Tab/Shift+Tab inside `container` using an explicit order when provided. */
+/** Keeps Tab/Shift+Tab inside `container`; an explicit order is traversed on every step. */
 export function trapTabKey(event: KeyboardEvent, container: Element, order?: HTMLElement[]): void {
   if (event.key !== "Tab") return;
+  const explicit = order !== undefined;
   const list = (order && order.filter((el) => !el.hasAttribute("disabled") && !isHiddenSubtree(el))) || focusableIn(container);
   const active = document.activeElement as HTMLElement | null;
   const first = list[0] ?? null;
@@ -119,6 +120,12 @@ export function trapTabKey(event: KeyboardEvent, container: Element, order?: HTM
     return;
   }
   const index = active ? list.indexOf(active) : -1;
+  if (explicit) {
+    event.preventDefault();
+    if (event.shiftKey) tryFocus(index <= 0 ? last : list[index - 1]);
+    else tryFocus(index === -1 || index >= list.length - 1 ? first : list[index + 1]);
+    return;
+  }
   if (event.shiftKey) {
     if (index <= 0 || index === -1) {
       event.preventDefault();

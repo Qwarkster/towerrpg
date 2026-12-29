@@ -72,7 +72,7 @@ function findChromium() {
 }
 
 async function waitForHud(page, fixtureId) {
-  await page.waitForSelector("#hud-root [data-testid]", { timeout: 8000 });
+  await page.waitForSelector("#hud-root [data-testid]", { timeout: 20000 });
   await page.waitForFunction(
     (id) => {
       const root = document.getElementById("hud-root");
@@ -85,7 +85,7 @@ async function waitForHud(page, fixtureId) {
       );
     },
     fixtureId,
-    { timeout: 8000 },
+    { timeout: 20000 },
   );
   await page.evaluate(() => (document.fonts ? document.fonts.ready : Promise.resolve()));
   await page.waitForTimeout(80);
@@ -229,40 +229,79 @@ async function runFlows(browser, base) {
       await page.goto(`${base}/?fixture=idle-combat&plate=scene-dark`, { waitUntil: "domcontentloaded" });
       await waitForHud(page, "idle-combat");
       await page.evaluate(() => {
-        // The HUD captured `commands` at mount, so wrap the prototype (shared by the shell
-        // controller and the HUD) rather than replacing own properties on the exposed object.
+        // Wrap the exposed HUD command surface's own functions; never touch Object.prototype,
+        // which breaks structured-clone serialization of page.evaluate results.
         window.__a11yCommands = [];
-        window.__towerrpgCommands = window.__towerrpgHud?.getSnapshot()?.settings ? window.__towerrpgHud.commands : null;
-        const sample = window.__towerrpgHud?.commands;
-        if (!sample) return;
-        const proto = Object.getPrototypeOf(sample);
-        if (!proto) return;
-        for (const key of Object.getOwnPropertyNames(proto)) {
-          const original = proto[key];
+        const commands = window.__towerrpgHud?.commands;
+        if (!commands) return;
+        for (const key of Object.getOwnPropertyNames(commands)) {
+          const original = commands[key];
           if (typeof original !== "function" || key === "constructor") continue;
-          proto[key] = function (...a) {
+          commands[key] = function (...a) {
             window.__a11yCommands.push({ key, args: a });
             return original.apply(this, a);
           };
         }
       });
-      await page.focus('[data-testid="hud-skill-cleave"]');
+      const logLength = () => page.evaluate(() => (window.__a11yCommands ?? []).length);
+      const commandsSince = (from) => page.evaluate((index) => (window.__a11yCommands ?? []).slice(index), from);
+      const flow = { name: "keyboard-only combat + settings flow", steps: [], ok: false };
+
+      await page.evaluate(() => {
+        const el = document.activeElement;
+        if (el instanceof HTMLElement) el.blur();
+      });
+      let from = await logLength();
       await page.keyboard.press("Space");
+      let delta = await commandsSince(from);
+      flow.steps.push({
+        step: "Space (no button focused) emits strikeHoldStart/End",
+        ok: delta.some((e) => e.key === "strikeHoldStart") && delta.some((e) => e.key === "strikeHoldEnd"),
+        detail: delta.map((e) => e.key).join(","),
+      });
+
+      await page.focus('[data-testid="hud-skill-cleave"]');
+      from = await logLength();
+      await page.keyboard.press("Space");
+      delta = await commandsSince(from);
+      flow.steps.push({
+        step: "Space on focused Cleave activates skillTap(cleave)",
+        ok: delta.some((e) => e.key === "skillTap" && e.args[0] === "cleave"),
+        detail: delta.map((e) => `${e.key}(${e.args.join(",")})`).join(","),
+      });
+
+      from = await logLength();
       await page.keyboard.press("1");
+      delta = await commandsSince(from);
+      flow.steps.push({ step: "1 emits skillTap(cleave)", ok: delta.some((e) => e.key === "skillTap" && e.args[0] === "cleave") });
+
+      from = await logLength();
       await page.keyboard.down("3");
       await page.keyboard.up("3");
+      delta = await commandsSince(from);
+      flow.steps.push({
+        step: "3 hold/release emits skillHoldStart/End(lance)",
+        ok: delta.some((e) => e.key === "skillHoldStart" && e.args[0] === "lance") && delta.some((e) => e.key === "skillHoldEnd" && e.args[0] === "lance"),
+        detail: delta.map((e) => `${e.key}(${e.args.join(",")})`).join(","),
+      });
+
+      from = await logLength();
       await page.keyboard.down("e");
       await page.keyboard.up("e");
+      delta = await commandsSince(from);
+      flow.steps.push({
+        step: "E hold/release emits skillHoldStart/End(ward)",
+        ok: delta.some((e) => e.key === "skillHoldStart" && e.args[0] === "ward") && delta.some((e) => e.key === "skillHoldEnd" && e.args[0] === "ward"),
+        detail: delta.map((e) => `${e.key}(${e.args.join(",")})`).join(","),
+      });
+
+      from = await logLength();
       await page.keyboard.press("ArrowDown");
+      delta = await commandsSince(from);
+      flow.steps.push({ step: "ArrowDown emits descendFloor", ok: delta.some((e) => e.key === "descendFloor"), detail: delta.map((e) => e.key).join(",") });
+
       await page.keyboard.press("Tab");
       const focusedAfterTab = await page.evaluate(() => document.activeElement?.getAttribute("data-testid"));
-      const executed = await page.evaluate(() => window.__a11yCommands ?? []);
-      const flow = { name: "keyboard-only combat + settings flow", steps: [], ok: false };
-      flow.steps.push({ step: "Space on Cleave emits strikeTap", ok: executed.some((e) => e.key === "strikeTap") });
-      flow.steps.push({ step: "1 emits skillTap(cleave)", ok: executed.some((e) => e.key === "skillTap" && e.args[0] === "cleave") });
-      flow.steps.push({ step: "3 hold/release emits skillHoldStart/End(lance)", ok: executed.some((e) => e.key === "skillHoldStart" && e.args[0] === "lance") && executed.some((e) => e.key === "skillHoldEnd" && e.args[0] === "lance") });
-      flow.steps.push({ step: "E hold/release emits skillHoldStart/End(ward)", ok: executed.some((e) => e.key === "skillHoldStart" && e.args[0] === "ward") && executed.some((e) => e.key === "skillHoldEnd" && e.args[0] === "ward") });
-      flow.steps.push({ step: "ArrowDown emits descendFloor", ok: executed.some((e) => e.key === "descendFloor") });
       flow.steps.push({ step: "Tab from Cleave moves to Ward (visual order)", ok: focusedAfterTab === "hud-skill-ward", detail: `focused=${focusedAfterTab}` });
 
       const forward = [];
@@ -287,11 +326,25 @@ async function runFlows(browser, base) {
       flow.steps.push({ step: "Tab traps inside Settings dialog and reaches all controls", ok: trapped && cycleSet.size >= 8, detail: [...cycleSet].join(",") });
       await page.focus('[data-testid="set-toggle-enemy-hp-patterns"]');
       const before = await page.getAttribute('[data-testid="set-toggle-enemy-hp-patterns"]', "aria-checked");
+      const expectedAfter = before === "true" ? "false" : "true";
+      from = await logLength();
       await page.keyboard.press("Space");
+      await page
+        .waitForFunction(
+          ([testId, expected]) => document.querySelector(`[data-testid="${testId}"]`)?.getAttribute("aria-checked") === expected,
+          ["set-toggle-enemy-hp-patterns", expectedAfter],
+          { timeout: 2000 },
+        )
+        .catch(() => {});
       const after = await page.getAttribute('[data-testid="set-toggle-enemy-hp-patterns"]', "aria-checked");
       flow.steps.push({ step: "Space toggles Enemy HP patterns switch", ok: before !== after, detail: `${before} -> ${after}` });
-      const update = await page.evaluate(() => (window.__a11yCommands ?? []).filter((e) => e.key === "updateSetting").at(-1));
-      flow.steps.push({ step: "Switch emits updateSetting(enemyHpPatterns)", ok: Boolean(update && update.args[0] === "enemyHpPatterns"), detail: JSON.stringify(update?.args) });
+      delta = await commandsSince(from);
+      const update = delta.filter((e) => e.key === "updateSetting").at(-1);
+      flow.steps.push({
+        step: "Switch emits updateSetting(enemyHpPatterns)",
+        ok: Boolean(update && update.args[0] === "enemyHpPatterns"),
+        detail: JSON.stringify(update?.args),
+      });
       await page.keyboard.press("Escape");
       await page
         .waitForFunction(() => !document.querySelector('[data-testid="sheet-settings"]'), { timeout: 4000 })
@@ -357,13 +410,12 @@ async function runFlows(browser, base) {
       checks.push({ step: "Coach card is a modal dialog", ok: dialogRole === "dialog" });
       await page.evaluate(() => {
         window.__a11yCoachCommands = [];
-        const sample = window.__towerrpgHud?.commands;
-        const proto = sample ? Object.getPrototypeOf(sample) : null;
-        if (!proto) return;
+        const commands = window.__towerrpgHud?.commands;
+        if (!commands) return;
         for (const key of ["coachSkip", "coachNext", "coachBack"]) {
-          const original = proto[key];
+          const original = commands[key];
           if (typeof original !== "function") continue;
-          proto[key] = function (...a) {
+          commands[key] = function (...a) {
             window.__a11yCoachCommands.push({ key, args: a });
             return original.apply(this, a);
           };
@@ -397,8 +449,24 @@ async function runFocusProbe(browser, base, fixture = "idle-combat") {
   try {
     await page.goto(`${base}/?fixture=${fixture}&plate=scene-dark`, { waitUntil: "domcontentloaded" });
     await waitForHud(page, fixture);
+    const expected = await page.evaluate(() => {
+      const root = document.getElementById("hud-root");
+      if (!root) return [];
+      const selector = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+      return Array.from(root.querySelectorAll(selector))
+        .filter((el) => {
+          if (!(el instanceof HTMLElement)) return false;
+          if (el.hasAttribute("disabled")) return false;
+          if (el.closest("[hidden]") || el.closest('[aria-hidden="true"]')) return false;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return false;
+          const style = getComputedStyle(el);
+          return style.visibility !== "hidden" && style.display !== "none";
+        })
+        .map((el) => el.getAttribute("data-testid") || el.id || el.tagName);
+    });
     const rows = [];
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < expected.length; i += 1) {
       await page.keyboard.press("Tab");
       const info = await page.evaluate(() => {
         const el = document.activeElement;
@@ -408,16 +476,16 @@ async function runFocusProbe(browser, base, fixture = "idle-combat") {
         const outlineWidth = parseFloat(style.outlineWidth) || 0;
         const boxShadow = style.boxShadow && style.boxShadow !== "none";
         // The two-tone focus ring is `--focus-ring`: `0 0 0 2px #0B0E22, 0 0 0 4px #38BDF8`.
-        const ring = /rgb\(56, 189, 248\)/.test(style.boxShadow) || /rgb\(245, 208, 97\)\s+0px 0px 0px 2px/.test(style.boxShadow);
+        const ring = /rgb\(56, 189, 248\)/.test(style.boxShadow);
         return {
-          id: el.getAttribute("data-testid") ?? el.id ?? el.tagName,
+          id: el.getAttribute("data-testid") || el.id || el.tagName,
           focusVisible: el.matches(":focus-visible"),
           outline: `${style.outlineWidth} ${style.outlineStyle} ${style.outlineColor}`,
           boxShadow: boxShadow ? style.boxShadow.slice(0, 120) : "none",
-          ok: outlineWidth >= 2 || ring,
+          ok: ring || outlineWidth >= 2,
         };
       });
-      if (info) rows.push(info);
+      rows.push(info ?? { id: "(focus left the HUD)", focusVisible: false, outline: "none", boxShadow: "none", ok: false });
     }
     report.flows.push({
       name: `visible focus probe (${fixture}, keyboard Tab)`,

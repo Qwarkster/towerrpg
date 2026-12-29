@@ -52,6 +52,11 @@ npm run build
 npm run test:hud  # needs Chromium (HUD_CHROMIUM or Playwright cache); 173/173 on host
 ```
 
-The host's headless Chromium cannot create a WebGL2 context (SwiftShader/xcb limitation,
-`notes/SPIKE-ENGINE.md`), so live-combat frame rendering is verified at the simulation /
-controller / contract level; the HUD harness runs against the deterministic dev fixtures.
+Headless Chromium on the host creates a WebGL2 context when launched with the headless
+SwiftShader flags (`--ozone-platform=headless --use-gl=angle --use-angle=swiftshader
+--enable-unsafe-swiftshader --ignore-gpu-blocklist --disable-dev-shm-usage`; see
+`docs/ASSET-PIPELINE.md` "Headless WebGL2 on the home host"). Slice-7 captures render
+WebGL2 via ANGLE Vulkan SwiftShader at 42 calls / 138,502 triangles with context-loss
+4/4. That is a software-rasterizer proxy, not physical-device GPU evidence: live-combat
+frame timing is verified at the simulation / controller / contract level, and the HUD
+harness still runs against the deterministic dev fixtures.

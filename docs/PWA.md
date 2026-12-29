@@ -134,7 +134,8 @@ output recorded under `agents/frontend/artifacts/towerrpg-pwa-slice3-2026-12-28/
 
 - Secure context via `http://127.0.0.1:<port>/`: `isSecureContext === true`, SW
   registered and controlling (`navigator.serviceWorker.controller !== null`),
-  `towerrpg-shell-<hash>` cache with all 18 precached entries, manifest parsed
+  `towerrpg-shell-<hash>` cache with all 22 precached entries (the current `npm run
+  build` injects 22; the earlier 18-entry count was superseded), manifest parsed
   (standalone + 4 icons), no console/page errors; after `context.setOffline(true)`
   a reload still rendered the app shell (`#app`, `#hud-root`, `#pwa-root`, title
   "TowerRPG — Floor 1").
@@ -162,11 +163,13 @@ Not verified on this host:
   event on HTTPS with engagement and install criteria; unit tests dispatch a
   synthetic event. Installing on a physical Android/iOS device and iOS
   standalone-manifest behaviour on HTTP were not exercised.
-- **In-game offline play** — the host headless Chromium cannot create a WebGL2
-  context (`notes/SPIKE-ENGINE.md`), so the live 3D scene uses its fallback
-  path; the service-worker shell cache, manifest and banners are independent
-  of WebGL and were verified separately. Physical-device offline gameplay
-  remains part of the Phase 2 device evidence.
+- **In-game offline play** — headless Chromium on the host can create WebGL2 with
+  the headless SwiftShader flags (`docs/ASSET-PIPELINE.md` "Headless WebGL2 on the
+  home host"); slice-7 captures render WebGL2 via SwiftShader at 42 calls / 138,502
+  triangles with context-loss 4/4. That is a software-rasterizer proxy, not phone-GPU
+  evidence. The service-worker shell cache, manifest and banners are independent of
+  WebGL and were verified separately; physical-device offline gameplay remains part
+  of the Phase 2 device evidence.
 - **True LAN-IP access from another device and light theme** — the sandbox
   cannot join the home LAN, and the app/theme is dark-only (`color-scheme:
   dark`, `#0d1018`); the banner palette is dark with WCAG AA contrast, so a

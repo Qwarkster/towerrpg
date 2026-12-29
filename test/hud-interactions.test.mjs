@@ -248,7 +248,11 @@ test("onboarding coach mark emits Back/Next/Skip, traps focus and restores focus
     assert.equal(document.activeElement, next);
     target.focus();
     const middle = dispatchKey(window, "keydown", "Tab");
-    assert.equal(middle.defaultPrevented, false, "middle of the cycle uses native tab order");
+    assert.equal(middle.defaultPrevented, true, "explicit focus order advances from the highlighted target");
+    assert.equal(document.activeElement, back);
+    const backTab = dispatchKey(window, "keydown", "Tab", { shiftKey: true });
+    assert.equal(backTab.defaultPrevented, true);
+    assert.equal(document.activeElement, target);
 
     next.click();
     assert.equal(commandsOf(log, "coachNext").length, 1);
