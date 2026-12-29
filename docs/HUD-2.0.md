@@ -43,7 +43,9 @@ against the eight vendored fixtures; it does not require the WebGL scene.
 
 - Self-hosted WOFF2 fonts (Merriweather/Montserrat/Inter + licences) are not added yet;
   the CSS uses the token fallback stacks and makes zero external requests.
-- Audio playback itself remains shell-owned; the mixer only edits persisted settings.
+- Audio playback is shell-owned and wired to the persisted mixer: Phase 2 slice 6 adds the
+  procedural WebAudio cue engine in `src/audio/` (event/snapshot mapping, gesture unlock,
+  mixer routing, reduced-motion parity and silent fallback; see `notes/AUDIO-CUES.md`).
 - Save-API claim/boost wiring is shell/save-api side; the sheet handles result events when
   the shell emits them.
 - `axe` automated scan and committed visual baselines (`test/visual/__screenshots__/`) are
