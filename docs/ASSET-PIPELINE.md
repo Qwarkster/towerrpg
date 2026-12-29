@@ -148,13 +148,19 @@ node scripts/spike-browser.mjs --target spike --runs 1   # legacy asset/frame ha
   and A5 verdicts.
 - Screenshots default to `spike/three-test/out/`; `--out <path>` writes the JSON report.
 - Representation caveat: the measured app stage is the Tier 1 crypt scene. After slice 5
-  the app loads hero LOD0 + enemy LOD0 + guardian LOD0, so a headless reference-4G smoke
-  run records ~42 render calls / 138,502 triangles / 4 textures at frame 3 (hero 78,000 +
-  enemy LOD0 59,990 + environment; guardian LOD0 is loaded but hidden for the crypt
-  enemy). The historical Step 3 hero-only numbers were 13–19 calls / 78,518–78,654 tris
-  (enemy placeholder). A4 representative-scene draw calls are recorded separately
-  (`summary.representativeSceneDrawCalls`, and `notes/CRYPT-STAGE.md`) and NOT validated
-  here.
+  the app loads hero LOD0 + enemy LOD0 + guardian LOD0; the slice-7 re-measurement (4/4
+  runs on tree `4046e0b`) records **42 render calls / 138,502 triangles / 4 textures / 41
+  geometries** (hero 78,000 tris + visible enemy LOD0 59,990 + environment; guardian LOD0
+  is loaded but hidden while the crypt enemy is visible). The historical Step 3 hero-only
+  numbers were 13–19 calls / 78,518–78,654 tris (enemy placeholder). A4 representative
+  scene draw calls (100–200) are recorded separately (`summary.representativeSceneDrawCalls`,
+  `notes/CRYPT-STAGE.md`) and NOT validated here; A4 stays **UNVERIFIED**.
+- PWA precache caveat (slice 3): the service worker registers on the harness origin
+  (`127.0.0.1` is a secure context) and precaches the 22-file app shell in the background.
+  Those background requests appear in the server request log but are not counted in the
+  page's first-playable payload; when a page asset is served from the SW cache its
+  `performance` entry reports raw/decoded bytes with `transferSize: 0`, so the harness
+  `firstPlayableEncodedBytes` is conservative (see §3).
 
 ### Headless WebGL2 on the home host
 
@@ -169,37 +175,85 @@ Verified WebGL2 renderer string: `ANGLE (Google, Vulkan 1.3.0 (SwiftShader Devic
 sustained thermal, real cellular/Wi-Fi, device memory and iOS/WebKit remain unverified
 until physical devices are provided.
 
-## 3. Recorded evidence (2026-12-28, Three.js r188 / WebGL2 headless proxy, landed Step 1 LODs)
+## 3. Recorded evidence (2026-12-28/29, Phase 2 slice 7 re-measurement on tree `4046e0b`)
 
 Committed evidence JSON + screenshots:
-`spike/three-test/results/reference-4g-three-r188.json` (+ `reference-4g/` PNGs) and
-`spike/three-test/results/stress-4g-three-r188.json` (+ `stress-4g/` PNGs). The JSON
-`commit` field names the code commit the dist was built from (`02afe42`).
+`spike/three-test/results/reference-4g-three-r188.json` (+ `reference-4g/` PNGs),
+`spike/three-test/results/stress-4g-three-r188.json` (+ `stress-4g/` PNGs) and
+`spike/three-test/results/payload-arithmetic-slice7.json` (reproduce with
+`npm run perf:payload`; Node 20.20.2). The JSON `commit` field names the code commit the
+dist was built from: **`4046e0bc0c41b17732d0f7059717bdb096b2ebae`** (`origin/main` with
+PR #19 slice 2, PR #20 slice 3 PWA, PR #21 slice 5 enemy/guardian assets). Slice-7 branch
+changes are acceptance/arithmetic scripts + docs only; no `src/` or `public/` runtime file
+changed, so the built runtime bundle is identical to `4046e0b`. All numbers below are
+headless Chromium SwiftShader on a 4x-throttled CPU (software rasterization) — a proxy, not
+phone-GPU or cellular evidence.
 
-| Profile | Runs | First playable (nav -> first frame) | Boot complete | First frame after asset | Payload (br) | LOD0 br asset | Decode/parse | Context loss | Heap (post-load) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| reference-4g cold | 3 | median **2,013 ms** (min 1,855 / max 2,046) | median 1,722 ms | median 281 ms (max 330) | **1,064,534 B** | 742,144 B | median 118.6 ms | 3/3 pass | 8.1–8.4 MB |
-| reference-4g warm | 1 | **1,116 ms** | 866 ms | 252 ms | 1,064,534 B logical (HTML 563 B served, assets cache-hit) | cache hit | 151 ms | pass | 10.4 MB |
-| stress-4g cold (`--throttle`) | 3 | median **6,380 ms** (min 6,344 / max 6,524) | median 6,157 ms | median 228 ms (max 251) | 1,064,534 B | 742,144 B | median 106.4 ms | 3/3 pass | 7.7–8.2 MB |
-| stress-4g warm (`--throttle`) | 1 | **1,183 ms** | 992 ms | 196 ms | HTML served, assets cache-hit | cache hit | 77.3 ms | pass | 8.7 MB |
+| Profile | Runs | First playable cold (nav -> first frame) | Warm | Boot complete cold median | First frame after asset cold median (max) | Decode/parse cold median | Harness payload cold (br) | Wire arithmetic (br q11 / gzip -9) | Context loss | Heap cold / warm |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| reference-4g cold | 3 | min 2,011 / **median 2,028** / max 2,460 ms | — | 1,765 ms | 249 ms (305) | 193.4 ms | **1,707,381 B** | 1,496,847 B / 1,643,093 B | 3/3 pass | 6.55–8.63 MB |
+| reference-4g warm | 1 | — | **1,207 ms** | — | — | — | 3,038,790 B decoded/cache-hit logical | (not compressed) | pass | 9.45 MB |
+| stress-4g cold (`--throttle`) | 3 | min 2,830 / **median 3,833** / max 4,313 ms | — | 3,241 ms | 547 ms (1,081) | 461.6 ms | 1,881,676–1,933,375 B | 1,496,847 B / 1,643,093 B | 3/3 pass | 6.55–7.21 MB |
+| stress-4g warm (`--throttle`) | 1 | — | **1,361 ms** | — | — | — | 3,038,790 B decoded/cache-hit logical | (not compressed) | pass | 8.70 MB |
 
-- Canonical reference-4g A5: first playable <=5,000 ms cold **pass** (median 2,013 ms;
-  all 3 cold runs <=2,046 ms); first-playable gzip payload <=3 MB target / <=5 MB
-  ceiling **pass** (1,064,534 B brotli; 1,039.6 KiB); context-loss recovery **pass**.
-- Stress-4g revised A5: cold <=9,000 ms **pass** (median 6,380 ms); warm <=5,000 ms
-  **pass** (1,183 ms); payload <=2 MB gzip **pass** (1,064,534 B; also under 1.5 MB
-  target).
-- `renderer.info`: 13–19 render calls, 78,518–78,654 triangles, 4 textures (Tier 1
-  crypt stage: hero LOD0 78,000 tris + environment 518 tris + enemy placeholder 136
-  tris when visible); variance is the enemy placeholder's visibility at frame-2 vs
-  frame-3 capture, not asset payload. Representative-scene A4 draw calls are not
-  measured here and are recorded separately.
-- Serving used brotli quality 11 for all 7 cold requests (HTML, 2 CSS, 3 JS chunks,
-  LOD0 GLB); gzip -9 is the fallback. All payload/budget byte observations are from
-  `performance` resource entries and the server request log; screenshots are 780x1688
-  (390x844 @ DPR 2).
-- These numbers are **headless SwiftShader proxy — unverified on physical hardware**;
-  they do not satisfy A3, thermal, physical iOS/WebKit, or the device-lab slots.
+### Payload arithmetic (brotli q11 / `gzip -9 -c`, tree `4046e0b` dist)
+
+First-playable page responses after slices 3 and 5: `index.html` + 3 JS chunks
+(`main`, `hud-host`, `context-loss-probe` with bundled three.js/MeshoptDecoder) + 3 CSS
+(`main`, `pwa`, `hud`) + hero/enemy/guardian LOD0 GLBs. `spike/three-test/results/payload-arithmetic-slice7.json`
+records each file's raw/brotli/gzip -9 sizes and matches the reference-4g server log
+chosen-encoding bytes exactly (`matchesServerLog: true`; all cold responses were brotli).
+
+| Component | raw bytes | brotli q11 | gzip -9 |
+| --- | ---: | ---: | ---: |
+| App shell + PWA (HTML, 3 JS, 3 CSS; excludes `/sw.js` registration fetch 1,993 B br and the static-harness `/api/auth/guest` 404 placeholder 9 B) | 1,516,393 | 329,316 | 406,072 |
+| Runtime LOD0 trio (hero 886,476 + enemy 305,888 + guardian 330,024 raw) | 1,522,388 | 1,167,531 | 1,237,021 |
+| **First-playable page total** | **3,038,781** | **1,496,847** | **1,643,093** |
+
+`public/assets/manifest.json` totals (all 7 shipped LODs): **2,945,292 B raw /
+2,498,909 B gzip -9**; `public/assets/` ships only manifest + LODs (2,974,111 B);
+`npm run assets:verify` and `test/assets-gate.test.mjs` pass. Single-asset A5 approval
+policy: **no asset exceeds 2 MB raw or 1.5 MB gzip** (`anySingleAssetNeedsPmApproval:
+false`; thresholds 2,000,000 / 1,500,000 B); largest is hero LOD0 at 886,476 B raw /
+774,220 B gzip; archetype LOD0s are enemy 305,888 / 222,371 and guardian 330,024 /
+240,430. No pm single-binary approval note is needed.
+
+- **Canonical reference-4g A5: timing pass** (cold median 2,028 ms <= 5,000 ms; all 3
+  runs <= 2,460 ms). **Payload pass** under both accountings: harness
+  `firstPlayableEncodedBytes` **1,707,381 B brotli** (1,667.4 KiB) <= 3 MiB target
+  (3,145,728 B) / <= 5 MiB ceiling (5,242,880 B); direct wire arithmetic 1,496,847 B
+  brotli / 1,643,093 B gzip -9 also within the 3 MiB target. Context-loss recovery 4/4
+  pass; 0 page errors.
+- **Stress-4g (`--throttle`) revised A5: timing pass** (cold median 3,833 ms <= 9,000 ms,
+  all <= 4,313 ms; warm 1,361 ms <= 5,000 ms); **cold payload ceiling pass** (harness
+  1,881,676–1,933,375 B <= 2 MiB ceiling 2,097,152 B; gzip -9 fallback 1,643,093 B also
+  <= 2 MiB); **1.5 MiB target (1,572,864 B) is mixed**: harness-measured cold payload
+  exceeds it (1.88–1.93 MB), gzip -9 fallback exceeds it (1,643,093 B), direct brotli wire
+  arithmetic is under it (1,496,847 B). The JSON aggregate
+  `summary.a5.verdict.payloadCeilingPass` / `payloadTargetPass` are **false** because
+  `runs.every(...)` also evaluates the warm cache-hit run, whose `firstPlayableEncodedBytes`
+  is 3,038,790 B decoded/raw logical size (> 2 MiB) rather than compressed transfer; each
+  cold run's own `payloadCeilingPass` is `true` and `payloadTargetPass` is `false`.
+- **Harness payload is conservative under slice-3 PWA caching.** `firstPlayableEncodedBytes`
+  (reference 1,707,381 B; stress 1.88–1.93 MB) sums page `performance` resource entries;
+  some GLB entries were served from the service-worker Cache API and report raw/decoded
+  bytes with `transferSize: 0` instead of the brotli wire size (the server log confirms
+  every cold response used brotli). The SW also fetches the 22-file precache in the
+  background: reference cold server log 32 requests / 3,875,221 B br; stress cold runs
+  29–30 requests / 3,109,302–3,127,420 B br — background precache is not counted in the
+  page first-playable payload. Console: 1 cold error per run (`404 /api/auth/guest`
+  because `spike-browser` serves `dist/` only, no API; the shell falls back offline),
+  0 page errors; warm runs log the same 404 on prime + measured nav.
+- **`renderer.info`** (all 4 runs each profile): **42 render calls / 138,502 triangles /
+  4 textures / 41 geometries / 32 points** at frame 2–5 (Tier 1 crypt stage: hero LOD0
+  78,000 tris + visible crypt enemy LOD0 59,990 tris + environment; guardian LOD0 loaded
+  but hidden while the crypt enemy is visible). The A4 representative-scene 100–200
+  draw-call budget is **not** validated here and stays **UNVERIFIED**; scene-graph
+  estimates are in `notes/CRYPT-STAGE.md`.
+- **Physical-device items remain UNVERIFIED** (unchanged from the §8.2 item 2 register):
+  A3 60/30 fps, sustained thermal, device memory, battery, iOS/WebKit, physical
+  mid-range Android over 4G timing, and A4 representative 100–200 draw calls. Proxy
+  numbers are provisional and are not substituted for device-lab slots.
 
 ## 4. Reproduce / verify
 
@@ -216,6 +270,8 @@ node scripts/spike-browser.mjs --profile reference-4g --target app --runs 3 --wa
 node scripts/spike-browser.mjs --throttle --target app --runs 3 --warm 1 \
   --screenshot-dir spike/three-test/results/stress-4g \
   --out spike/three-test/results/stress-4g-three-r188.json
+npm run perf:payload                           # payload brotli/gzip arithmetic from dist + results
+npm run acceptance:tier1                       # Phase 2 slice 7 live-shell Tier 1/idle-return acceptance
 ```
 
 Build tooling (`gltf-transform` / meshoptimizer / Vite) needs Node >=20 (CI uses

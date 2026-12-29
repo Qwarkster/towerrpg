@@ -1,0 +1,852 @@
+{
+  "schema": "towerrpg.acceptance-tier1/1",
+  "generatedAt": "2026-12-29T00:12:18.781Z",
+  "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "node": "v20.20.2",
+  "config": {
+    "tier": {
+      "id": 1,
+      "name": "Crypt and dungeon base",
+      "floorCount": 10,
+      "eliteFloor": 5,
+      "bossFloor": 10
+    },
+    "configVersion": "tier1-v1",
+    "offlineCapHours": 8
+  },
+  "harness": {
+    "description": "Live shell controller (createShellController + createSaveSyncClient + createSettingsStore + createShellClock, same wiring as src/main.ts) against the real durable HTTP local service (createDurableStore + startHttpServer) with an injectable wall clock; localStorage emulated and snapshotted across reload/restart; pagehide flush mirrored.",
+    "autoBattle": false,
+    "activePolicy": "HudCommands only: Perfect Cast strike at >=88% ring, Cleave/Lance/Inferno when ready, telegraph block=hold Ward / dodge=tap Lance / interrupt=tap Cleave.",
+    "liveShellFiles": [
+      "src/app/settings-store.ts",
+      "src/app/save-api.ts",
+      "src/app/hud-bridge.ts",
+      "src/main.ts"
+    ],
+    "serviceFiles": [
+      "src/server/store.ts",
+      "src/server/handler.ts",
+      "src/server/http-server.mjs",
+      "src/server/main.mjs"
+    ]
+  },
+  "activeTier1Clear": {
+    "profileId": "p_7c33202cd83b5f8d37b67461ce668d56",
+    "activePlay": {
+      "autoBattle": false,
+      "policy": "HudCommands active play: Perfect Cast strike, Cleave/Lance/Inferno, telegraph block/dodge/interrupt; auto-battle off",
+      "simulatedElapsedMs": 183900,
+      "steps": 3679,
+      "minHp": 2225,
+      "reachedFloor": 11,
+      "floorsCleared": 10,
+      "wavesCleared": 50,
+      "floorChanges": [
+        {
+          "current": 2,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 16300
+        },
+        {
+          "current": 3,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 32650
+        },
+        {
+          "current": 4,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 50600
+        },
+        {
+          "current": 5,
+          "direction": "ascent",
+          "transition": "portal",
+          "atMs": 67700
+        },
+        {
+          "current": 6,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 85650
+        },
+        {
+          "current": 7,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 106300
+        },
+        {
+          "current": 8,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 124800
+        },
+        {
+          "current": 9,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 144500
+        },
+        {
+          "current": 10,
+          "direction": "ascent",
+          "transition": "portal",
+          "atMs": 162550
+        },
+        {
+          "current": 11,
+          "direction": "ascent",
+          "transition": "stairs",
+          "atMs": 184900
+        }
+      ],
+      "guardianWaves": [
+        {
+          "floor": 1,
+          "wave": 5,
+          "hpMax": 646,
+          "atMs": 11100
+        },
+        {
+          "floor": 2,
+          "wave": 5,
+          "hpMax": 678,
+          "atMs": 27450
+        },
+        {
+          "floor": 3,
+          "wave": 5,
+          "hpMax": 712,
+          "atMs": 45400
+        },
+        {
+          "floor": 4,
+          "wave": 5,
+          "hpMax": 748,
+          "atMs": 62500
+        },
+        {
+          "floor": 5,
+          "wave": 5,
+          "hpMax": 785,
+          "atMs": 82850
+        },
+        {
+          "floor": 6,
+          "wave": 5,
+          "hpMax": 824,
+          "atMs": 100800
+        },
+        {
+          "floor": 7,
+          "wave": 5,
+          "hpMax": 866,
+          "atMs": 119600
+        },
+        {
+          "floor": 8,
+          "wave": 5,
+          "hpMax": 909,
+          "atMs": 137050
+        },
+        {
+          "floor": 9,
+          "wave": 5,
+          "hpMax": 954,
+          "atMs": 157050
+        },
+        {
+          "floor": 10,
+          "wave": 5,
+          "hpMax": 1002,
+          "atMs": 177200
+        }
+      ],
+      "floor5EliteGate": {
+        "transition": "portal",
+        "guardianWaveDefeated": true,
+        "note": "Floor 5 is the tier1-v1 elite gate floor; the live controller clears its wave-5 guardian actively and the service idle model stops before it (see idleReturnClaim)."
+      },
+      "floor10BossGuardian": {
+        "transition": "portal",
+        "guardianWaveDefeated": true,
+        "reachedFloor11": true
+      },
+      "strikes": {
+        "perfect": 75,
+        "good": 0,
+        "miss": 0
+      },
+      "telegraphs": {
+        "started": 31,
+        "blocked": 19,
+        "unblocked": 12,
+        "byKind": {
+          "block": 11,
+          "dodge": 10,
+          "interrupt": 10
+        }
+      },
+      "commandCounts": {
+        "setAutoBattle": 1,
+        "strikeHoldStart": 75,
+        "strikeHoldEnd": 75,
+        "skillTap": 84,
+        "skillHoldStart": 11,
+        "skillHoldEnd": 11
+      },
+      "resources": {
+        "gold": 3834,
+        "emberShards": 41,
+        "gems": 0
+      }
+    },
+    "reloadAfterRestart": {
+      "tokenRestored": true,
+      "floorCleared": 10,
+      "resources": {
+        "gold": 3834,
+        "emberShards": 41,
+        "gems": 0
+      },
+      "settings": {
+        "textScale": 125,
+        "colorblind": "deuteranopia"
+      },
+      "sequence": 51,
+      "resumeFloor": 11
+    },
+    "tierGateIdle": {
+      "preview": {
+        "awayMs": 7383950,
+        "appliedMs": 7383950,
+        "capped": false,
+        "floorClearedBefore": 10,
+        "floorClearedAfter": 10,
+        "stoppedAtTierGate": true,
+        "stoppedAtGate": null,
+        "clears": 0,
+        "rewards": {
+          "gold": 0,
+          "emberShards": 0
+        }
+      },
+      "claimResultEvent": {
+        "type": "session:claim-result",
+        "ok": true
+      },
+      "persistedPayload": {
+        "floorCleared": 10,
+        "gold": 3834,
+        "emberShards": 41,
+        "serverSequence": 52
+      }
+    }
+  },
+  "idleReturnClaim": {
+    "profileId": "p_a9ee235055b895030c0415a0d26a0b5b",
+    "config": {
+      "configVersion": "tier1-v1",
+      "floorCount": 10,
+      "eliteFloor": 5,
+      "bossFloor": 10,
+      "offlineCapHours": 8
+    },
+    "beforeIdle": {
+      "boosts": {
+        "available": 0,
+        "armed": true
+      },
+      "settings": {
+        "textScale": 145,
+        "highContrast": true
+      },
+      "sequence": 2
+    },
+    "idlePreview": {
+      "awayMs": 32400000,
+      "appliedMs": 28800000,
+      "capMs": 28800000,
+      "capped": true,
+      "floorClearedBefore": 0,
+      "floorClearedAfter": 4,
+      "stoppedAtGate": 5,
+      "stoppedAtTierGate": false,
+      "clears": {
+        "total": 1200,
+        "byFloor": [
+          1,
+          1,
+          1,
+          1197,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "baseRewards": {
+        "gold": 37106,
+        "emberShards": 64
+      },
+      "rewards": {
+        "gold": 74212,
+        "emberShards": 128
+      },
+      "boost": {
+        "armed": true,
+        "applied": true,
+        "multiplier": 2
+      }
+    },
+    "claimThroughLiveController": {
+      "event": {
+        "type": "session:claim-result",
+        "ok": true
+      },
+      "snapshot": {
+        "floor": 5,
+        "gold": 74212,
+        "emberShards": 128
+      },
+      "persisted": {
+        "floorCleared": 4,
+        "resources": {
+          "gold": 74212,
+          "emberShards": 128,
+          "gems": 0
+        },
+        "boosts": {
+          "available": 0,
+          "armed": false
+        },
+        "serverSequence": 3
+      }
+    },
+    "reloadAfterRestart": {
+      "tokenRestored": true,
+      "floor": 5,
+      "resources": {
+        "gold": 74212,
+        "emberShards": 128
+      },
+      "settings": {
+        "textScale": 145,
+        "highContrast": true
+      },
+      "boosts": {
+        "available": 0,
+        "armed": false
+      },
+      "sequence": 3
+    },
+    "idempotencyReplay": {
+      "status": 200,
+      "replayedHeader": "true",
+      "resources": {
+        "gold": 74212,
+        "emberShards": 128,
+        "gems": 0
+      },
+      "claimRewards": {
+        "gold": 74212,
+        "emberShards": 128
+      },
+      "sequenceUnchanged": true
+    },
+    "freshKeyNoDoubleCredit": {
+      "status": 200,
+      "appliedMs": 0,
+      "rewards": {
+        "gold": 0,
+        "emberShards": 0
+      },
+      "resources": {
+        "gold": 74212,
+        "emberShards": 128,
+        "gems": 0
+      }
+    }
+  },
+  "checks": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "allPassed": true,
+    "items": [
+      {
+        "name": "active: fresh guest created online",
+        "pass": true,
+        "detail": {
+          "online": true,
+          "created": true
+        }
+      },
+      {
+        "name": "active: guest bearer token persisted in localStorage",
+        "pass": true,
+        "detail": {
+          "profileId": "p_7c33202cd83b5f8d37b67461ce668d56",
+          "sessionKeyStored": true
+        }
+      },
+      {
+        "name": "active: controller starts on floor 1",
+        "pass": true,
+        "detail": {
+          "floor": 1
+        }
+      },
+      {
+        "name": "active: cleared floors 1-10 and advanced to floor 11 on the live controller",
+        "pass": true,
+        "detail": {
+          "floor": 11,
+          "simulatedElapsedMs": 183900
+        }
+      },
+      {
+        "name": "active: all 50 waves (10 floors x 5 waves) cleared",
+        "pass": true,
+        "detail": {
+          "waveClears": 50,
+          "expected": 50
+        }
+      },
+      {
+        "name": "active: floor 5 elite-gate boundary reached via portal and its guardian wave defeated",
+        "pass": true,
+        "detail": {
+          "transition": "portal",
+          "guardianSpawn": {
+            "floor": 5,
+            "wave": 5,
+            "hpMax": 785,
+            "id": "guardian-f5-w5-25",
+            "atMs": 82850
+          },
+          "guardianDefeated": "guardian-f5-w5-25"
+        }
+      },
+      {
+        "name": "active: floor 10 boss/guardian boundary reached via portal and its guardian wave defeated (Tier 1 cleared)",
+        "pass": true,
+        "detail": {
+          "transition": "portal",
+          "guardianSpawn": {
+            "floor": 10,
+            "wave": 5,
+            "hpMax": 1002,
+            "id": "guardian-f10-w5-50",
+            "atMs": 177200
+          },
+          "guardianDefeated": "guardian-f10-w5-50",
+          "reachedFloor11": 11
+        }
+      },
+      {
+        "name": "active: active commands actually used (Perfect Cast strike, skills, telegraph responses); auto-battle OFF",
+        "pass": true,
+        "detail": {
+          "autoBattle": false,
+          "commandCounts": {
+            "setAutoBattle": 1,
+            "strikeHoldStart": 75,
+            "strikeHoldEnd": 75,
+            "skillTap": 84,
+            "skillHoldStart": 11,
+            "skillHoldEnd": 11
+          },
+          "strikes": {
+            "perfect": 75,
+            "good": 0,
+            "miss": 0
+          },
+          "telegraphs": {
+            "started": 31,
+            "blocked": 19,
+            "unblocked": 12,
+            "byKind": {
+              "block": 11,
+              "dodge": 10,
+              "interrupt": 10
+            }
+          }
+        }
+      },
+      {
+        "name": "active: player HP never reached 0",
+        "pass": true,
+        "detail": {
+          "minHp": 2225
+        }
+      },
+      {
+        "name": "active: progress persisted to server save (floorCleared=10)",
+        "pass": true,
+        "detail": {
+          "floorCleared": 10,
+          "serverResources": {
+            "gold": 3834,
+            "emberShards": 41,
+            "gems": 0
+          },
+          "controllerResources": {
+            "gold": 3834,
+            "goldPerMin": 1751,
+            "emberShards": 41,
+            "gems": 0
+          }
+        }
+      },
+      {
+        "name": "active: resources persisted to server save",
+        "pass": true,
+        "detail": {
+          "server": {
+            "gold": 3834,
+            "emberShards": 41,
+            "gems": 0
+          },
+          "controller": {
+            "gold": 3834,
+            "emberShards": 41,
+            "gems": 0
+          }
+        }
+      },
+      {
+        "name": "active: settings persisted to server save",
+        "pass": true,
+        "detail": {
+          "textScale": 125,
+          "colorblind": "deuteranopia"
+        }
+      },
+      {
+        "name": "active: durable state file present and reloaded after service restart",
+        "pass": true,
+        "detail": {
+          "loaded": true,
+          "stateFilePresent": true,
+          "bytes": 1519
+        }
+      },
+      {
+        "name": "reload: same guest token/profile restored without creating a new guest",
+        "pass": true,
+        "detail": {
+          "created": false,
+          "sameProfile": true,
+          "sameToken": true
+        }
+      },
+      {
+        "name": "reload: server save restores floorCleared=10, resources, settings and sequence",
+        "pass": true,
+        "detail": {
+          "floorCleared": 10,
+          "resources": {
+            "gold": 3834,
+            "emberShards": 41,
+            "gems": 0
+          },
+          "textScale": 125,
+          "colorblind": "deuteranopia",
+          "sequenceBefore": 51,
+          "sequenceAfter": 51
+        }
+      },
+      {
+        "name": "reload: live controller resumes from persisted progress (floor 11 after clearing floor 10)",
+        "pass": true,
+        "detail": {
+          "floor": 11,
+          "gold": 3834,
+          "emberShards": 41,
+          "textScale": 125
+        }
+      },
+      {
+        "name": "tierGateIdle: GET /api/progress reports stoppedAtTierGate at floorCleared=10 (boss floor idle-unwinnable)",
+        "pass": true,
+        "detail": {
+          "floorClearedBefore": 10,
+          "floorClearedAfter": 10,
+          "stoppedAtTierGate": true,
+          "stoppedAtGate": null,
+          "clears": 0,
+          "rewards": {
+            "gold": 0,
+            "emberShards": 0
+          }
+        }
+      },
+      {
+        "name": "tierGateIdle: claim through live controller succeeds with zero-reward tier-gate outcome and no double credit",
+        "pass": true,
+        "detail": {
+          "settled": true,
+          "event": {
+            "type": "session:claim-result",
+            "ok": true
+          },
+          "sequenceBeforeTierClaim": 51,
+          "sequenceAfter": 52,
+          "gold": 3834,
+          "emberShards": 41
+        }
+      },
+      {
+        "name": "tierGateIdle: restart + reload preserves tier-cleared progress/resources/sequence",
+        "pass": true,
+        "detail": {
+          "created": false,
+          "floorCleared": 10,
+          "gold": 3834,
+          "sequence": 52,
+          "resumeFloor": 11
+        }
+      },
+      {
+        "name": "idle: fresh guest created online",
+        "pass": true,
+        "detail": {
+          "online": true,
+          "created": true
+        }
+      },
+      {
+        "name": "idle: settings persisted before going idle",
+        "pass": true,
+        "detail": {
+          "textScale": 145
+        }
+      },
+      {
+        "name": "idle: boost armed through live controller (event ok, consumed one boost)",
+        "pass": true,
+        "detail": {
+          "settled": true,
+          "event": {
+            "type": "session:boost-result",
+            "ok": true
+          },
+          "boosts": {
+            "available": 0,
+            "armed": true
+          }
+        }
+      },
+      {
+        "name": "idle: durable state file reloaded after restart",
+        "pass": true,
+        "detail": {
+          "loaded": true
+        }
+      },
+      {
+        "name": "idle: reload after restart restores guest, settings, boosts and sequence",
+        "pass": true,
+        "detail": {
+          "created": false,
+          "sameToken": true,
+          "sameProfile": true,
+          "textScale": 145,
+          "highContrast": true,
+          "boosts": {
+            "available": 0,
+            "armed": true
+          },
+          "sequence": 2
+        }
+      },
+      {
+        "name": "idle: 9h idle preview capped at 8h, clears floors 1-4, stops before elite gate 5, x2 boost applied",
+        "pass": true,
+        "detail": {
+          "awayMs": 32400000,
+          "appliedMs": 28800000,
+          "capped": true,
+          "floorClearedBefore": 0,
+          "floorClearedAfter": 4,
+          "stoppedAtGate": 5,
+          "stoppedAtTierGate": false,
+          "boost": {
+            "armed": true,
+            "applied": true,
+            "multiplier": 2
+          },
+          "baseRewards": {
+            "gold": 37106,
+            "emberShards": 64
+          },
+          "rewards": {
+            "gold": 74212,
+            "emberShards": 128
+          },
+          "clears": 1200
+        }
+      },
+      {
+        "name": "idle: preview is read-only (GET does not mutate resources or sequence)",
+        "pass": true,
+        "detail": {
+          "resources": {
+            "gold": 0,
+            "emberShards": 0,
+            "gems": 0
+          },
+          "serverSequence": 2,
+          "expectedSequence": 2
+        }
+      },
+      {
+        "name": "idle: claim through live controller succeeds and applies rewards to the live snapshot",
+        "pass": true,
+        "detail": {
+          "settled": true,
+          "event": {
+            "type": "session:claim-result",
+            "ok": true
+          },
+          "snapshotResources": {
+            "gold": 74212,
+            "emberShards": 128
+          },
+          "expectedRewards": {
+            "gold": 74212,
+            "emberShards": 128
+          }
+        }
+      },
+      {
+        "name": "idle: claim advances the shell to floor 5 (elite gate) after idle cleared floors 1-4",
+        "pass": true,
+        "detail": {
+          "floor": 5,
+          "floorClearedAfter": 4
+        }
+      },
+      {
+        "name": "idle: claimed state persisted (resources, floorCleared=4, boost consumed, sequence+1)",
+        "pass": true,
+        "detail": {
+          "floorCleared": 4,
+          "resources": {
+            "gold": 74212,
+            "emberShards": 128,
+            "gems": 0
+          },
+          "boosts": {
+            "available": 0,
+            "armed": false
+          },
+          "sequence": 3,
+          "expectedSequence": 3
+        }
+      },
+      {
+        "name": "idle: restart + reload restores post-claim state (floorCleared=4, resources, settings, boosts, sequence)",
+        "pass": true,
+        "detail": {
+          "created": false,
+          "floorCleared": 4,
+          "resources": {
+            "gold": 74212,
+            "emberShards": 128,
+            "gems": 0
+          },
+          "textScale": 145,
+          "boosts": {
+            "available": 0,
+            "armed": false
+          },
+          "sequence": 3,
+          "resumeFloor": 5
+        }
+      },
+      {
+        "name": "idle: idempotent replay after restart returns stored outcome, header replayed, no double credit",
+        "pass": true,
+        "detail": {
+          "status": 200,
+          "replayedHeader": "true",
+          "replayResources": {
+            "gold": 74212,
+            "emberShards": 128,
+            "gems": 0
+          },
+          "replayRewards": {
+            "gold": 74212,
+            "emberShards": 128
+          },
+          "resourcesAfterReplay": {
+            "gold": 74212,
+            "emberShards": 128,
+            "gems": 0
+          },
+          "sequenceAfter": 3
+        }
+      },
+      {
+        "name": "idle: a new claim key right after returns appliedMs=0 and no extra rewards",
+        "pass": true,
+        "detail": {
+          "status": 200,
+          "claim": {
+            "idempotencyKey": "accept-idle-claim-2",
+            "awayMs": 0,
+            "appliedMs": 0,
+            "capMs": 28800000,
+            "capped": false,
+            "elapsedMs": 0,
+            "rewards": {
+              "gold": 0,
+              "emberShards": 0
+            },
+            "baseRewards": {
+              "gold": 0,
+              "emberShards": 0
+            },
+            "boostApplied": false,
+            "boostMultiplier": 1,
+            "clears": {
+              "total": 0,
+              "byFloor": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "floorClearedBefore": 4,
+            "floorClearedAfter": 4,
+            "floorCount": 10,
+            "progressMs": 16000,
+            "stoppedAtGate": 5,
+            "stoppedAtTierGate": false,
+            "stoppedAtUnwinnable": null
+          },
+          "resources": {
+            "gold": 74212,
+            "emberShards": 128,
+            "gems": 0
+          }
+        }
+      }
+    ]
+  }
+}

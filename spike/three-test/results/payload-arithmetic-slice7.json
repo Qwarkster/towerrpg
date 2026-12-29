@@ -1,0 +1,452 @@
+{
+  "schema": "towerrpg.payload-arithmetic/1",
+  "generatedAt": "2026-12-29T00:12:49.048Z",
+  "measuredSha": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "stressMeasuredSha": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+  "node": "v20.20.2",
+  "method": {
+    "brotli": "zlib.brotliCompressSync quality 11 (matches spike-browser server encoding)",
+    "gzip": "system `gzip -9 -c <file> | wc -c` (matches manifest/gate)",
+    "firstPlayableSet": "index.html document + the 10 page resource entries in the reference-4g cold run; /api/auth/guest is a 404 placeholder in the static-only spike harness (9 B identity), excluded from dist arithmetic"
+  },
+  "sources": {
+    "reference": "spike/three-test/results/reference-4g-three-r188.json",
+    "stress": "spike/three-test/results/stress-4g-three-r188.json",
+    "manifest": "public/assets/manifest.json",
+    "dist": "npm run build on tree 4046e0bc0c41b17732d0f7059717bdb096b2ebae (slices 2+3+5; slice-7 changes are script/docs only)"
+  },
+  "firstPlayablePageResponses": {
+    "rows": [
+      {
+        "path": "/index.html",
+        "distFile": "index.html",
+        "exists": true,
+        "rawBytes": 2162,
+        "gzip9Bytes": 942,
+        "brotli11Bytes": 702
+      },
+      {
+        "path": "/assets/main-BtbtJ2Tg.js",
+        "distFile": "assets/main-BtbtJ2Tg.js",
+        "exists": true,
+        "rawBytes": 52045,
+        "gzip9Bytes": 18058,
+        "brotli11Bytes": 16193
+      },
+      {
+        "path": "/assets/context-loss-probe-Op0oMjc1.js",
+        "distFile": "assets/context-loss-probe-Op0oMjc1.js",
+        "exists": true,
+        "rawBytes": 1352941,
+        "gzip9Bytes": 358913,
+        "brotli11Bytes": 287324
+      },
+      {
+        "path": "/assets/main-C_Ib_hYX.css",
+        "distFile": "assets/main-C_Ib_hYX.css",
+        "exists": true,
+        "rawBytes": 1465,
+        "gzip9Bytes": 694,
+        "brotli11Bytes": 552
+      },
+      {
+        "path": "/assets/pwa-CIqbXpRb.css",
+        "distFile": "assets/pwa-CIqbXpRb.css",
+        "exists": true,
+        "rawBytes": 2343,
+        "gzip9Bytes": 949,
+        "brotli11Bytes": 770
+      },
+      {
+        "path": "/api/auth/guest",
+        "distFile": "api/auth/guest",
+        "exists": false
+      },
+      {
+        "path": "/assets/hud-host-C8oWeIjj.js",
+        "distFile": "assets/hud-host-C8oWeIjj.js",
+        "exists": true,
+        "rawBytes": 69817,
+        "gzip9Bytes": 20133,
+        "brotli11Bytes": 18118
+      },
+      {
+        "path": "/assets/hud-os2-_1dJ.css",
+        "distFile": "assets/hud-os2-_1dJ.css",
+        "exists": true,
+        "rawBytes": 35620,
+        "gzip9Bytes": 6383,
+        "brotli11Bytes": 5657
+      },
+      {
+        "path": "/assets/hero_fighter.lod0.meshopt.glb",
+        "distFile": "assets/hero_fighter.lod0.meshopt.glb",
+        "exists": true,
+        "rawBytes": 886476,
+        "gzip9Bytes": 774220,
+        "brotli11Bytes": 742144
+      },
+      {
+        "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
+        "distFile": "assets/enemy_bonewalker.lod0.meshopt.glb",
+        "exists": true,
+        "rawBytes": 305888,
+        "gzip9Bytes": 222371,
+        "brotli11Bytes": 204213
+      },
+      {
+        "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
+        "distFile": "assets/boss_spire_warden.lod0.meshopt.glb",
+        "exists": true,
+        "rawBytes": 330024,
+        "gzip9Bytes": 240430,
+        "brotli11Bytes": 221174
+      }
+    ],
+    "missingFromDist": [
+      "/api/auth/guest"
+    ],
+    "guest404PlaceholderBytes": 9,
+    "totalRawBytes": 3038781,
+    "totalGzip9Bytes": 1643093,
+    "totalBrotli11Bytes": 1496847,
+    "serverLogCheck": [
+      {
+        "path": "/index.html",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 702,
+        "computedBrotli11Bytes": 702,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/main-BtbtJ2Tg.js",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 16193,
+        "computedBrotli11Bytes": 16193,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/context-loss-probe-Op0oMjc1.js",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 287324,
+        "computedBrotli11Bytes": 287324,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/main-C_Ib_hYX.css",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 552,
+        "computedBrotli11Bytes": 552,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/pwa-CIqbXpRb.css",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 770,
+        "computedBrotli11Bytes": 770,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/hud-host-C8oWeIjj.js",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 18118,
+        "computedBrotli11Bytes": 18118,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/hud-os2-_1dJ.css",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 5657,
+        "computedBrotli11Bytes": 5657,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/hero_fighter.lod0.meshopt.glb",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 742144,
+        "computedBrotli11Bytes": 742144,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 204213,
+        "computedBrotli11Bytes": 204213,
+        "matchesComputedBrotli": true
+      },
+      {
+        "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
+        "serverEncoding": "br",
+        "serverEncodedBytes": 221174,
+        "computedBrotli11Bytes": 221174,
+        "matchesComputedBrotli": true
+      }
+    ],
+    "serverLogChosenBrotliBytes": 1496847,
+    "matchesServerLog": true
+  },
+  "runtimeLod0Trio": {
+    "rows": [
+      {
+        "id": "hero_fighter.lod0",
+        "path": "/assets/hero_fighter.lod0.meshopt.glb",
+        "rawBytes": 886476,
+        "manifestGzipBytes": 774220,
+        "measuredRawBytes": 886476,
+        "measuredGzip9Bytes": 774220,
+        "measuredBrotli11Bytes": 742144,
+        "sha256": "743e0fa9f10ab7fdcf867299fdb3bc9ffa5a5e2b8b6e006c22a049e848220936",
+        "matchesManifest": true
+      },
+      {
+        "id": "enemy_bonewalker.lod0",
+        "path": "/assets/enemy_bonewalker.lod0.meshopt.glb",
+        "rawBytes": 305888,
+        "manifestGzipBytes": 222371,
+        "measuredRawBytes": 305888,
+        "measuredGzip9Bytes": 222371,
+        "measuredBrotli11Bytes": 204213,
+        "sha256": "d53166127647e09a7f52b113bff522e2f3ec064c17ba2537c13d4ac800209a41",
+        "matchesManifest": true
+      },
+      {
+        "id": "boss_spire_warden.lod0",
+        "path": "/assets/boss_spire_warden.lod0.meshopt.glb",
+        "rawBytes": 330024,
+        "manifestGzipBytes": 240430,
+        "measuredRawBytes": 330024,
+        "measuredGzip9Bytes": 240430,
+        "measuredBrotli11Bytes": 221174,
+        "sha256": "47d7a41d141569f5ff1d72fc3faf476db630c9f147787ed3d3c863bdee399684",
+        "matchesManifest": true
+      }
+    ],
+    "totalRawBytes": 1522388,
+    "totalManifestGzip9Bytes": 1237021,
+    "totalGzip9Bytes": 1237021,
+    "totalBrotli11Bytes": 1167531,
+    "allMatchManifest": true
+  },
+  "manifestTotals": {
+    "assets": 7,
+    "rawBytes": 2945292,
+    "gzipBytes": 2498909,
+    "triangles": 284464,
+    "vertices": 161068,
+    "hero": {
+      "assets": 3,
+      "rawBytes": 2048476,
+      "gzipBytes": 1870082,
+      "triangles": 124500,
+      "vertices": 75181
+    },
+    "archetypes": {
+      "assets": 4,
+      "rawBytes": 896816,
+      "gzipBytes": 628827,
+      "triangles": 159964,
+      "vertices": 85887
+    },
+    "allWithinBudgets": true,
+    "within3MBRawBudget": true,
+    "archetypesWithin1MBRawBudget": true,
+    "anySingleAssetNeedsPmApproval": false
+  },
+  "singleAssetPolicy": {
+    "thresholdRawBytes": 2000000,
+    "thresholdGzipBytes": 1500000,
+    "anySingleAssetNeedsPmApproval": false,
+    "assetsOverThreshold": [],
+    "largestRaw": {
+      "id": "hero_fighter.lod0",
+      "rawBytes": 886476,
+      "gzipBytes": 774220,
+      "sha256": "743e0fa9f10ab7fdcf867299fdb3bc9ffa5a5e2b8b6e006c22a049e848220936"
+    },
+    "largestGzip": {
+      "id": "hero_fighter.lod0",
+      "rawBytes": 886476,
+      "gzipBytes": 774220,
+      "sha256": "743e0fa9f10ab7fdcf867299fdb3bc9ffa5a5e2b8b6e006c22a049e848220936"
+    }
+  },
+  "harnessMeasured": {
+    "reference4g": {
+      "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+      "coldFirstPlayableMs": {
+        "count": 3,
+        "min": 2011,
+        "median": 2028,
+        "max": 2460,
+        "values": [
+          2460,
+          2028,
+          2011
+        ]
+      },
+      "warmFirstPlayableMs": {
+        "count": 1,
+        "min": 1207,
+        "median": 1207,
+        "max": 1207,
+        "values": [
+          1207
+        ]
+      },
+      "coldPayloadEncodedBytes": {
+        "count": 3,
+        "min": 1707381,
+        "median": 1707381,
+        "max": 1707381,
+        "values": [
+          1707381,
+          1707381,
+          1707381
+        ]
+      },
+      "warmPayloadEncodedBytes": {
+        "count": 1,
+        "min": 3038790,
+        "median": 3038790,
+        "max": 3038790,
+        "values": [
+          3038790
+        ]
+      },
+      "verdict": {
+        "coldTimingPass": true,
+        "coldTimingMedianPass": true,
+        "warmTimingPass": null,
+        "payloadCeilingPass": true,
+        "payloadTargetPass": true,
+        "contextLossPass": true
+      },
+      "rendererInfo": [
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        }
+      ]
+    },
+    "stress4g": {
+      "commit": "4046e0bc0c41b17732d0f7059717bdb096b2ebae",
+      "coldFirstPlayableMs": {
+        "count": 3,
+        "min": 2830,
+        "median": 3833,
+        "max": 4313,
+        "values": [
+          4313,
+          3833,
+          2830
+        ]
+      },
+      "warmFirstPlayableMs": {
+        "count": 1,
+        "min": 1361,
+        "median": 1361,
+        "max": 1361,
+        "values": [
+          1361
+        ]
+      },
+      "coldPayloadEncodedBytes": {
+        "count": 3,
+        "min": 1881676,
+        "median": 1881676,
+        "max": 1933375,
+        "values": [
+          1881676,
+          1881676,
+          1933375
+        ]
+      },
+      "warmPayloadEncodedBytes": {
+        "count": 1,
+        "min": 3038790,
+        "median": 3038790,
+        "max": 3038790,
+        "values": [
+          3038790
+        ]
+      },
+      "verdict": {
+        "coldTimingPass": true,
+        "coldTimingMedianPass": true,
+        "warmTimingPass": true,
+        "payloadCeilingPass": false,
+        "payloadTargetPass": false,
+        "contextLossPass": true
+      },
+      "rendererInfo": [
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        },
+        {
+          "calls": 42,
+          "triangles": 138502,
+          "textures": 4
+        }
+      ],
+      "coldPerRun": [
+        {
+          "firstPlayableMs": 4313,
+          "payloadEncodedBytes": 1881676,
+          "payloadTargetPass": false,
+          "payloadCeilingPass": true,
+          "timingPass": true
+        },
+        {
+          "firstPlayableMs": 3833,
+          "payloadEncodedBytes": 1881676,
+          "payloadTargetPass": false,
+          "payloadCeilingPass": true,
+          "timingPass": true
+        },
+        {
+          "firstPlayableMs": 2830,
+          "payloadEncodedBytes": 1933375,
+          "payloadTargetPass": false,
+          "payloadCeilingPass": true,
+          "timingPass": true
+        }
+      ]
+    }
+  },
+  "swPrecacheServerLog": {
+    "note": "The PWA service worker (slice 3) installs and precaches the 22-file app shell in the background (all 7 GLBs, icons, manifest, shell). The spike server log includes those requests; firstPlayablePageResponses counts only the page's first-playable resource entries.",
+    "referenceColdRequests": 32,
+    "referenceColdServerEncodedBytes": 3875221,
+    "referenceColdServerRawBytes": 6980957,
+    "stressColdRequests": 30,
+    "stressColdServerEncodedBytes": 3127420
+  }
+}
