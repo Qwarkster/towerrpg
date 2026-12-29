@@ -5,11 +5,17 @@ Status: **approved by `pm` 2026-12-28T18:04Z** — decision record:
 merged as Qwarkster/towerrpg#12 (squash
 `6e5a70ba2a888512789d172ed3663ec1d3337668`, 2026-12-28T18:04:29Z). Docs-only; no runtime
 or asset code is changed here.
-Step 5 landed update (2026-12-28): see “Step 4–5 landed verification” below — Steps 1–3
-are merged on `main` `58ea0be` (PRs #15/#16/#17); shipped LOD0/LOD1/LOD2 are the
-QA-covered Step 1 GLBs; canonical reference-4G first-playable proxy median **2,013 ms**
-(≤5,000 ms pass; reviewer rerun **1,795 ms**), payload **1,064,534 B brotli / 1,172,380 B
-gzip -9**; stress-4G cold proxy median **6,380 ms**. Physical-device evidence remains
+Phase 2 slice 7 re-measurement update (2026-12-29, merged tree
+`deed6e59b52eb2ec88cf44cd0c1722afca91bbc7` = slice-7 branch + `origin/main` `b4ab1d9` with
+slices 2/3/4/5/6): see the “Phase 2 slice 7 re-measurement” section below — canonical
+reference-4G cold proxy median **2,062 ms** (≤5,000 ms pass), harness payload **1,710,236 B
+brotli** (direct wire arithmetic **1,499,702 B brotli / 1,646,363 B gzip -9**); stress-4G
+cold proxy median **2,958 ms** (≤9,000 ms pass, warm 1,293 ms); no single asset >2 MB raw
+or >1.5 MB gzip. (The earlier slice-7 pass on `4046e0b` before slices 4/6 landed was
+superseded by this merged-tree run.) Historical Step 5 landed update (2026-12-28): Steps
+1–3 merged on `main` `58ea0be` (PRs #15/#16/#17); hero-only baseline canonical reference-4G
+median **2,013 ms** (reviewer rerun 1,795 ms), payload **1,064,534 B brotli / 1,172,380 B
+gzip -9**, stress-4G cold median **6,380 ms**. Physical-device evidence remains
 **UNVERIFIED**: A3 60/30 fps, sustained thermal, device memory, battery, iOS/WebKit,
 physical mid-range Android over 4G timing, A4 representative draw calls.
 Authoritative scope: `agents/pm/artifacts/towerrpg/towerrpg-phase1-scope-amendment-2026-12-28.md` §7.3 item 2.
@@ -195,7 +201,7 @@ command, date and budget verdict; CI validates it without network access.
   optimisation (e.g., split/lazy `three.webgpu`, currently inside the 343.79 kB gzip
   renderer chunk), with measured numbers recorded.
 
-## Step 4–5 landed verification (2026-12-28)
+## Step 4–5 landed verification (2026-12-28) — historical hero-only baseline
 
 Verified on merged `origin/main` `58ea0be0411779c31a00d9eab6032080cf7d7493` (PRs #15/#16/#17
 merged 2026-12-28; A5 Step 5 independent verdict PASS-WITH-CONDITIONS,
@@ -296,6 +302,85 @@ Remaining non-gating condition: mark the UNVERIFIED list above in the Phase 2 ex
 until physical devices exist; if a physical mid-range Android over 4G exceeds 5,000 ms
 cold, reopen A5 per the pm approval (choice between A5 revision and shell optimisation
 with measured numbers).
+
+## Phase 2 slice 7 re-measurement (2026-12-29, merged tree `deed6e5` with slices 2/3/4/5/6)
+
+Measured tree (JSON `commit`): **`deed6e59b52eb2ec88cf44cd0c1722afca91bbc7`** = slice-7
+branch merged with `origin/main` `b4ab1d9`, containing PR #19 slice 2 persistence, PR #20
+slice 3 PWA, PR #22 slice 4 a11y, PR #21 slice 5 enemy/guardian assets and PR #23 slice 6
+audio cues. The branch has no `src/`/`public/` changes beyond that merge; the built runtime
+bundle is identical to `deed6e5`. The earlier slice-7 pass on `4046e0b` (before slices 4/6
+landed) is superseded. Node **v20.20.2**; headless Chromium + SwiftShader (4× CPU proxy).
+Evidence paths:
+`spike/three-test/results/reference-4g-three-r188.json` (+ `reference-4g/` PNGs),
+`spike/three-test/results/stress-4g-three-r188.json` (+ `stress-4g/` PNGs),
+`spike/three-test/results/payload-arithmetic-slice7.json` (`npm run perf:payload`).
+The earlier §8 / Step 4–5 `58ea0be` numbers above are the historical hero-only baseline.
+
+Commands (Node 20 on PATH, `npm run build` first):
+
+```bash
+npm run assets:verify
+node scripts/spike-browser.mjs --profile reference-4g --target app --runs 3 --warm 1 \
+  --screenshot-dir spike/three-test/results/reference-4g \
+  --out spike/three-test/results/reference-4g-three-r188.json
+node scripts/spike-browser.mjs --throttle --target app --runs 3 --warm 1 \
+  --screenshot-dir spike/three-test/results/stress-4g \
+  --out spike/three-test/results/stress-4g-three-r188.json
+npm run perf:payload
+```
+
+| Profile (3 cold + 1 warm) | First playable cold min / **median** / max (ms) | Warm (ms) | Boot complete cold median (ms) | First frame after asset cold median / max (ms) | Decode/parse cold median (ms) | Harness payload cold (brotli) | Context loss | JS heap cold / warm |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| reference-4g (canonical) | 2,061 / **2,062** / 2,112 | 1,433 | 1,812 | 261 / 307 | 186.2 | **1,710,236 B** | 4/4 pass | 7.28–9.50 MB / 9.07 MB |
+| stress-4g (`--throttle`) | 2,914 / **2,958** / 3,904 | 1,293 | 2,661 | 332 / 851 | 307.4 | 1,886,223–1,938,476 B | 4/4 pass | 6.80–7.45 MB / 9.71 MB |
+
+- **Canonical reference-4g A5: pass.** Cold median **2,062 ms ≤ 5,000 ms**; all 3 cold
+  runs ≤ 2,112 ms. Payload harness **1,710,236 B brotli** (1,670.2 KiB) ≤ 3 MiB target
+  (3,145,728 B) / ≤ 5 MiB ceiling (5,242,880 B). Direct wire arithmetic for the same
+  first-playable page responses (document + 9 dist resources, all cold responses brotli):
+  **1,499,702 B brotli / 1,646,363 B gzip -9** (raw 3,050,534 B), also within target.
+- **Stress-4g (`--throttle`) revised A5: timing pass, payload ceiling pass, 1.5 MiB
+  target mixed.** Cold median 2,958 ms ≤ 9,000 ms; warm 1,293 ms ≤ 5,000 ms. Cold
+  harness payload 1,886,223 / 1,938,476 / 1,938,476 B: each cold run passes the 2 MiB
+  ceiling (2,097,152 B) but misses the 1.5 MiB target (1,572,864 B). Direct brotli wire
+  arithmetic 1,499,702 B is under the 1.5 MiB target (and under 1.5 MB decimal);
+  gzip -9 fallback 1,646,363 B is over the target and under the 2 MiB ceiling. The JSON
+  aggregate `summary.a5.verdict.payloadCeilingPass`/`payloadTargetPass` are **false**
+  because `runs.every(...)` also evaluates the warm cache-hit run, whose payload is
+  3,050,543 B decoded/raw logical bytes (warm cache hits report decoded size, not
+  compressed transfer). Flagged for pm/reviewer awareness; not a single-asset approval
+  trigger.
+- **Payload arithmetic + slice-3 PWA caveat.** First-playable page responses: app shell +
+  PWA (index.html, 3 JS chunks incl. bundled three.js/MeshoptDecoder, 3 CSS) = raw
+  1,528,146 B / br 332,171 B / gzip -9 409,342 B; runtime LOD0 trio (hero 886,476 +
+  enemy 305,888 + guardian 330,024 raw) = raw 1,522,388 B / br 1,167,531 B / gzip -9
+  1,237,021 B; total raw 3,050,534 B / br **1,499,702 B** / gzip -9 **1,646,363 B**
+  (`payload-arithmetic-slice7.json`, matches server log chosen bytes exactly). The PWA
+  service worker (slice 3) precaches the 22-file app shell in the background; some page
+  GLB resource entries were served from the SW cache and report raw/decoded bytes with
+  `transferSize: 0`, which makes the harness `firstPlayableEncodedBytes` conservative
+  (reference 1,710,236 B vs 1,499,702 B wire brotli). Server log totals including the SW
+  precache: reference cold 32 requests / 3,880,932 B br; stress cold 29–30 requests /
+  3,114,687–3,132,905 B br. Cold console: 1 error per run (`404 /api/auth/guest` because
+  `spike-browser` serves `dist/` only, no API; shell falls back offline), 0 page errors.
+- **Asset gate + single-asset approval policy:** `npm run assets:verify` passes 7 LODs
+  (3 hero + 4 archetype) = 2,945,292 B raw / 2,498,909 B gzip -9, all ceilings pass;
+  `public/assets/` ships only manifest + LODs (2,974,111 B). **No single asset > 2 MB raw
+  or > 1.5 MB gzip** (`anySingleAssetNeedsPmApproval: false`); largest is hero LOD0
+  886,476 B raw / 774,220 B gzip; enemy LOD0 305,888 / 222,371; guardian LOD0 330,024 /
+  240,430. No pm approval note required.
+- **`renderer.info` scene stats:** 6/8 runs record 42 calls / 138,502 triangles / 4
+  textures / 41 geometries / 32 points (Tier 1 crypt stage: hero LOD0 78,000 tris +
+  visible enemy LOD0 59,990 + environment; guardian LOD0 loaded but hidden for crypt
+  enemy); 2/8 runs (reference warm, stress cold run 2) captured the pre-spawn frame at 13
+  calls / 78,518 triangles / 4 textures / 12 geometries. This is not a representative A4
+  100–200 draw-call scene.
+- **UNVERIFIED (unchanged, physical-device register §8.2 item 2):** A3 60/30 fps,
+  sustained thermal, device memory, battery, iOS/WebKit, physical mid-range Android over
+  4G timing, A4 representative draw calls (100–200). All numbers here are headless
+  SwiftShader proxy, not phone-GPU or cellular evidence; reopen A5 if a physical
+  mid-range Android over 4G exceeds 5,000 ms cold.
 
 ## Physical-device fallback (explicit)
 
