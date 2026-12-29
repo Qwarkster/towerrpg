@@ -270,6 +270,38 @@ test("shell bridge exposes the HudBridge surface and optional HUD mount degrades
   controller.dispose();
 });
 
+test("fixture coachSkip records the command and closes onboarding", () => {
+  const fixture = loadFixtureFile("onboarding-step2");
+  const clock = createShellClock(fixture.clock.nowMs);
+  const settings = createSettingsStore({ defaults: defaultSettings(), initial: fixture.snapshot.settings });
+  const controller = createShellController({
+    settings,
+    initialScene: { context: "ok", paused: false, quality: "mid" },
+    now: clock.now,
+    initialSnapshot: fixture.snapshot,
+    schedule: (flush) => {
+      flush();
+      return () => {};
+    },
+  });
+  let latest = controller.snapshot();
+  const unsubscribe = controller.subscribe((snapshot) => {
+    latest = snapshot;
+  });
+  try {
+    assert.equal(latest.mode, "onboarding");
+    assert.equal(latest.onboarding?.active, true);
+    controller.commands.coachSkip();
+    assert.equal(controller.log.at(-1)?.command, "coachSkip");
+    assert.equal(latest.mode, "combat");
+    assert.equal(latest.onboarding?.active, false);
+    assert.equal(latest.scene.paused, false);
+  } finally {
+    unsubscribe();
+    controller.dispose();
+  }
+});
+
 test("mountHudIfPresent returns a real HUD handle, stays quiet on the placeholder miss and logs real failures", async () => {
   const clock = createShellClock(0);
   const settings = createSettingsStore({ initial: defaultSettings() });

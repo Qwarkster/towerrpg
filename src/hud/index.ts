@@ -161,17 +161,21 @@ export function mountHud(root: HTMLElement, bridge: HudBridge): HudHandle {
     }
   }
 
+  const shellCommands = bridge.commands;
   const commandProxy: HudCommands = {
-    ...bridge.commands,
+    ...shellCommands,
     setAutoBattle: (on: boolean) => {
       announce(`Auto-battle ${on ? "on" : "off"}`, "polite");
       if (fixtureOverride) {
         localAutoBattle = on;
         render();
       }
-      bridge.commands.setAutoBattle(on);
+      shellCommands.setAutoBattle(on);
     },
   };
+  // Expose the HUD's command surface through the bridge so instrumentation wraps the
+  // commands the views actually invoke (not a copied object or Object.prototype).
+  bridge.commands = commandProxy;
 
   const viewBridge: HudBridge = {
     getSnapshot: bridge.getSnapshot,

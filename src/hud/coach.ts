@@ -63,7 +63,7 @@ export class CoachView {
         "aria-labelledby": "hud-coach-title",
         "aria-describedby": "hud-coach-body hud-coach-note",
       },
-      h("header", { class: "hud-coach-head" }, this.stepChip, this.skipButton),
+      h("div", { class: "hud-coach-head" }, this.stepChip, this.skipButton),
       this.heading,
       this.body,
       this.dots,
