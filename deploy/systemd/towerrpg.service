@@ -6,7 +6,7 @@ Documentation=https://github.com/Qwarkster/towerrpg/blob/main/docs/DEPLOY.md
 Type=simple
 WorkingDirectory=%h/towerrpg
 Environment=TOWER_RPG_HOST=0.0.0.0
-Environment=TOWER_RPG_PORT=8788
+Environment=TOWER_RPG_PORT=8792
 Environment=TOWER_RPG_STATE_DIR=%h/.local/share/towerrpg
 Environment=TOWER_RPG_DIST_DIR=%h/towerrpg/dist
 Environment=TOWER_RPG_RELEASE=local

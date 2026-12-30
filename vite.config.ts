@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-const apiTarget = process.env.TOWER_RPG_API_URL ?? "http://127.0.0.1:8788";
+const apiTarget = process.env.TOWER_RPG_API_URL ?? "http://127.0.0.1:8792";
 const apiProxy = {
   "/api": { target: apiTarget, changeOrigin: false },
   "/healthz": { target: apiTarget, changeOrigin: false },

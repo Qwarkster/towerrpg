@@ -30,7 +30,7 @@ systemctl --user restart towerrpg
 journalctl --user -u towerrpg -f                  # follow service logs
 journalctl --user -u towerrpg -n 100 --no-pager   # recent service logs
 journalctl --user -u towerrpg-health -n 50 --no-pager
-curl -fsS http://127.0.0.1:8788/healthz
+curl -fsS http://127.0.0.1:8792/healthz
 ```
 
 The service closes on SIGTERM/SIGINT (unit `Restart=on-failure`, `RestartSec=5`).
@@ -41,10 +41,10 @@ logout and across reboots; verify `loginctl show-user "$USER" -p Linger` shows `
 
 ```bash
 # One-shot strict probe (exit 1 on the first failure):
-node ~/towerrpg/scripts/health-probe.mjs --url http://127.0.0.1:8788/healthz \
+node ~/towerrpg/scripts/health-probe.mjs --url http://127.0.0.1:8792/healthz \
   --state-file ~/.local/share/towerrpg/health-probe.json --fail-threshold 1
 # Timer-driven probe defaults (exit 1 after 2 consecutive failures):
-node ~/towerrpg/scripts/health-probe.mjs --url http://127.0.0.1:8788/healthz \
+node ~/towerrpg/scripts/health-probe.mjs --url http://127.0.0.1:8792/healthz \
   --state-file ~/.local/share/towerrpg/health-probe.json --fail-threshold 2
 ```
 
@@ -120,7 +120,7 @@ creates a new guest.
 - **Service not running**: `systemctl --user status towerrpg`; if the user manager is
   unavailable (e.g. missing linger after reboot), run `loginctl enable-linger "$USER"`,
   then `systemctl --user daemon-reload && systemctl --user start towerrpg`.
-- **Port 8788 in use**: `ss -ltnp | grep :8788`; stop the conflicting process or set
+- **Port 8792 in use**: `ss -ltnp | grep :8792`; stop the conflicting process or set
   `TOWER_RPG_PORT` in `~/.config/towerrpg/towerrpg.env`, then restart (update the
   Tailscale serve target if used).
 - **Bad release**: rollback via `docs/DEPLOY.md` (`git checkout` prior tag/commit,
@@ -130,7 +130,7 @@ creates a new guest.
 - **Quarantine after restart**: follow quarantine recovery above; keep the
   `state.json.corrupt-*` file as evidence.
 - **Tailscale/LAN unreachable**: check `systemctl --user status towerrpg` and
-  `ss -ltnp | grep :8788` first. Tailscale enrollment, `tailscale serve` and firewalls are
+  `ss -ltnp | grep :8792` first. Tailscale enrollment, `tailscale serve` and firewalls are
   human/operator steps; do not claim tailnet reachability without running the read-only
   `tailscale status` / `tailscale ping` checks.
 
@@ -210,7 +210,7 @@ systemctl --user list-timers 'towerrpg-*'
      --out ~/.local/share/towerrpg --force`. Without `--force` the command refuses to
      overwrite an existing `state.json`; `--force` preserves the old file as
      `state.json.pre-restore-<timestamp>` (mode 0600).
-  3. `systemctl --user start towerrpg`; confirm `curl -fsS http://127.0.0.1:8788/healthz`
+  3. `systemctl --user start towerrpg`; confirm `curl -fsS http://127.0.0.1:8792/healthz`
      returns 200 `ok`, the journal logs no quarantine line, and a known guest token works
      with `GET /api/save`. Sessions created after the backup timestamp are absent, so those
      clients re-create guests.

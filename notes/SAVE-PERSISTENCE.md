@@ -24,12 +24,12 @@ Contract: `docs/API-CONTRACT.md` (updated §1, §5.1, §6, §7).
 - **Local service entry** (`src/server/main.mjs`, `npm start`):
   - Serves the API and the built `dist/` PWA from one local origin (optional `staticDir`
     support in `src/server/http-server.mjs` with traversal-safe paths and SPA fallback).
-  - Defaults: `TOWER_RPG_HOST=127.0.0.1`, `TOWER_RPG_PORT=8788`,
+  - Defaults: `TOWER_RPG_HOST=127.0.0.1`, `TOWER_RPG_PORT=8792`,
     `TOWER_RPG_STATE_DIR=./.towerrpg-state`, `TOWER_RPG_DIST_DIR=dist`,
     `TOWER_RPG_RELEASE=local`. Health probes the durable store/disk; SIGINT/SIGTERM closes
     cleanly.
   - Vite dev/preview proxies `/api` and `/healthz` to `TOWER_RPG_API_URL` (default
-    `http://127.0.0.1:8788`) so `npm run dev` can talk to the local service.
+    `http://127.0.0.1:8792`) so `npm run dev` can talk to the local service.
 - **Live shell/save wiring** (`src/app/save-api.ts`, `src/app/settings-store.ts`,
   `src/main.ts`):
   - The guest session descriptor (bearer token + profile metadata) is stored in
@@ -101,7 +101,7 @@ Manual local check:
 ```bash
 npm run build
 TOWER_RPG_STATE_DIR=/tmp/towerrpg-state npm start
-# open http://127.0.0.1:8788, interact, reload the page, then stop and restart the
+# open http://127.0.0.1:8792, interact, reload the page, then stop and restart the
 # service with the same state dir; the guest token in localStorage + GET /api/save
 # restores floor/resources/settings/boost state.
 ```

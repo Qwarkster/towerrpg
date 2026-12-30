@@ -18,15 +18,15 @@ live in `test/api-contract.test.mjs`; durable-store and shell persistence tests 
 ## 1. Deployment and trust boundary
 
 - **Phase 2 local deployment:** `npm run build && npm start` runs `src/server/main.mjs` on
-  `127.0.0.1:8788` by default, serves the built `dist/` PWA and the API from the same
+  `127.0.0.1:8792` by default, serves the built `dist/` PWA and the API from the same
   origin, and persists state to `TOWER_RPG_STATE_DIR` (default `./.towerrpg-state`,
   gitignored; file `<state dir>/state.json`). `TOWER_RPG_HOST`, `TOWER_RPG_PORT` and
   `TOWER_RPG_DIST_DIR` configure the bind and static directory. The Vite dev/preview server
-  proxies `/api` and `/healthz` to `TOWER_RPG_API_URL` (default `http://127.0.0.1:8788`).
+  proxies `/api` and `/healthz` to `TOWER_RPG_API_URL` (default `http://127.0.0.1:8792`).
   The store stays file-backed JSON (§6; Phase 3 slice 1 decision).
 - **Phase 3 slice 1 always-on deployment:** `deploy/systemd/towerrpg.service` runs
   `src/server/main.mjs` as a systemd user unit from `~/towerrpg` with
-  `TOWER_RPG_HOST=0.0.0.0`, `TOWER_RPG_PORT=8788`,
+  `TOWER_RPG_HOST=0.0.0.0`, `TOWER_RPG_PORT=8792`,
   `TOWER_RPG_STATE_DIR=~/.local/share/towerrpg`, `TOWER_RPG_DIST_DIR=~/towerrpg/dist`,
   `TOWER_RPG_RELEASE` from `~/.config/towerrpg/towerrpg.env`, `Restart=on-failure`,
   `RestartSec=5` and `WantedBy=default.target`; logs go to the user journal. Install,
@@ -39,8 +39,8 @@ live in `test/api-contract.test.mjs`; durable-store and shell persistence tests 
   origin is the single account/PWA origin because `http://<lan-ip>` and the Tailscale HTTPS
   origin are different browser origins (separate local storage, IndexedDB, service workers
   and installs).
-- **LAN bind:** the Phase 3 unit binds `0.0.0.0:8788` for LAN clients
-  (`http://<lan-ip>:8788`). `tailscale serve --bg http://127.0.0.1:8788` proxies only
+- **LAN bind:** the Phase 3 unit binds `0.0.0.0:8792` for LAN clients
+  (`http://<lan-ip>:8792`). `tailscale serve --bg http://127.0.0.1:8792` proxies only
   loopback, which works with a `0.0.0.0` bind. The reference factory
   (`src/server/http-server.mjs`) defaults to `127.0.0.1:0` (ephemeral loopback) for tests.
 - **No TLS termination in this app:** the Node service speaks plain HTTP. Tailscale Serve

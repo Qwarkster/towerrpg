@@ -10,12 +10,12 @@ scripts, tests and the runbook (`docs/RUNBOOK.md`) only.
 
 - `deploy/systemd/towerrpg.service` is a systemd user unit that runs the built app from
   `~/towerrpg` (`node --import tsx src/server/main.mjs`) with `TOWER_RPG_HOST=0.0.0.0`,
-  `TOWER_RPG_PORT=8788`, state in `~/.local/share/towerrpg`, `dist/` served on the same
+  `TOWER_RPG_PORT=8792`, state in `~/.local/share/towerrpg`, `dist/` served on the same
   origin and `TOWER_RPG_RELEASE` reported by `GET /healthz`.
 - Default storage stays the durable JSON store (`state.json`, atomic temp+fsync+rename,
   quarantine on corruption, SHA-256 token hashes only); decision recorded in
   `docs/API-CONTRACT.md` section 6 and `notes/SAVE-PERSISTENCE.md`.
-- Access is LAN plain HTTP (`http://<lan-ip>:8788`) plus, after human-only Tailscale
+- Access is LAN plain HTTP (`http://<lan-ip>:8792`) plus, after human-only Tailscale
   enrollment, the canonical HTTPS PWA origin via `tailscale serve`.
 - Phase 3 slice 2 adds the nightly encrypted backup (`towerrpg-backup.timer`), second
   location copy, 14-archive retention, key rotation, timed restore drill
@@ -89,13 +89,13 @@ systemctl --user daemon-reload
 systemctl --user enable --now towerrpg.service
 systemctl --user enable --now towerrpg-health.timer
 systemctl --user enable --now towerrpg-backup.timer towerrpg-restore-drill.timer
-curl -fsS http://127.0.0.1:8788/healthz
+curl -fsS http://127.0.0.1:8792/healthz
 (cd ~/towerrpg && npm run backup:state && npm run backup:drill -- --latest)
 ```
 
 Expected `/healthz`: HTTP 200 with `status:"ok"`, `db:"ok"`, `disk_free_mb >= 100` and
 `release` equal to the env-file marker. `TOWER_RPG_HOST=0.0.0.0` binds the LAN interface;
-`tailscale serve` proxies `http://127.0.0.1:8788` on the same listener. The unit sets
+`tailscale serve` proxies `http://127.0.0.1:8792` on the same listener. The unit sets
 `Restart=on-failure`, `RestartSec=5` and `WantedBy=default.target`; `~/.config/towerrpg/towerrpg.env`
 overrides `Environment=` values (EnvironmentFile precedence), but not `ExecStart`.
 
@@ -111,7 +111,7 @@ printf 'TOWER_RPG_RELEASE=%s\n' \
   "$(git --git-dir="$HOME/towerrpg/.git" describe --always --tags --dirty)" \
   > ~/.config/towerrpg/towerrpg.env
 systemctl --user restart towerrpg
-curl -fsS http://127.0.0.1:8788/healthz
+curl -fsS http://127.0.0.1:8792/healthz
 ```
 
 Rollback to a prior commit/tag and rebuild:
@@ -123,7 +123,7 @@ printf 'TOWER_RPG_RELEASE=%s\n' \
   "$(git --git-dir="$HOME/towerrpg/.git" describe --always --tags --dirty)" \
   > ~/.config/towerrpg/towerrpg.env
 systemctl --user restart towerrpg
-curl -fsS http://127.0.0.1:8788/healthz
+curl -fsS http://127.0.0.1:8792/healthz
 ```
 
 Unit-file changes need `systemctl --user daemon-reload` before `restart`. Rollback relies
@@ -135,12 +135,12 @@ and restore").
 
 ## LAN and Tailscale access
 
-- LAN: `http://<lan-ip>:8788` (find the IP with `hostname -I`). Plain HTTP is a degraded
+- LAN: `http://<lan-ip>:8792` (find the IP with `hostname -I`). Plain HTTP is a degraded
   origin: WebGL2 and IndexedDB work, but service workers/PWA install require a secure
   context (see `docs/PWA.md`). If the host firewall is active, the operator allows TCP
-  8788 from the home LAN only; do not port-forward to the internet.
+  8792 from the home LAN only; do not port-forward to the internet.
 - Tailscale (human-only, not required for this slice): the human enrolls the home host and
-  runs `tailscale serve --bg http://127.0.0.1:8788`, then `tailscale serve status`; the
+  runs `tailscale serve --bg http://127.0.0.1:8792`, then `tailscale serve status`; the
   canonical HTTPS PWA origin is `https://<host>.<tailnet>.ts.net`. Enrollment was still
   pending at the 2026-12-22 org check, so do not claim reachability until verified.
 - LAN HTTP and the Tailscale HTTPS origin are different browser origins (separate guest
@@ -162,7 +162,7 @@ and `notes/SAVE-PERSISTENCE.md`.
 - `GET /healthz` (public, no secrets) returns `{status, version, release, db,
   disk_free_mb}`: 200 when `db == "ok"` and `disk_free_mb >= 100`, otherwise 503 with
   `status:"degraded"` (`docs/API-CONTRACT.md` section 5.1). Manual:
-  `curl -fsS http://127.0.0.1:8788/healthz`.
+  `curl -fsS http://127.0.0.1:8792/healthz`.
 - `scripts/health-probe.mjs` alerts after 2 consecutive failures, writes state to
   `~/.local/share/towerrpg/health-probe.json`, and records the alert in
   `~/.local/share/towerrpg/alerts/` + `alerts.jsonl` (org inbox/journal path via

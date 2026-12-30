@@ -24,7 +24,7 @@ Three.js r188 (`three@0.188.0`, pinned) is recorded as the v1 engine lock in ame
 §7.2, pending web/human confirmation. GitHub Actions runs from `.github/workflows/ci.yml`
 on pull requests and pushes to `main` (the towerrpg-only exception has landed; see
 `docs/CI.md`), while `npm run test:hud` stays local because it needs Chromium. The local
-service runs via `npm start` (`src/server/main.mjs`, `127.0.0.1:8788` by default, durable
+service runs via `npm start` (`src/server/main.mjs`, `127.0.0.1:8792` by default, durable
 file store in `TOWER_RPG_STATE_DIR`, serving the built `dist/`). Hosting scope is the home
 LAN plus the human's personal Tailscale only; no public hosting, Cloudflare or domain.
 
@@ -48,7 +48,7 @@ npm ci            # or npm install
 npm test          # node --import tsx --test test/*.test.mjs (169 pass)
 npm run typecheck # tsc --noEmit
 npm run build     # tsc --noEmit && vite build -> dist/ (+ PWA service-worker injection)
-npm start         # local service: durable store + API + built dist/ on 127.0.0.1:8788 (run npm run build first)
+npm start         # local service: durable store + API + built dist/ on 127.0.0.1:8792 (run npm run build first)
 npm run dev       # Vite dev server (proxies /api and /healthz to TOWER_RPG_API_URL)
 npm run preview   # serve dist/
 npm run verify:persistence # scripted check: save/settings/boost state survives reload + service restart
@@ -119,7 +119,7 @@ warning only; documented in PR #1 `notes/SPIKE-ENGINE.md:33,106`).
   claim Tailscale reachability you cannot verify.
 - PWA caveat: service workers/install need a secure context; the shipped PWA shell degrades
   with a LAN-HTTP notice when not secure (amendment `:57-60`, `docs/PWA.md`).
-- The local service exists: `npm start` (`src/server/main.mjs`) binds `127.0.0.1:8788` by
+- The local service exists: `npm start` (`src/server/main.mjs`) binds `127.0.0.1:8792` by
   default, persists durable state (`state.json`) under `TOWER_RPG_STATE_DIR` (default
   `./.towerrpg-state`) and serves the built `dist/`. The always-on Phase 3 systemd service
   on the home host is not deployed yet.

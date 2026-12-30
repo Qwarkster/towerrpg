@@ -13,7 +13,7 @@ function printHelp() {
   console.log(
     [
       "Usage: node scripts/health-probe.mjs [options]",
-      "  --url <url>             /healthz URL (default http://127.0.0.1:8788/healthz)",
+      "  --url <url>             /healthz URL (default http://127.0.0.1:8792/healthz)",
       "  --timeout-ms <ms>       request timeout (default 3000)",
       "  --state-file <path>     persist consecutive-failure state (optional)",
       "  --fail-threshold <n>    exit 1 after n consecutive failures (default 2)",
@@ -27,7 +27,7 @@ function printHelp() {
 
 function parseArgs(argv) {
   const options = {
-    url: process.env.TOWER_RPG_HEALTH_URL ?? "http://127.0.0.1:8788/healthz",
+    url: process.env.TOWER_RPG_HEALTH_URL ?? "http://127.0.0.1:8792/healthz",
     timeoutMs: 3000,
     stateFile: null,
     failThreshold: 2,
