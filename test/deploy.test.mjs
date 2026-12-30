@@ -52,7 +52,7 @@ test("towerrpg.service is a valid systemd user unit with the home-host environme
 
   const environment = values(unit, "Service", "Environment");
   assert.ok(environment.includes("TOWER_RPG_HOST=0.0.0.0"), "TOWER_RPG_HOST=0.0.0.0");
-  assert.ok(environment.includes("TOWER_RPG_PORT=8788"), "TOWER_RPG_PORT=8788");
+  assert.ok(environment.includes("TOWER_RPG_PORT=8792"), "TOWER_RPG_PORT=8792");
   assert.ok(environment.includes("TOWER_RPG_STATE_DIR=%h/.local/share/towerrpg"), "state dir under ~/.local/share/towerrpg");
   assert.ok(environment.includes("TOWER_RPG_DIST_DIR=%h/towerrpg/dist"), "dist dir under ~/towerrpg/dist");
   assert.ok(
@@ -80,6 +80,35 @@ test("towerrpg.service is a valid systemd user unit with the home-host environme
   assert.deepEqual(values(unit, "Install", "WantedBy"), ["default.target"]);
 });
 
+test("default port matches the systemd unit port (8792) across service, probe, Vite proxy and docs", () => {
+  const unit = parseUnit(read("deploy/systemd/towerrpg.service"), "towerrpg.service");
+  const portEntry = values(unit, "Service", "Environment").find((entry) => entry.startsWith("TOWER_RPG_PORT="));
+  assert.ok(portEntry, "unit sets TOWER_RPG_PORT");
+  const port = portEntry.slice("TOWER_RPG_PORT=".length);
+  assert.equal(port, "8792", "ops-assigned towerrpg port");
+
+  assert.ok(read("src/server/main.mjs").includes(`const DEFAULT_PORT = ${port};`), "main.mjs default port");
+  assert.ok(read("scripts/health-probe.mjs").includes(`http://127.0.0.1:${port}/healthz`), "health-probe default URL");
+  assert.ok(read("vite.config.ts").includes(`http://127.0.0.1:${port}`), "Vite proxy default target");
+  assert.ok(read(".env.example").includes(`TOWER_RPG_PORT=${port}`), ".env.example default port");
+  for (const relativePath of [
+    "src/server/main.mjs",
+    "scripts/health-probe.mjs",
+    "vite.config.ts",
+    ".env.example",
+    "deploy/systemd/towerrpg.service",
+    "deploy/systemd/towerrpg-health.service",
+    "deploy/towerrpg.env.example",
+    "docs/API-CONTRACT.md",
+    "docs/DEPLOY.md",
+    "docs/RUNBOOK.md",
+  ]) {
+    const text = read(relativePath);
+    assert.ok(text.includes(port), `${relativePath} references ${port}`);
+    assert.ok(!text.includes("8788"), `${relativePath} has no stale 8788 reference`);
+  }
+});
+
 test("health probe systemd service and timer run scripts/health-probe.mjs every minute", () => {
   const serviceText = read("deploy/systemd/towerrpg-health.service");
   assert.ok(!/[^\x00-\x7F]/.test(serviceText), "health service must be ASCII");
@@ -89,7 +118,7 @@ test("health probe systemd service and timer run scripts/health-probe.mjs every 
   const execStart = values(service, "Service", "ExecStart");
   assert.equal(execStart.length, 1);
   assert.match(execStart[0], /^\/usr\/bin\/env node scripts\/health-probe\.mjs /);
-  assert.ok(execStart[0].includes("--url http://127.0.0.1:8788/healthz"));
+  assert.ok(execStart[0].includes("--url http://127.0.0.1:8792/healthz"));
   assert.ok(execStart[0].includes("--state-file %h/.local/share/towerrpg/health-probe.json"));
   assert.ok(execStart[0].includes("--fail-threshold 2"));
   const environment = values(service, "Service", "Environment");
@@ -256,9 +285,9 @@ test("DEPLOY.md and RUNBOOK.md document concrete install, release, rollback, acc
     "npm ci && npm run build",
     "TOWER_RPG_RELEASE",
     "~/.local/share/towerrpg",
-    "curl -fsS http://127.0.0.1:8788/healthz",
-    "http://<lan-ip>:8788",
-    "tailscale serve --bg http://127.0.0.1:8788",
+    "curl -fsS http://127.0.0.1:8792/healthz",
+    "http://<lan-ip>:8792",
+    "tailscale serve --bg http://127.0.0.1:8792",
     "https://<host>.<tailnet>.ts.net",
     "npm run verify:deploy",
     "npm run soak:lan",

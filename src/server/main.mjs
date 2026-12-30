@@ -4,7 +4,7 @@ import path from "node:path";
 import { createDurableStore } from "./store.ts";
 import { startHttpServer } from "./http-server.mjs";
 
-const DEFAULT_PORT = 8788;
+const DEFAULT_PORT = 8792;
 
 function readPackageVersion() {
   try {
